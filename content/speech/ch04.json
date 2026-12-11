@@ -1,0 +1,439 @@
+{
+  "version_key": "v1.2a",
+  "doc_id": "ch04",
+  "title": "Chapter 4: Empirical Knowledge Compilation (EKC)",
+  "blocks": [
+    {
+      "ordinal": 1,
+      "kind": "heading",
+      "text": "Chapter 4: Empirical Knowledge Compilation (E K C)",
+      "heading_path": ""
+    },
+    {
+      "ordinal": 2,
+      "kind": "heading",
+      "text": "Four point one. Turning a Stochastic Model into an Offline Compiler",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC)"
+    },
+    {
+      "ordinal": 3,
+      "kind": "paragraph",
+      "text": "The collapse of 1980s expert systems—from MYCIN to Cyc—is frequently misattributed to the limits of deterministic logic itself. Historical narrative suggests that symbolic rule engines failed because classical logic is too rigid for the messy, ambiguous real world. This diagnosis misses the primary engineering bottleneck. Classical rule engines failed because manual rule authoring is an unscalable human bottleneck. Hand-crafting thousands of production rules by interviewing subject matter experts proved brittle, excruciatingly slow, and inherently vulnerable to combinatorial explosion. Human authors could never maintain consistency across tens of thousands of interacting, highly nuanced statutory or operational clauses; Cyc's build alone consumed a person-century of effort and roughly a million handcrafted axioms (Lenat, 1995).",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.1 Turning a Stochastic Model into an Offline Compiler"
+    },
+    {
+      "ordinal": 4,
+      "kind": "paragraph",
+      "text": "Empirical Knowledge Compilation (E K C) does not return to the era of manual rule authoring. The term follows the established knowledge-compilation program of compiling a knowledge base into a target representation that supports tractable queries (Darwiche and Marquis, 2002). E K C's target, however, is an empirical, deterministic domain kernel rather than a classical query-answerable form. It does not ask human engineers to hand-write decision trees, regex tables, or Prolog predicates; instead, human experts curate and certify the versioned ground-truth corpus and answer keys. E K C shifts the role of the large language model. Rather than using a stochastic transformer for unconstrained inline decision-making in bounded domains—where non-determinism, hallucination, and latency undermine auditability while open-ended drafting and synthesis remain the L L M's natural strengths—E K C repurposes the frontier model as an offline empirical compiler.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.1 Turning a Stochastic Model into an Offline Compiler"
+    },
+    {
+      "ordinal": 5,
+      "kind": "paragraph",
+      "text": "A modern frontier large language model contains vast, capable latent representations of statutory phrasing, legal semantics, domain algebra, and operational constraints. However, serving those representations directly in a production loop introduces high variance and substantial compute overhead for bounded, auditable decision paths. E K C is designed to extract that latent domain competence against a versioned, ground-truth corpus D, test every extracted proposition against empirical evidence, prune redundant or decorative concepts, and lower the surviving load-bearing structure into a static, deterministic binary. This teacher-to-student transfer echoes knowledge distillation, although E K C distills into discrete, deterministic structure rather than a smaller neural network (Hinton et al., 2015).",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.1 Turning a Stochastic Model into an Offline Compiler"
+    },
+    {
+      "ordinal": 6,
+      "kind": "paragraph",
+      "text": "The compilation process is fully offline and decoupled from runtime execution. In the target E K C architecture, it proceeds through four distinct, sequential transformation stages:",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.1 Turning a Stochastic Model into an Offline Compiler"
+    },
+    {
+      "ordinal": 8,
+      "kind": "paragraph",
+      "text": "Figure 4.1: Target four-stage Empirical Knowledge Compilation (E K C) pipeline architecture.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.1 Turning a Stochastic Model into an Offline Compiler"
+    },
+    {
+      "ordinal": 9,
+      "kind": "paragraph",
+      "text": "By the end of Stage 4, the generative model is stripped from the deterministic domain kernel. The target output is a compact, verifiable artifact designed for bounded-memory execution, targeting microsecond-scale evaluation of complex domain logic on standard C P U hardware. Once compiled, that deterministic kernel can execute standalone on local or edge CPUs, or run alongside an external L L M as inline epistemic firmware or behind an L L M I/O transducer.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.1 Turning a Stochastic Model into an Offline Compiler"
+    },
+    {
+      "ordinal": 10,
+      "kind": "paragraph",
+      "text": "It is important to distinguish this target four-stage compiler specification from what is implemented in the current reference prototypes. In the qsbc prototype (submodules/qsbc/), Stages 1 through 3 are exercised in early experimental form: single-pass Chain-of-Thought (CoT) probing at fixed temperature 0.05 using DeepSeek V4 and Gemma 4 on a 2,858-sentence subset of the C three P A corpus, MiniLM embedding clustering at threshold 0.8 (collapsing 11,666 raw thoughts into 8,706 medoid ideas), and a one-shot support >= 2 singleton ablation (Exp 3) that reduces 8,706 ideas to 1,408 shared concepts with a -0.7pt accuracy shift (0.7541 to 0.7468). Meanwhile, domains/algebra/ (submodules/cde/domains/algebra/) currently implements Stage 1 corpus ingestion and human certification, explicitly deferring teacher interrogation and diss lowering. Automated Stage 4 binary lowering, standalone diss runtimes, and a robust Phase 3 runtime extractor mapping raw text X to C (where qsbc Exp 4's naive Ridge linear extractor achieved only 0.098 test Recall@3) remain open engineering milestones. The sections that follow specify the target E K C pipeline while anchoring each stage to current prototype reality.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.1 Turning a Stochastic Model into an Offline Compiler"
+    },
+    {
+      "ordinal": 11,
+      "kind": "heading",
+      "text": "Four point two. Stage 1: Answer-Key Interrogation",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC)"
+    },
+    {
+      "ordinal": 12,
+      "kind": "paragraph",
+      "text": "The core objective of Stage 1 is to extract candidate inferential dependencies and intermediate domain propositions from a high-capacity teacher model F sub T without allowing the extraction process to degrade into open-ended, unconstrained generation.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation"
+    },
+    {
+      "ordinal": 13,
+      "kind": "heading",
+      "text": "Ground-Truth Anchoring",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation"
+    },
+    {
+      "ordinal": 14,
+      "kind": "paragraph",
+      "text": "As established in the Functional Compilation Paradigm of Chapter 2, E K C does not attempt open-world induction or unsupervised knowledge extraction. We are compiling a known, bounded domain D. Therefore, during interrogation, the compiler explicitly pairs each domain input X with its verified ground-truth terminal state Y.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation > Ground-Truth Anchoring"
+    },
+    {
+      "ordinal": 15,
+      "kind": "paragraph",
+      "text": "Let the domain corpus be defined as a set of tuples D = {(X sub one, Y sub one), (X sub two, Y sub two), ..., (X sub m, Y sub m)}, where X represents the raw domain payload (such as a legal policy, contract block, or system telemetry state) and Y represents the deterministic, verified classification or decision vector. The teacher model F sub T is never asked \"What does this text mean?\" Instead, in the target Stage 1 specification, F sub T is posed a constrained reverse-engineering task: \"Given input X and known terminal state Y, what are the minimal, necessary intermediate domain predicates required to justify the mapping F sub T(D) : X to Y?\" In the current qsbc prototype, this takes the form of structured label-conditioned CoT prompts that instruct the teacher to emit a J S O N array of 2–5 general reasoning principles per (Sentence, Label, Document) tuple, building on the finding that chain-of-thought prompting elicits intermediate reasoning steps in large language models (Wei et al., 2022).",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation > Ground-Truth Anchoring"
+    },
+    {
+      "ordinal": 16,
+      "kind": "paragraph",
+      "text": "The current local toolchain does not yet contain an E K C interrogator. Its closest upstream analog is C M, Live Vive dot net (Supervised Corpus Synthesis), a supervised multi-agent pipeline that fabricates sealed, scenario-based document corpora with document indexes and golden query-by-capability matrices. That work is relevant to how a versioned corpus D might be manufactured and sealed, but it is not E K C Stage 1: it does not interrogate a teacher against (X, Y) pairs, intersect traces, or emit candidate dependency paths. cm is therefore a v2 starting point for corpus fabrication, not an implementation of the four E K C stages.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation > Ground-Truth Anchoring"
+    },
+    {
+      "ordinal": 17,
+      "kind": "heading",
+      "text": "Interrogation Mechanics",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation"
+    },
+    {
+      "ordinal": 18,
+      "kind": "paragraph",
+      "text": "In the target E K C pipeline, the compiler prompts the teacher model across the complete versioned corpus D. The interrogation suite is designed to include:",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation > Interrogation Mechanics"
+    },
+    {
+      "ordinal": 19,
+      "kind": "list",
+      "text": "Positive cases: Standard inputs that validate active decision paths.. Negative cases: Baseline inputs that fail precondition checks.. Adversarial boundary pairs: Micro-edited document pairs where a single phrase or token alters the legal or operational classification Y.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation > Interrogation Mechanics"
+    },
+    {
+      "ordinal": 20,
+      "kind": "paragraph",
+      "text": "During this target pass, the teacher model is prompted to emit candidate reasoning paths and explicit intermediate logic gates. (By contrast, the current qsbc prototype probes 2,858 positive single-label C three P A sentences out of 37,284 at a fixed temperature of 0.05 and outputs flat J S O N lists of natural-language propositions rather than explicit logic gates or negative/adversarial boundary pairs; domains/algebra/ defers teacher interrogation altogether pending corpus certification.)",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation > Interrogation Mechanics"
+    },
+    {
+      "ordinal": 21,
+      "kind": "paragraph",
+      "text": "To guard against single-model bias, stylistic artifacts, or hallucinated logic paths, the target E K C design specifies Multi-Pass and Cross-Teacher Probing. Under this design, the compiler executes multiple sampling passes across F sub T under varying temperature profiles and optionally intersects the extraction outputs with alternative teacher architectures (for example, cross-probing two distinct frontier model families). The compiler then intersects these extracted traces, retaining only structural claims and intermediate predicates that consistently explain the ground-truth boundary across passes. While qsbc has collected initial multi-teacher raw outputs from both DeepSeek V4 (3,023 reasonings) and Gemma 4 (1,152 reasonings), automated temperature sweeps and cross-teacher trace intersection remain target capabilities.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation > Interrogation Mechanics"
+    },
+    {
+      "ordinal": 23,
+      "kind": "paragraph",
+      "text": "Figure 4.2: Target Multi-Pass and Cross-Teacher Probing architecture.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation > Interrogation Mechanics"
+    },
+    {
+      "ordinal": 24,
+      "kind": "heading",
+      "text": "Output of Stage 1",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation"
+    },
+    {
+      "ordinal": 25,
+      "kind": "paragraph",
+      "text": "The output of Answer-Key Interrogation is a high-entropy, highly redundant superset of raw natural-language propositions—and, in the target pipeline, candidate dependency paths. Stage 1 intentionally prioritizes recall over precision; every potential inferential path raised by the teacher model is captured, while compression, deduplication, and formal verification are deferred to subsequent stages. On the 2,858-sentence C three P A subset in qsbc, single-pass DeepSeek V4 probing alone yielded 11,666 raw natural-language propositions.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.2 Stage 1: Answer-Key Interrogation > Output of Stage 1"
+    },
+    {
+      "ordinal": 26,
+      "kind": "heading",
+      "text": "Four point three. Stage 2: Canonicalization",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC)"
+    },
+    {
+      "ordinal": 27,
+      "kind": "paragraph",
+      "text": "Stage 1 yields thousands of raw, natural-language propositions. Stage 2 is designed to transform this noisy text into a minimal, invariant Concept Alphabet C = {C sub one, C sub two, ..., C sub n}.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization"
+    },
+    {
+      "ordinal": 28,
+      "kind": "heading",
+      "text": "The Synonymy Problem",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization"
+    },
+    {
+      "ordinal": 29,
+      "kind": "paragraph",
+      "text": "In complex domain corpora—such as statutory frameworks, compliance requirements, or corporate privacy policies—the same underlying logical predicate is frequently expressed through diverse phrasing. Consider three synthetic excerpts illustrating synonymous phrasings in a data privacy compliance corpus (illustrative):",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization > The Synonymy Problem"
+    },
+    {
+      "ordinal": 30,
+      "kind": "list",
+      "text": "\"We never monetize user data for external marketing.\". \"Personal information is not transferred to commercial entities for monetary consideration.\". \"No sale of consumer records to third parties occurs under any circumstances.\"",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization > The Synonymy Problem"
+    },
+    {
+      "ordinal": 31,
+      "kind": "paragraph",
+      "text": "If an evaluation system treats these as distinct concepts, it creates a bloated, fragmented, and brittle rule graph. A minor change in document wording breaks downstream logic.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization > The Synonymy Problem"
+    },
+    {
+      "ordinal": 33,
+      "kind": "paragraph",
+      "text": "Figure 4.3: Illustrative canonicalization of synonymous natural-language propositions into a single symbolic opcode (illustrative—in the current qsbc prototype, induced concepts are stored as numeric ideas.id rows with natural-language medoid strings rather than named boolean opcodes).",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization > The Synonymy Problem"
+    },
+    {
+      "ordinal": 34,
+      "kind": "heading",
+      "text": "Equivalence Clustering and Structural Normalization",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization"
+    },
+    {
+      "ordinal": 35,
+      "kind": "paragraph",
+      "text": "In the target Stage 2 design, canonicalization groups semantically equivalent propositions into unified canonical predicates, assigns each a stable integer identifier C sub k, and normalizes polarity. Library-learning systems provide a methodological precedent for this kind of compression: DreamCoder refactors synthesized programs into reusable abstractions that capture recurring structure (Ellis et al., 2021). Polarity normalization is intended to handle negations symmetrically: rather than creating separate opcodes for illustrative symbols such as data shared and data not shared (illustrative), the compiler establishes a single boolean or enumerated concept C sub k with explicit truth values.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization > Equivalence Clustering & Structural Normalization"
+    },
+    {
+      "ordinal": 36,
+      "kind": "paragraph",
+      "text": "In the current qsbc prototype, Stage 2 is approximated by embedding all 11,666 raw thoughts with MiniLM and running average-linkage agglomerative clustering at cosine threshold 0.8, collapsing them into 8,706 medoid ideas with integer ideas.id identifiers. Full L L M-assisted predicate canonicalization and polarity normalization remain target Stage 2 mechanisms.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization > Equivalence Clustering & Structural Normalization"
+    },
+    {
+      "ordinal": 37,
+      "kind": "heading",
+      "text": "The Instrumental Validity Test",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization"
+    },
+    {
+      "ordinal": 38,
+      "kind": "paragraph",
+      "text": "To prevent arbitrary or inaccurate grouping during clustering, the target E K C design subjects every proposed merge to the Instrumental Validity Test, grounded in the principles of Instrumental Pragmatism (Chapter 2).",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization > The Instrumental Validity Test"
+    },
+    {
+      "ordinal": 39,
+      "kind": "paragraph",
+      "text": "Two candidate propositions P sub a and P sub b are eligible to merge into the same opcode C sub k if and only if they are behaviorally interchangeable across the ground-truth domain boundary D—meaning that substituting P sub a for P sub b under identical remaining context does not collapse two distinct downstream decisions Y. Importantly, valid shared opcodes are expected to fire across multiple output classes rather than binding 1-to-1 to a single label; as specified in the cde Concept-Label Entropy audit, healthy domain opcodes carry intermediate label entropy H(Y given C k) (roughly 1.0–2.8 bits). A classification conflict therefore does not mean a concept appears in two classes; it means merging two phrases erases an operational nuance (such as a legal exception distinction between \"monetization\" and \"third-party sharing\") and flips the resolved decision Y under identical context. When such a conflict is detected, the target Stage 2 gate rejects the merge and preserves distinct opcodes. The qsbc prototype currently relies solely on MiniLM cosine similarity (0.8), leaving automated conflict-rejection and entropy-bounded merge gating as target capabilities.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization > The Instrumental Validity Test"
+    },
+    {
+      "ordinal": 40,
+      "kind": "heading",
+      "text": "Output of Stage 2",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization"
+    },
+    {
+      "ordinal": 41,
+      "kind": "paragraph",
+      "text": "Stage 2 outputs a clean, finite, integer-indexed Concept Alphabet C and a structural mapping that represents the compiled corpus D as discrete opcode feature vectors. Crucially, this offline corpus-level mapping (derived from teacher interrogation of D) is distinct from the Phase 3 runtime extractor required to project unseen raw surface inputs X to C at inference time. In qsbc Exp 4, a naive Ridge linear extractor trained over TF-IDF features severely overfitted (0.915 train versus 0.098 test Recall@3), dropping downstream classification accuracy to 0.6135—below the concept-blind baseline (0.6559). Solving this runtime projection bottleneck without reintroducing a heavy neural encoder remains the primary open research hurdle between Stage 2's offline alphabet and a standalone production diss.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.3 Stage 2: Canonicalization > Output of Stage 2"
+    },
+    {
+      "ordinal": 42,
+      "kind": "heading",
+      "text": "Four point four. Stage 3: Tail Ablation",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC)"
+    },
+    {
+      "ordinal": 43,
+      "kind": "paragraph",
+      "text": "Canonicalization reduces syntactic redundancies, but it leaves structural redundancies intact. Teacher models inherently over-explain; they routinely output intermediate concepts that sound logical to human readers but carry negligible marginal predictive power when stronger, primary predicates are present. Stage 3 operationalizes Uppareegrahah (non-hoarding) by pruning non-essential branches, decorative concepts, and long-tail noise.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation"
+    },
+    {
+      "ordinal": 44,
+      "kind": "heading",
+      "text": "The Ablation Loop",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation"
+    },
+    {
+      "ordinal": 45,
+      "kind": "paragraph",
+      "text": "In the target E K C compiler, Tail Ablation operates as an automated, empirical pruning loop in which every surviving concept and dependency edge must continually prove its structural necessity against the domain verification suite. (In the current qsbc prototype, Exp 3 implements a simpler one-shot frequency cut—dropping all support == 1 singleton ideas—which shrinks the vocabulary by 83.8% from 8,706 to 1,408 shared concepts and reduces mean concepts per sample from 4.05 to 1.49 with a -0.7pt accuracy shift from 0.7541 to 0.7468, macro-F1 0.7555 to 0.7488.)",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation > The Ablation Loop"
+    },
+    {
+      "ordinal": 47,
+      "kind": "paragraph",
+      "text": "Figure 4.4: Target iterative Stage 3 Tail Ablation loop.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation > The Ablation Loop"
+    },
+    {
+      "ordinal": 48,
+      "kind": "paragraph",
+      "text": "In the target design, the loop executes systematically:",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation > The Ablation Loop"
+    },
+    {
+      "ordinal": 49,
+      "kind": "list",
+      "text": "Structural Ranking: Concepts and dependency edges are ranked by their information gain, coverage, concept-label entropy, and causal contribution across D.. Candidate Removal: The candidate node C sub k with the lowest structural contribution is temporarily unlinked from the graph.. Regression Evaluation: The compiled graph is re-evaluated across the entirety of D, including surface-variation and boundary audit batches.. Commit or Rollback: In exact formal domains, node C sub k is permanently deleted only if output vector Y remains identical to the ground-truth specification across all test cases. In empirical statutory or noisy corpora, deletion is governed by the domain's explicit compilation residual tolerance epsilon (as illustrated by qsbc Exp 3 accepting a -0.7pt shift to shed 83.8% of singleton bloat). If a candidate removal exceeds epsilon or flips a protected boundary case, C sub k is restored and locked as a load-bearing node.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation > The Ablation Loop"
+    },
+    {
+      "ordinal": 50,
+      "kind": "heading",
+      "text": "Guarding Against Action Aliasing",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation"
+    },
+    {
+      "ordinal": 51,
+      "kind": "paragraph",
+      "text": "A critical failure mode during aggressive compression is Action Aliasing—a condition where two functionally distinct domain states are over-pruned until they collapse into identical internal representations.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation > Guarding Against Action Aliasing"
+    },
+    {
+      "ordinal": 52,
+      "kind": "paragraph",
+      "text": "To prevent action aliasing, the target Regression Gate does not merely evaluate aggregate accuracy; it tests against fine-grained adversarial edge pairs. If a rare statutory exception clause depends on a low-frequency concept, the ablation engine must detect that stripping the concept causes an exception state to misfire. Aggressive ablation is thus bounded by fidelity to the ground-truth boundary within the domain's specified residual tolerance epsilon.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation > Guarding Against Action Aliasing"
+    },
+    {
+      "ordinal": 53,
+      "kind": "heading",
+      "text": "Output of Stage 3",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation"
+    },
+    {
+      "ordinal": 54,
+      "kind": "paragraph",
+      "text": "In the target pipeline, the output of Stage 3 is a minimal, empirically validated relational dependency graph where every surviving node, condition, and edge is structurally necessary within the domain's residual bound.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation > Output of Stage 3"
+    },
+    {
+      "ordinal": 55,
+      "kind": "paragraph",
+      "text": "As an incremental-recompilation analog (not an E K C Stage 3 implementation), grail, Live Vive dot net reuses cached bare clones between builds while deterministically rebuilding its SQLite index from scratch, and grail verify prints a logical fingerprint over natural-key rows, with a byte-for-byte rebuild check that fails CI when the committed export drifts (grail, Live Vive dot net/Makefile; grail, Live Vive dot net/docs/AGENT CONTRACT.md). The shared discipline is reuse of validated prior inputs plus drift detection; grail does not implement iterative concept-graph pruning or a residual-bounded regression gate.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.4 Stage 3: Tail Ablation > Output of Stage 3"
+    },
+    {
+      "ordinal": 56,
+      "kind": "heading",
+      "text": "Four point five. Stage 4: Static Lowering",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC)"
+    },
+    {
+      "ordinal": 57,
+      "kind": "paragraph",
+      "text": "The final stage of the target E K C pipeline takes the pruned dependency structure and lowers it into a bare-metal, binary representation: the Domain Instruction Set (diss). No Stage 4 lowering compiler or compiled .dis binary has been built yet in the companion repositories; what follows specifies the target lowering architecture.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering"
+    },
+    {
+      "ordinal": 58,
+      "kind": "paragraph",
+      "text": "Adjacent runtime-core repositories demonstrate the target execution properties without implementing Stage 4 lowering: umpire, Live Vive dot net is a no standard, contract-first authority with a bounded event journal and a 28/28 conformance matrix spanning native, wazum/Node, browser, Python, shell, replay, and snapshot hosts, while L L W, Live Vive dot net is a no standard state machine that emits its own contract, help, manual, policy, report, and provenance. Neither is a .dis emitter or an E K C compiler; they establish that deterministic, bounded-memory execution is buildable, not that static lowering has been built.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering"
+    },
+    {
+      "ordinal": 59,
+      "kind": "paragraph",
+      "text": "Because E K C targets diverse domains, the internal layout of a lowered diss is domain-appropriate rather than one-size-fits-all: formal or procedural domains may lower to discrete state-transition tables, rewrite rules, or deterministic assertion tables, whereas statutory classification domains (such as the C three P A reference architecture) lower to canonicalized inferences, opcodes, inference opcode map, and an int eight decision matrix.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering"
+    },
+    {
+      "ordinal": 61,
+      "kind": "paragraph",
+      "text": "Figure 4.5: Target Stage 4 Static Lowering pipeline.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering"
+    },
+    {
+      "ordinal": 62,
+      "kind": "heading",
+      "text": "Severing the Teacher Model from the Core Kernel",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering"
+    },
+    {
+      "ordinal": 63,
+      "kind": "paragraph",
+      "text": "At the boundary of Stage 4, all generative models, floating-point neural net weights, prompt templates, and natural-language strings are stripped from the deterministic domain kernel's execution path. That kernel can then run completely standalone on local or air-gapped hardware (Mode 1 or Mode 4), or co-execute alongside an external L L M acting as an unstructured I/O transducer or regulated generator (Mode 2 inline epistemic firmware).",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering > Severing the Teacher Model from the Core Kernel"
+    },
+    {
+      "ordinal": 64,
+      "kind": "paragraph",
+      "text": "In the target lowering design, human-readable strings, legal citations, and concept descriptions are extracted and written to an optional sidecar symbol file (analogous to DWARF debug symbols in a compiled C binary) or stored in non-executable metadata tables. At runtime, the core evaluation engine operates purely on integer representations and references debug symbols only when an audit log or human-readable explanation is explicitly requested.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering > Severing the Teacher Model from the Core Kernel"
+    },
+    {
+      "ordinal": 65,
+      "kind": "heading",
+      "text": "Target Lowering Mechanics",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering"
+    },
+    {
+      "ordinal": 66,
+      "kind": "list",
+      "text": "Opcode Mapping: Logical conjunctions, disjunctions, and relational dependencies are compiled into domain-appropriate integer structures—contiguous lookup arrays, directed acyclic graphs (DAGs), deterministic state-transition tables, or relational opcode-to-inference tables.. Fixed-Point Quantization: Where graded evidence scoring or threshold voting is required (for example, scoring weighted statutory factors, currently prototyped with float64 linear models in qsbc), continuous floating-point values are quantized into fixed-point integer arithmetic (such as int eight weights in [-128, 127]). Integer arithmetic eliminates floating-point rounding drift across different hardware targets (x86_64, ARM, WebAssembly).. Invariant Header Encoding: Explicit runtime bounds checks, vocabulary size constraints, and mutual-exclusion invariants are compiled directly into the binary header, allowing the execution engine to validate these invariants upon loading the binary into memory.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering > Target Lowering Mechanics"
+    },
+    {
+      "ordinal": 67,
+      "kind": "heading",
+      "text": "Target Deterministic Verification Pass",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering"
+    },
+    {
+      "ordinal": 68,
+      "kind": "paragraph",
+      "text": "Before emitting the final diss binary, the target compiler performs a deterministic verification pass by executing the lowered diss binary in a clean C P U runner against the entire ground-truth dataset D. The verification pass checks:",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering > Target Deterministic Verification Pass"
+    },
+    {
+      "ordinal": 69,
+      "kind": "list",
+      "text": "Output Parity: Bit-for-bit parity between the lowered diss binary and the pre-lowering compiled graph (yielding 100% ground-truth equivalence on exact formal domains, and bounded parity within the compilation residual epsilon on empirical corpora).. Trace Determinism: Exact match on attribution paths and execution traces across runs.. Memory Bounds: Bounded, pre-allocated working memory without unbounded dynamic heap allocation during evaluation (targeting a peak working RAM ceiling under 4.0 MiB for compact edge artifacts).",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.5 Stage 4: Static Lowering > Target Deterministic Verification Pass"
+    },
+    {
+      "ordinal": 70,
+      "kind": "heading",
+      "text": "Four point six. The Target E K C Verification Contract",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC)"
+    },
+    {
+      "ordinal": 71,
+      "kind": "paragraph",
+      "text": "The four stages of Empirical Knowledge Compilation are designed to form a closed, verifiable pipeline that transforms unstructured, probabilistic knowledge into static, deterministic instructions. Table 4.1 summarizes the target verification contract across all four stages (noting that current Ring 1 prototypes cover only subsets of Stages 1–3, while automated Stage 4 lowering and the Phase 3 runtime extractor remain unbuilt).",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.6 The Target EKC Verification Contract"
+    },
+    {
+      "ordinal": 73,
+      "kind": "paragraph",
+      "text": "Table 4.1: Target E K C Verification Contract across the four compilation stages.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.6 The Target EKC Verification Contract"
+    },
+    {
+      "ordinal": 74,
+      "kind": "heading",
+      "text": "Four point seven. What Follows",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC)"
+    },
+    {
+      "ordinal": 75,
+      "kind": "paragraph",
+      "text": "Chapter 4 has outlined how Empirical Knowledge Compilation is designed to distill an expensive, probabilistic teacher model into a lean, falsified dependency structure and lower it into static instructions—while distinguishing that target pipeline from the early qsbc and domains/algebra prototypes that exist today. By decoupling offline compilation from runtime execution, E K C is designed to remove the unpredictability, latency, and resource footprint of inline neural inference from bounded domain evaluation, whether the resulting diss kernel runs standalone or alongside an external L L M.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.7 What Follows"
+    },
+    {
+      "ordinal": 76,
+      "kind": "paragraph",
+      "text": "Next, we drop down to bare silicon. Chapter 5 specifies the target structural anatomy of the lowered artifact: The Domain Instruction Set (diss). We will examine its target binary memory layout, fixed-width instruction formats, integer opcode execution model, bounded-memory C P U traversal algorithms, and cross-platform portability across cloud servers, air-gapped edge hardware, and browser-native WebAssembly runtimes.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > 4.7 What Follows"
+    },
+    {
+      "ordinal": 77,
+      "kind": "heading",
+      "text": "References",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC)"
+    },
+    {
+      "ordinal": 78,
+      "kind": "list",
+      "text": "Darwiche, A., and Marquis, P. (2002). A knowledge compilation map. Journal of Artificial Intelligence Research, 17, 229–264. DOI.. Ellis, K., Wong, C., Nye, M., Sablé-Meyer, M., Morales, L., Hewitt, L., Cary, L., Solar-Lezama, A., and Tenenbaum, J. B. (2021). DreamCoder: Bootstrapping inductive program synthesis with wake-sleep library learning. In Proceedings of the 42nd ACM SIGPLAN International Conference on Programming Language Design and Implementation (PLDI 2021) (pp. 835–850). DOI.. Hinton, G., Vinyals, O., and Dean, J. (2015). Distilling the knowledge in a neural network. arXiv. arXiv.. Lenat, D. B. (1995). CYC: A large-scale investment in knowledge infrastructure. Communications of the ACM, 38(11), 33–38. DOI.. Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F., Chi, E., Le, Q., and Zhou, D. (2022). Chain-of-thought prompting elicits reasoning in large language models. In Advances in Neural Information Processing Systems 35 (NeurIPS 2022). arXiv.",
+      "heading_path": "Chapter 4: Empirical Knowledge Compilation (EKC) > References"
+    }
+  ]
+}

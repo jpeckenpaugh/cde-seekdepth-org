@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Public preview{% endblock %}
+{% block content %}
+<section class="pub-hero">
+  <p class="pub-kicker">Public preview &middot; {{ site.version_label }}</p>
+  <h1>{{ site.title }}</h1>
+  <p class="pub-lede">{{ site.subtitle }}</p>
+  <p class="pub-note">{{ site.release_note }}</p>
+  <div class="pub-actions">
+    <a class="btn" href="#contents">Start reading</a>
+    <a class="btn ghost" href="/print/">Print / save PDF</a>
+    <a class="btn ghost" href="/about/">About this edition</a>
+  </div>
+  <div class="counts">
+    <span class="pill">{{ doc_count }} chapters</span>
+    <span class="pill">{{ ref_count }} references</span>
+    <span class="pill">{{ gloss_count }} glossary terms</span>
+    <span class="pill">browser TTS</span>
+  </div>
+</section>
+
+<section id="contents" class="pub-section">
+  <div class="section-head">
+    <div>
+      <h2>Contents</h2>
+      <p class="muted">Chapters 1&ndash;9 of the reference-enriched preview.</p>
+    </div>
+    <a class="btn ghost small" href="/references/">All references</a>
+  </div>
+  <ol class="public-toc">
+    {% for d in docs %}
+      <li>
+        <a href="{{ d.url }}">
+          <span class="toc-num">{{ loop.index }}</span>
+          <span class="toc-title">{{ d.title }}</span>
+        </a>
+        <span class="toc-meta">{{ '{:,}'.format(d.chars) }} chars &middot; {{ d.references|length }} refs</span>
+      </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section class="pub-section pub-callout">
+  <h2>How to read this edition</h2>
+  <div class="pub-grid">
+    <div>
+      <h3>Read or listen</h3>
+      <p>Click any paragraph to start browser narration from that point, or use the transport controls in the top bar.</p>
+    </div>
+    <div>
+      <h3>Inspect references</h3>
+      <p>Inline author&ndash;year links resolve to a chapter reference list and the global references ledger.</p>
+    </div>
+    <div>
+      <h3>Print or save</h3>
+      <p>The print edition collects all nine chapters into a paginated browser view that can be saved as PDF.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

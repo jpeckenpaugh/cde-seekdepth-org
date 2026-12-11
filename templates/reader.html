@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title }}{% endblock %}
+{% block content %}
+<p class="crumbs">
+  <a href="/">Contents</a> /
+  <span>{{ doc.doc_id }}</span>
+</p>
+
+<div class="reader-head">
+  <div>
+    <p class="pub-kicker">{{ site.version_label }} &middot; chapter {{ '%02d'|format(doc.sort_order - 1) }}</p>
+    <h1>{{ doc.title }}</h1>
+    <p class="muted">{{ '{:,}'.format(doc.chars) }} chars &middot; {{ doc.references|length }} references</p>
+    <p class="muted small">Click any paragraph to read from that point.</p>
+  </div>
+  <a class="btn ghost small" href="/print/">Print / PDF</a>
+</div>
+
+<div class="reader">
+  <article class="book">
+    {% for b in doc.blocks %}
+      <div class="block" id="b-{{ b.ordinal }}"
+           data-ordinal="{{ b.ordinal }}"
+           data-hash="{{ b.content_hash }}"
+           data-heading="{{ b.heading_path or '' }}"
+           data-quote="{{ b.content[:220] }}">
+        {{ b.html }}
+      </div>
+    {% endfor %}
+  </article>
+
+  <aside class="rail">
+    <div class="rail-card">
+      <h2>In this chapter</h2>
+      <ul class="public-headings">
+        {% for h in doc.headings %}
+          {% if h.title %}
+            <li class="level-{{ h.level }}"><a href="#b-{{ h.ordinal }}">{{ h.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="rail-card">
+      <h2>References ({{ doc.references|length }})</h2>
+      {% for s in doc.references %}
+        <div class="source-item">
+          <div class="source-head">
+            {% if s.url %}
+              <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>
+            {% else %}
+              {{ s.title }}
+            {% endif %}
+            <span class="cite-kind">{{ s.source_type }}</span>
+          </div>
+          <p class="muted small">
+            {{ s.authors }}{% if s.authors and s.year %} &middot; {% endif %}{{ s.year }}
+            {% if s.container %}&middot; {{ s.container }}{% endif %}
+          </p>
+          {% for link in s.links %}
+            <div class="source-link">
+              <span class="muted">{{ link.relation }}{% if link.locator %} &middot; {{ link.locator }}{% endif %}</span>
+              {% if link.quote %}<div class="snippet">{{ link.quote }}</div>{% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="muted small">No external references linked to this chapter.</p>
+      {% endfor %}
+      <p class="muted small"><a href="/references/">Open the full reference ledger</a></p>
+    </div>
+
+    <div class="rail-card">
+      <h2>Reader tools</h2>
+      <p class="muted small">Use the top-bar transport for narration. Glossary terms are underlined; hover or tap for definitions.</p>
+      <p class="muted small"><a href="/glossary/">Open the glossary</a></p>
+    </div>
+  </aside>
+</div>
+
+<nav class="pager">
+  {% if doc.prev %}<a href="{{ doc.prev.url }}">&larr; {{ doc.prev.title }}</a>{% else %}<span></span>{% endif %}
+  {% if doc.next %}<a href="{{ doc.next.url }}">{{ doc.next.title }} &rarr;</a>{% endif %}
+</nav>
+{% endblock %}

@@ -1,0 +1,409 @@
+{
+  "version_key": "v1.2a",
+  "doc_id": "ch06",
+  "title": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra)",
+  "blocks": [
+    {
+      "ordinal": 1,
+      "kind": "heading",
+      "text": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra)",
+      "heading_path": ""
+    },
+    {
+      "ordinal": 2,
+      "kind": "heading",
+      "text": "Six point one. Why Formal Domains First? Isolating the Compiler from Linguistic Noise",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra)"
+    },
+    {
+      "ordinal": 3,
+      "kind": "paragraph",
+      "text": "Validating a compiler architecture for deterministic semantic lowering requires an environment where failure modes can be cleanly separated. In natural-language applications, performance degradation typically stems from two tightly coupled variables: the Upper Bulb (Input Transducer) mapping unstructured, noisy prose into discrete structural representations, and the lower-layer Domain Kernel reducing those representations into executable rules without losing semantic fidelity. When a system misinterprets a complex contractual clause, determining whether the defect came from syntactic ambiguity in the source text or from an unmapped transition inside the runtime engine is inherently difficult.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.1 Why Formal Domains First? Isolating the Compiler from Linguistic Noise"
+    },
+    {
+      "ordinal": 4,
+      "kind": "paragraph",
+      "text": "Closed formal domains eliminate ingress ambiguity. A canonical symbolic expression such as 2(x + 3) - 4 = 10 has a deterministic context-free grammar, unambiguous lexing semantics, and provable ground-truth derivation paths. Recognition-based grammar formalisms pursue the same goal by excluding ambiguity from the grammar rather than resolving it after the fact (Ford, 2004). If a compiled pipeline fails to reach the correct terminal state or emits an invalid trace on a canonical formal input, the defect lies entirely within the compiler or runtime engine rather than in linguistic interpretation.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.1 Why Formal Domains First? Isolating the Compiler from Linguistic Noise"
+    },
+    {
+      "ordinal": 5,
+      "kind": "paragraph",
+      "text": "That diagnostic clarity is why domains/algebra sits alongside the statutory C three P A corpus as a foundational domain track in the companion repository (github.com/jpeckenpaugh/cde). At the same time, it is important to separate what is implemented in the repository today from the downstream compilation stages that remain on the engineering roadmap:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.1 Why Formal Domains First? Isolating the Compiler from Linguistic Noise"
+    },
+    {
+      "ordinal": 6,
+      "kind": "list",
+      "text": "What is implemented today (domains/algebra/): A working Stage 1 corpus-ingestion and human-certification workbench built around the 1,290-page OpenStax Elementary Algebra 2e textbook (Marecek et al., 2020) (54 MB PDF). It enforces source immutability, append-only human review provenance, and verified-only (X, Y) export gating. Per domains/algebra/concept.md, teacher-model interrogation, concept induction, opcode generation, and diss lowering are explicitly deferred from this initial slice.. What is empirically tested today (Chapter 7): Initial concept-induction and linear-probe experiments ran first on the statutory C three P A corpus (submodules/qsbc/), where natural-language legal sentences stress-tested semantic compression directly.. What a formal-domain diss targets (design specification): Once Stages 2 through 4 are implemented, a bounded formal domain is designed to test three core claims in isolation from prose ambiguity:. Extraction and Canonicalization: Reasoning patterns exhibited by frontier Large Language Models (L L Ms) over bounded symbolic transformations can be extracted and mapped into a finite, discrete Concept Alphabet C.. Deterministic Pruning via Tail Ablation: Tail Ablation can systematically strip pedagogical commentary, decorative restatements, and redundant intermediate checks, isolating load-bearing rewrite rules and guards while preserving derivation validity.. Static Execution Efficiency: Static Lowering can pack the resulting rule graph into an integer-encoded Domain Instruction Set (diss) artifact that executes on standard x86 or ARM CPUs within the README.md section six point four design target ceiling (< 1.0 MiB binary, < 4.0 MiB RAM, < 50.0 µs per query).",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.1 Why Formal Domains First? Isolating the Compiler from Linguistic Noise"
+    },
+    {
+      "ordinal": 8,
+      "kind": "paragraph",
+      "text": "The same compiler/runtime split is not unique to symbolic algebra. A second formal-domain analog, theseus, encodes a deterministic 5 times 5 maze as a state machine with a fixed apply(Action) surface: the same (maze, memory, actions) tuple produces the same run, and the policy-facing observation and action masks are fixed arrays. It is not an algebra implementation, and its measurements do not transfer to domains/algebra; it is useful because it illustrates the separation between a canonical state representation and a deterministic transition function that a compiled diss target relies on, in a domain whose ingress ambiguity is likewise zero.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.1 Why Formal Domains First? Isolating the Compiler from Linguistic Noise"
+    },
+    {
+      "ordinal": 9,
+      "kind": "heading",
+      "text": "The Flagship Target: An Offline Student Textbook-Tutor diss",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.1 Why Formal Domains First? Isolating the Compiler from Linguistic Noise"
+    },
+    {
+      "ordinal": 10,
+      "kind": "paragraph",
+      "text": "Why build domains/algebra/ around a real 1,290-page open textbook rather than a synthetic toy generator? Because textbook-bounded pedagogy is one of the clearest real-world applications of Compiled Domain Expertise (C D E).",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.1 Why Formal Domains First? Isolating the Compiler from Linguistic Noise > The Flagship Target: An Offline Student Textbook-Tutor DIS"
+    },
+    {
+      "ordinal": 11,
+      "kind": "paragraph",
+      "text": "Consider an Offline Student Textbook-Tutor diss running on a grade-, middle-, or high-school student's inexpensive phone or tablet. The device carries small, versioned subject diss artifacts—one per class textbook (Algebra, Biology, Civics, and so on)—running completely offline with no cloud A P I, no G P U, no privacy telemetry, and no hallucination. Within a textbook's compiled curriculum boundary D, the diss can verify answers and step-by-step work (Validate), halt explicitly when asked a question beyond the syllabus rather than improvising, quiz the student, pinpoint the exact mis-projected base proposition (C sub Delta) behind a wrong answer (Discriminate), and pull correlated practice exercises targeting that exact concept (Correlate). That step-level diagnostic role has a precedent in model-tracing cognitive tutors (Anderson et al., 1995), whose rule-based architecture differs from a compiled diss.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.1 Why Formal Domains First? Isolating the Compiler from Linguistic Noise > The Flagship Target: An Offline Student Textbook-Tutor DIS"
+    },
+    {
+      "ordinal": 12,
+      "kind": "paragraph",
+      "text": "In that architecture, a student tutor is only as trustworthy as the (X, Y) ground truth compiled into it. Before a teacher model ever interrogates an algebra textbook or lowers a single opcode, the raw PDF must be turned into immutable, citation-linked, human-certified (X, Y) compilation units. That is the exact engineering problem domains/algebra/ solves first.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.1 Why Formal Domains First? Isolating the Compiler from Linguistic Noise > The Flagship Target: An Offline Student Textbook-Tutor DIS"
+    },
+    {
+      "ordinal": 14,
+      "kind": "heading",
+      "text": "Six point two. Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra)"
+    },
+    {
+      "ordinal": 15,
+      "kind": "paragraph",
+      "text": "Before walking through an illustrative linear-equation lowering design, this section documents the two formal-domain artifacts that actually exist in submodules/cde/ today: the repository's closed-universe arithmetic specification and the domains/algebra/ ingestion and certification workbench.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.2 Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench"
+    },
+    {
+      "ordinal": 16,
+      "kind": "heading",
+      "text": "Closed-Universe Grounding: The Bounded Arithmetic Universe",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.2 Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench"
+    },
+    {
+      "ordinal": 17,
+      "kind": "paragraph",
+      "text": "In docs/cde bounded arithmetic universe.md, I documented the simplest closed formal domain that demonstrates C D E's core contract without any prose ambiguity. The note defines two nested universes over canonical question tuples X = { (a, op, b) }, terminal states Y, and discrete concepts C:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.2 Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench > Closed-Universe Grounding: The Bounded Arithmetic Universe"
+    },
+    {
+      "ordinal": 18,
+      "kind": "list",
+      "text": "Part I — Small Closed Universe (U = {0..10}, operations {+, -}):. With 11 choices for each operand and 2 operations, the entire canonical question space has exact cardinality given X| = 11 x 2 x 11 = 242. Terminal states span Y = {-10..20}, and the minimal concept alphabet is C = {ADD, SUBTRACT} U {LEFT-n, RIGHT-n : n in U}. Evaluating the claim 7 + 2 = 11 illustrates a central C D E principle: 11 is a valid, representable member of Y, yet the diss rejects the claim because the active concepts {LEFT-7, ADD, RIGHT-2} license the transition 7 + 2 to 9, not 11. Validity requires a licensed path, not merely a recognizable output token.. Part II — Extended Integer-Only Universe (U = {0..20}, operations {+, -, x, ÷}):. Expanding operands to 0..20 and adding multiplication and integer-only division yields given X| = 21 x 4 x 21 = 1,764 canonical questions. Numeric answers span Y integer = {-20..400}, augmented with two explicit boundary states:. NON-WHOLE-RESULT: the arithmetic operation is valid, but the quotient is not an integer.. UNDEFINED-DIVISION: the divisor is zero.. Four validation guard concepts—DIVISOR-NONZERO, ZERO-DIVISOR, DIVIDES-EVENLY, and NON-WHOLE-QUOTIENT—govern division transitions. When presented with (3, ÷, 2), the diss activates {LEFT-3, DIVIDE, RIGHT-2}, checks 2 != 0 and 2 does not divide 3, and routes deterministically to NON-WHOLE-RESULT rather than rounding silently or inventing a decimal outside its declared output vocabulary. Likewise, (a, ÷, 0) routes directly to UNDEFINED-DIVISION.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.2 Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench > Closed-Universe Grounding: The Bounded Arithmetic Universe"
+    },
+    {
+      "ordinal": 19,
+      "kind": "heading",
+      "text": "Implemented Artifact: The domains/algebra/ Stage 1 Workbench",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.2 Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench"
+    },
+    {
+      "ordinal": 20,
+      "kind": "paragraph",
+      "text": "Moving from a 1,764-question arithmetic universe to a real curriculum textbook introduces a practical hurdle: raw textbook PDFs are messy layout artifacts, not clean canonical ASTs. The domains/algebra/ directory implements the Stage 1 corpus-ingestion and human-certification workbench for OpenStax Elementary Algebra 2e (sources/elementary-algebra-2e - WEB.pdf, 1,290 pages, 54 MB, CC BY 4.0).",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.2 Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench > Implemented Artifact: The `domains/algebra/` Stage 1 Workbench"
+    },
+    {
+      "ordinal": 21,
+      "kind": "paragraph",
+      "text": "The workbench enforces two strict provenance invariants defined in domains/algebra/concept.md: \"Source is immutable\" and \"A parser proposes; a reviewer certifies.\" Extracted text, page coordinates, and candidate answer links are stored as immutable evidence; human corrections append new review events rather than overwriting parser output, and only items explicitly marked verified can cross the export boundary into downstream E K C stages.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.2 Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench > Implemented Artifact: The `domains/algebra/` Stage 1 Workbench"
+    },
+    {
+      "ordinal": 22,
+      "kind": "paragraph",
+      "text": "Its implemented stack (domains/algebra/workbench/) consists of:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.2 Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench > Implemented Artifact: The `domains/algebra/` Stage 1 Workbench"
+    },
+    {
+      "ordinal": 23,
+      "kind": "list",
+      "text": "Backend (workbench/backend/): FastAPI, Uvicorn, SQLAlchemy 2.0, Alembic migrations, Pydantic, and PyMuPDF (fitz) backed by SQLite (with PRAGMA foreign keys=ON, WAL mode, and FTS5). The relational schema spans 14 tables: provenance and audit tables (parser environments, ingestion runs, documents, pages, source spans, item source spans, answer source spans) alongside textbook and review tables (chapters, sections, assessment items, assessment parts, answer entries, item answer links, and the append-only review events audit log).. Stage 1 Ingestion Service (app/services/ingest stage1.py): Computes SHA-256 checksums for the document and each page, records the ParserEnvironment (Python version, git commit hash, requirements.txt SHA-256), bursts single-page PDFs and 300 DPI PNGs, extracts normalized [0.0, 1.0] bounding boxes into layout.json and source spans, classifies page types (scanned, toc, answer key, exercise list, narrative), and parses PDF /Outlines into chapters and sections. Ingestion runs through single-job background gating (202 Accepted / 409 Conflict).. Frontend (workbench/frontend/): A React 18 + Vite + TypeScript + Tailwind CSS single-page application served directly by FastAPI, providing a Corpus View, Sample Detail View with source-span evidence, Review Queue (candidate to reviewed to verified, plus rejected and needs resolution), live ingestion progress modal, and verified-only (X, Y) Export View.. Verification Suite (workbench/backend/tests/): 13 automated pytest tests (test backend.py: 6 tests, test stage1.py: 3 tests, test ingest control.py: 4 tests) verifying chapter hierarchy, review transitions, append-only audit logging, verified-only export gating, PyMuPDF page bursting, and 202/409 ingestion concurrency control. Deterministic seed data (workbench/data/mock seed.json) exercises linear equations (2x + 5 = 15), expression simplification (3(x + 4) - 2x), exponent evaluation (3 cubed + 2), and multipart items.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.2 Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench > Implemented Artifact: The `domains/algebra/` Stage 1 Workbench"
+    },
+    {
+      "ordinal": 24,
+      "kind": "paragraph",
+      "text": "Per domains/algebra/concept.md (lines 144–151), Stage 2 entity mining, symbolic OCR/normalization, teacher-model interrogation, concept induction, opcode generation, and diss lowering are explicitly deferred from this workbench slice. The walkthrough in Section six point three therefore presents the target-architecture lowering design rather than a shipped binary.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.2 Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench > Implemented Artifact: The `domains/algebra/` Stage 1 Workbench"
+    },
+    {
+      "ordinal": 26,
+      "kind": "heading",
+      "text": "Six point three. illustrative Target-Architecture Walkthrough: Lowering Linear Equations",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra)"
+    },
+    {
+      "ordinal": 27,
+      "kind": "blockquote",
+      "text": "Note (illustrative Design Specification): The pipeline stages, binary filenames (algebra.dis, algebra.dis.sym), opcode table, bitmask flags, and execution traces in this section are an illustrative target-architecture walkthrough showing how a formal linear-equation slice would lower to a diss once Stages 2–4 of the Empirical Knowledge Compilation (E K C) pipeline are implemented. None of these binaries or synthetic opcodes are shipped in submodules/cde/domains/algebra/ today, and no measured size or latency exists for them; the design targets below remain tracked as ISS-001 pending a lowering compiler and harness logs. Moreover, diss internal layouts are domain-appropriate rather than one-size-fits-all: procedural/formal domains may lower to discrete state-transition or bitmask rewrite tables like the one below, whereas statutory classification domains such as C three P A (README.md section three point one) lower to canonicalized inferences, opcodes, inference opcode map, and an int eight decision matrix.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations"
+    },
+    {
+      "ordinal": 28,
+      "kind": "heading",
+      "text": "Planned Four-Stage Compilation Pipeline (illustrative)",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations"
+    },
+    {
+      "ordinal": 29,
+      "kind": "paragraph",
+      "text": "Once certified (X, Y) pairs leave the Stage 1 workbench, offline compilation through the Empirical Knowledge Compilation (E K C) pipeline proceeds through four stages:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Planned Four-Stage Compilation Pipeline (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 31,
+      "kind": "heading",
+      "text": "Narrowed Curriculum Boundary (illustrative)",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations"
+    },
+    {
+      "ordinal": 32,
+      "kind": "paragraph",
+      "text": "While the full OpenStax Elementary Algebra 2e corpus spans exponents, polynomials, factoring, and graphing, this illustrative walkthrough isolates a single curriculum slice—single-variable linear equations over the rational numbers Q:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Narrowed Curriculum Boundary (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 33,
+      "kind": "paragraph",
+      "text": "D linear = { ax + b = c, a(bx + c) + d = ex + f : a, b, c, d, e, f in Q }",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Narrowed Curriculum Boundary (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 34,
+      "kind": "paragraph",
+      "text": "Transcendental functions (sin, cos, log), multi-variable differential systems, and calculus operations lie outside D sub linear. Consistent with the bounded-arithmetic contract in Section six point two and the Offline Student Textbook-Tutor diss, out-of-domain inputs must fail deterministically at the Quantized Waist by emitting an explicit boundary error (err out of domain in this illustrative schema) rather than attempting silent numerical approximations.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Narrowed Curriculum Boundary (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 35,
+      "kind": "heading",
+      "text": "Stage 1: Answer-Key Interrogation (illustrative)",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations"
+    },
+    {
+      "ordinal": 36,
+      "kind": "paragraph",
+      "text": "The interrogation stage would probe a frontier teacher L L M across certified (X, Y) pairs and structural variations to capture raw derivation traces. The premise that symbolic transformations are learnable structure has empirical precedent in sequence-to-sequence work on symbolic integration and differential equations (Lample and Charton, 2020), although that work trains a dedicated model rather than interrogating a general-purpose teacher. Interrogation would cover:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Stage 1: Answer-Key Interrogation (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 37,
+      "kind": "list",
+      "text": "Standard structural transformations (parenthesis expansion, like-term consolidation, additive-inverse variable isolation, coefficient division).. Degenerate edge cases (zero coefficients 0x = 0, identities x = x, contradictions 0x = 5).. Domain-boundary guards (division-by-zero risks such as x / 0 = 4, paralleling UNDEFINED-DIVISION in cde bounded arithmetic universe.md).. Malformed ingress checks (unbalanced parentheses, missing operators).",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Stage 1: Answer-Key Interrogation (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 38,
+      "kind": "heading",
+      "text": "Stage 2: Canonicalization (illustrative)",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations"
+    },
+    {
+      "ordinal": 39,
+      "kind": "paragraph",
+      "text": "Natural-language teacher explanations would be canonicalized into orthogonal bitmask predicates and discrete structural rewrite opcodes so that equivalent prose descriptions map to identical integer IDs (for example, uint16 values) defining the domain's finite Concept Alphabet C:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Stage 2: Canonicalization (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 41,
+      "kind": "heading",
+      "text": "Stage 3: Tail Ablation (illustrative)",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations"
+    },
+    {
+      "ordinal": 42,
+      "kind": "paragraph",
+      "text": "Raw teacher derivations routinely include pedagogical restatements, informal sign-check commentary, and redundant intermediate checks. Tail Ablation would test each node in the canonicalized DAG against a zero-regression verification suite, pruning steps that neither alter the deterministic state nor enforce a required invariant guard:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Stage 3: Tail Ablation (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 44,
+      "kind": "paragraph",
+      "text": "Load-bearing guards—such as verifying a != 0 prior to executing x = b / a (the algebraic counterpart to DIVISOR-NONZERO in cde bounded arithmetic universe.md)—would be preserved because ablating them breaks degenerate test cases.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Stage 3: Tail Ablation (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 45,
+      "kind": "heading",
+      "text": "Stage 4: Static Lowering (illustrative)",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations"
+    },
+    {
+      "ordinal": 46,
+      "kind": "paragraph",
+      "text": "Static Lowering would serialize the ablated dependency graph into a compact, fixed-width binary diss artifact (illustrative filename: algebra.dis) engineered against the README.md section six point four target budget (< 1.0 MiB total binary, < 4.0 MiB RAM). Following README.md section two point one, variable names, human-readable descriptions, and pedagogical trace strings would be stripped from the executable runtime image into a non-executable debug symbol table (illustrative filename: algebra.dis.sym), keeping the runtime core language-agnostic while preserving full human inspectability for tutoring and auditing. No measured artifact size is claimed; the only grounded size statement is the repository-wide design ceiling.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Stage 4: Static Lowering (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 47,
+      "kind": "heading",
+      "text": "Illustrative Predicate and Transformation Opcode Table",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations"
+    },
+    {
+      "ordinal": 48,
+      "kind": "paragraph",
+      "text": "In a bitmask-driven formal diss, state predicates and guards must use orthogonal power-of-two bit flags (0x0001, 0x0002, 0x0004, 0x0008) so multiple active conditions can be combined with bitwise or without flag collisions:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Illustrative Predicate and Transformation Opcode Table"
+    },
+    {
+      "ordinal": 50,
+      "kind": "heading",
+      "text": "Illustrative Execution Trace: 2(x + 3) - 4 = 10",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations"
+    },
+    {
+      "ordinal": 51,
+      "kind": "paragraph",
+      "text": "The diagram below traces how the target runtime would evaluate 2(x + 3) - 4 = 10 in four deterministic steps:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Illustrative Execution Trace: `2(x + 3) - 4 = 10`"
+    },
+    {
+      "ordinal": 53,
+      "kind": "list",
+      "text": "Step 1 — Feature Extraction and Ingress Parsing: A deterministic lexer converts 2(x + 3) - 4 = 10 into a compact Abstract Syntax Tree (AST), identifying the parenthesized product 2(x + 3), scalar constant -4, and equality bound 10.. Step 2 — Quantized Waist Activation: Structural features map to orthogonal predicate flags: 0x0001 (pred unexpanded paren), 0x0002 (pred like terms present), and 0x0004 (pred unisolated var). Guard 0x0008 (pred zero coeff denom) remains 0. Combining the active flags via bitwise or produces the waist bitset 0x0007.. Step 3 — Deterministic Proof-Graph Traversal: Evaluating the active bitset against the lowered transition table executes four explicit cycles:. Cycle 1: 0x0001 triggers op distribute (0x0101), expanding the expression to 2x + 6 - 4 = 10, clearing 0x0001 (waist bitset becomes 0x0006), and logging 0x0101.. Cycle 2: 0x0002 triggers op combine like (0x0102), combining the same-side constants 6 - 4 into 2x + 2 = 10, clearing 0x0002 (waist bitset becomes 0x0004), and logging 0x0102.. Cycle 3: 0x0004 triggers op isolate var (0x0103, invoking apply additive inverse to subtract 2 from both sides), reducing 2x + 2 = 10 to 2x = 8, clearing 0x0004 (waist bitset becomes 0x0000), and logging 0x0103.. Cycle 4: Because the leading coefficient of x is 2 (2 != 1) and guard 0x0008 is inactive, op divide coeff (0x0104) divides both sides by 2, yielding x = 4 and logging 0x0104.. Step 4 — Terminal Resolution and Trace Audit: With no remaining active transform rules, the engine halts and emits x = 4 alongside the replayable Proof Trace Buffer [0x0101, 0x0102, 0x0103, 0x0104]. In the Offline Student Textbook-Tutor diss, if a student instead submits x = 6 by adding 2 rather than subtracting 2 in Cycle 3, Discriminate can compare the student's trace against the licensed trace, isolate 0x0103 (apply additive inverse) as the exact mis-projected proposition C sub Delta, and use Correlate to retrieve additional additive-inverse practice items from the certified textbook corpus.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Illustrative Execution Trace: `2(x + 3) - 4 = 10`"
+    },
+    {
+      "ordinal": 54,
+      "kind": "heading",
+      "text": "Handling Degenerate and Out-of-Domain Inputs (illustrative)",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations"
+    },
+    {
+      "ordinal": 55,
+      "kind": "list",
+      "text": "Degenerate System (0(x + 2) = 7): Initial reduction yields 0 = 7. The Quantized Waist asserts guard 0x0008 (pred zero coeff denom), halting division and routing deterministically to the terminal fault state terminal contradiction.. Out-of-Domain System (sin(x) = 0.5): The ingress lexer encounters sin, which has no mapping in the Concept Alphabet C. The Quantized Waist halts immediately and raises err out of domain without executing downstream transitions or attempting floating-point approximation.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations > Handling Degenerate and Out-of-Domain Inputs (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 57,
+      "kind": "heading",
+      "text": "Six point four. Grounded Repository Metrics and Runtime Design Targets",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra)"
+    },
+    {
+      "ordinal": 58,
+      "kind": "paragraph",
+      "text": "Because Stages 2–4 lowering and a compiled C P U runner are not yet implemented for domains/algebra/, there is no measured algebra.dis benchmark against cloud L L Ms or local SLMs in the repository today. Rather than reporting unverified placeholder timings, the two tables below separate (1) what is currently built and verified in submodules/cde/domains/algebra/ from (2) the explicit edge-runtime design target ceiling specified in submodules/cde/README.md section six point four.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets"
+    },
+    {
+      "ordinal": 59,
+      "kind": "heading",
+      "text": "Part 1: Measured Stage 1 Workbench Artifacts (submodules/cde/domains/algebra/)",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets"
+    },
+    {
+      "ordinal": 61,
+      "kind": "heading",
+      "text": "Part 2: Edge Runtime Design Target Ceiling (submodules/cde/README.md section six point four — Unachieved Targets)",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets"
+    },
+    {
+      "ordinal": 62,
+      "kind": "paragraph",
+      "text": "The following figures are engineering target ceilings defined in submodules/cde/README.md section six point four, not measured benchmark results. Achieving them depends on implementing Stages 2–4 lowering and static runtime extraction:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets > Part 2: Edge Runtime Design Target Ceiling (`submodules/cde/README.md` §6.4 — Unachieved Targets)"
+    },
+    {
+      "ordinal": 64,
+      "kind": "heading",
+      "text": "Architectural Execution Contrast (Design-Spec Analysis)",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets"
+    },
+    {
+      "ordinal": 65,
+      "kind": "paragraph",
+      "text": "The structural reason a compiled diss is engineered toward microsecond-scale C P U budgets—whereas generative language models operate on millisecond-to-second budgets—lies in what happens inside a single inference step:",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets > Architectural Execution Contrast (Design-Spec Analysis)"
+    },
+    {
+      "ordinal": 68,
+      "kind": "heading",
+      "text": "Latency Architecture",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets > Architectural Execution Contrast (Design-Spec Analysis)"
+    },
+    {
+      "ordinal": 69,
+      "kind": "paragraph",
+      "text": "Generative L L Ms perform dense floating-point matrix multiplications across billions of parameters for every generated token, solving bounded symbolic derivations through iterative autoregressive sampling. By contrast, a lowered formal-domain diss is designed to evaluate bitwise predicates and fixed-width table lookups directly inside C P U cache lines, targeting < 50.0 µs / query without G P U or network dependencies.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets > Architectural Execution Contrast (Design-Spec Analysis) > Latency Architecture"
+    },
+    {
+      "ordinal": 70,
+      "kind": "heading",
+      "text": "Deterministic Execution",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets > Architectural Execution Contrast (Design-Spec Analysis)"
+    },
+    {
+      "ordinal": 71,
+      "kind": "paragraph",
+      "text": "Probabilistic models exhibit run-to-run variability due to floating-point rounding differences, G P U parallelization non-determinism, and autoregressive decoding strategies. In an integer-only diss runtime, identical state bitmasks would execute the exact same array lookups and bitwise operations, providing a structural path to bit-for-bit identical proof traces across x86, ARM, and WebAssembly targets.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets > Architectural Execution Contrast (Design-Spec Analysis) > Deterministic Execution"
+    },
+    {
+      "ordinal": 72,
+      "kind": "paragraph",
+      "text": "That bit-for-bit property is a design target for algebra.dis, but deterministic execution is already observable in adjacent local artifacts. umpire passes a 28/28 conformance matrix spanning native, wasm/Node, browser, Python, shell, replay, and snapshot paths, with the basic scenario settling at the same FNV-1a commitment (0x48f2082f6ae60e09); grail runs a byte-for-byte rebuild check in CI that fails when its committed export drifts. Those results establish that deterministic artifacts and event traces are achievable in this family of systems. They are cross-domain analogies, not measurements of an algebra-domain diss.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets > Architectural Execution Contrast (Design-Spec Analysis) > Deterministic Execution"
+    },
+    {
+      "ordinal": 73,
+      "kind": "heading",
+      "text": "Footprint and Disconnected-Edge Deployment",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets > Architectural Execution Contrast (Design-Spec Analysis)"
+    },
+    {
+      "ordinal": 74,
+      "kind": "paragraph",
+      "text": "While local small language models require gigabytes of memory to hold model weights and KV caches, a compact-domain diss engineered within the < 1.0 MiB binary / < 4.0 MiB RAM ceiling fits comfortably on constrained or air-gapped hardware. That footprint directly enables Mode 4 disconnected-edge deployment—including the Offline Student Textbook-Tutor diss on inexpensive student phones and tablets, embedded controllers, and browser-based WebAssembly runtimes—without requiring cloud connectivity.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.4 Grounded Repository Metrics and Runtime Design Targets > Architectural Execution Contrast (Design-Spec Analysis) > Footprint and Disconnected-Edge Deployment"
+    },
+    {
+      "ordinal": 76,
+      "kind": "heading",
+      "text": "Six point five. What Follows",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra)"
+    },
+    {
+      "ordinal": 77,
+      "kind": "paragraph",
+      "text": "In its current state, domains/algebra/ demonstrates the unglamorous but load-bearing Stage 1 prerequisite of Empirical Knowledge Compilation: turning a real 1,290-page textbook PDF into immutable, citation-linked, human-certified (X, Y) units before a compiler ever touches them. Alongside docs/cde bounded arithmetic universe.md and the illustrative linear-equation lowering design above, it establishes how a formal domain defines crisp boundaries, explicit fault states, and replayable proof traces.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.5 What Follows"
+    },
+    {
+      "ordinal": 78,
+      "kind": "paragraph",
+      "text": "Formal grammars, however, represent the cleanest end of the Ingress Uncertainty Axis. The real empirical test of whether teacher-model reasoning can be compressed into a compact, shared Concept Alphabet comes when the input is noisy, ambiguous natural language.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.5 What Follows"
+    },
+    {
+      "ordinal": 79,
+      "kind": "paragraph",
+      "text": "Chapter 7 (Messy Reality — Statutory Privacy Compliance (Q S B C / C three P A)) examines the repository's first empirical concept-induction experiments on the California Consumer Privacy Act (C three P A) corpus—37,284 single-label annotated sentences across 399 corporate privacy policies, including the 2,858-sentence idea-mapped subset where 8,706 raw teacher-generated ideas were provisionally compressed into 1,408 shared concepts. Chapter 7 details how Q S B C measures concept-bottleneck fidelity on real legal prose, what Experiments 1 through 4 actually proved, and what remains on the Phase 3 roadmap to lower that concept space into a standalone edge diss.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > 6.5 What Follows"
+    },
+    {
+      "ordinal": 80,
+      "kind": "heading",
+      "text": "References",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra)"
+    },
+    {
+      "ordinal": 81,
+      "kind": "list",
+      "text": "Anderson, J. R., Corbett, A. T., Koedinger, K. R., and Pelletier, R. (1995). Cognitive tutors: Lessons learned. Journal of the Learning Sciences, 4(2), 167–207. DOI.. Ford, B. (2004). Parsing expression grammars: A recognition-based syntactic foundation. In Proceedings of the 31st ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL '04) (pp. 111–122). Association for Computing Machinery. DOI.. Lample, G., and Charton, F. (2020). Deep learning for symbolic mathematics. In International Conference on Learning Representations (ICLR). arXiv.. Marecek, L., Anthony-Smith, M., and Honeycutt Mathis, A. (2020). Elementary Algebra 2e. OpenStax, Rice University. OpenStax.",
+      "heading_path": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra) > References"
+    }
+  ]
+}

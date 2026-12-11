@@ -1,0 +1,1753 @@
+{
+  "title": "Compiled Domain Expertise",
+  "subtitle": "Deterministic AI via Quantized Semantic Bottlenecks",
+  "version_key": "v1.2a",
+  "version_label": "v1.2a (references)",
+  "version_description": "Reference-enriched review branch for chapters 1-9. Read-only; based on v1.2-proposed.",
+  "source_version": "v1.2-proposed",
+  "generated_at": "2026-12-11T03:06:14+00:00",
+  "release_note": "Public preview of chapters 1-9 with embedded references. Front matter, appendices, and the postmortem remain outside this build.",
+  "documents": [
+    {
+      "doc_id": "ch01",
+      "title": "Chapter 1: Competence as a Compilation Target",
+      "sort_order": 2,
+      "path": "content/chapters/ch01.md",
+      "chars": 16929,
+      "headings": [
+        {
+          "ordinal": 1,
+          "level": 1,
+          "title": "Chapter 1: Competence as a Compilation Target"
+        },
+        {
+          "ordinal": 2,
+          "level": 2,
+          "title": "1.1 The Conflation of Acquisition and Execution"
+        },
+        {
+          "ordinal": 12,
+          "level": 2,
+          "title": "1.2 The Hidden Tax of Runtime Neural Inference"
+        },
+        {
+          "ordinal": 14,
+          "level": 3,
+          "title": "1. Parameter Bloat and Latency Ceilings"
+        },
+        {
+          "ordinal": 16,
+          "level": 3,
+          "title": "2. Silent Reasoning Failures (Right Answer, Wrong Path)"
+        },
+        {
+          "ordinal": 18,
+          "level": 3,
+          "title": "3. Stochastic Non-Determinism"
+        },
+        {
+          "ordinal": 20,
+          "level": 3,
+          "title": "4. Uninspectable Latent Mechanisms"
+        },
+        {
+          "ordinal": 22,
+          "level": 2,
+          "title": "1.3 The Five-Tier Taxonomy"
+        },
+        {
+          "ordinal": 30,
+          "level": 2,
+          "title": "1.4 The Frontier Scaling Paradox"
+        },
+        {
+          "ordinal": 38,
+          "level": 2,
+          "title": "1.5 What Follows"
+        },
+        {
+          "ordinal": 42,
+          "level": 2,
+          "title": "References"
+        }
+      ],
+      "speech_path": "api/speech/v1.2a/ch01.json",
+      "references": [
+        {
+          "key": "aho-etal-2006-compilers",
+          "source_type": "book",
+          "title": "Compilers: Principles, Techniques, and Tools",
+          "authors": "Alfred V. Aho, Monica S. Lam, Ravi Sethi, Jeffrey D. Ullman",
+          "year": "2006",
+          "container": "",
+          "publisher": "Pearson/Addison-Wesley",
+          "doi": "",
+          "url": "https://openlibrary.org/books/OL9586675M/Compilers",
+          "links": [
+            {
+              "block_ordinal": 5,
+              "relation": "background",
+              "locator": "Ch. 1 (Introduction)",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "turpin-etal-2023-unfaithful-cot",
+          "source_type": "paper",
+          "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+          "authors": "Miles Turpin, Julian Michael, Ethan Perez, Samuel R. Bowman",
+          "year": "2023",
+          "container": "Advances in Neural Information Processing Systems (NeurIPS)",
+          "publisher": "Neural Information Processing Systems Foundation",
+          "doi": "10.52202/075280-3275",
+          "url": "https://arxiv.org/abs/2305.04388",
+          "links": [
+            {
+              "block_ordinal": 17,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "CoT explanations can systematically misrepresent the true reason for a model's prediction"
+            }
+          ]
+        },
+        {
+          "key": "jones-etal-1993-partial-evaluation",
+          "source_type": "book",
+          "title": "Partial Evaluation and Automatic Program Generation",
+          "authors": "Neil D. Jones, Carsten K. Gomard, Peter Sestoft",
+          "year": "1993",
+          "container": "",
+          "publisher": "Prentice Hall",
+          "doi": "",
+          "url": "https://openlibrary.org/books/OL1408145M/Partial_evaluation_and_automatic_program_generation",
+          "links": [
+            {
+              "block_ordinal": 11,
+              "relation": "background",
+              "locator": "Ch. 1 (Introduction)",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "kaplan-etal-2020-scaling-laws",
+          "source_type": "paper",
+          "title": "Scaling Laws for Neural Language Models",
+          "authors": "Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon Child, Scott Gray, Alec Radford, Jeffrey Wu, Dario Amodei",
+          "year": "2020",
+          "container": "",
+          "publisher": "arXiv",
+          "doi": "",
+          "url": "https://arxiv.org/abs/2001.08361",
+          "links": [
+            {
+              "block_ordinal": 32,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "The loss scales as a power-law with model size, dataset size, and the amount of compute used for training"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "ch02",
+      "title": "Chapter 2: The Epistemological Contract",
+      "sort_order": 3,
+      "path": "content/chapters/ch02.md",
+      "chars": 19329,
+      "headings": [
+        {
+          "ordinal": 1,
+          "level": 1,
+          "title": "Chapter 2: The Epistemological Contract"
+        },
+        {
+          "ordinal": 2,
+          "level": 2,
+          "title": "2.1 Breaking with Classical Machine Learning"
+        },
+        {
+          "ordinal": 8,
+          "level": 2,
+          "title": "2.2 The Aparigraha Disclaimer (Relinquishing Parameter Bloat)"
+        },
+        {
+          "ordinal": 15,
+          "level": 2,
+          "title": "2.3 The Reflection in the Water Disclaimer (Operational Coordinates vs. Substance)"
+        },
+        {
+          "ordinal": 21,
+          "level": 2,
+          "title": "2.4 Instrumental Pragmatism (Type Systems Over Metaphysics)"
+        },
+        {
+          "ordinal": 27,
+          "level": 2,
+          "title": "2.5 The Map and the Territory Disclaimer (Utility Through Omission)"
+        },
+        {
+          "ordinal": 34,
+          "level": 2,
+          "title": "2.6 The Functional Compilation Paradigm"
+        },
+        {
+          "ordinal": 39,
+          "level": 3,
+          "title": "Pipeline Architecture Comparison"
+        },
+        {
+          "ordinal": 42,
+          "level": 3,
+          "title": "Structural Comparison"
+        },
+        {
+          "ordinal": 45,
+          "level": 2,
+          "title": "2.7 What Follows"
+        },
+        {
+          "ordinal": 48,
+          "level": 2,
+          "title": "References"
+        }
+      ],
+      "speech_path": "api/speech/v1.2a/ch02.json",
+      "references": [
+        {
+          "key": "aho-etal-2006-compilers",
+          "source_type": "book",
+          "title": "Compilers: Principles, Techniques, and Tools",
+          "authors": "Alfred V. Aho, Monica S. Lam, Ravi Sethi, Jeffrey D. Ullman",
+          "year": "2006",
+          "container": "",
+          "publisher": "Pearson/Addison-Wesley",
+          "doi": "",
+          "url": "https://openlibrary.org/books/OL9586675M/Compilers",
+          "links": [
+            {
+              "block_ordinal": 38,
+              "relation": "background",
+              "locator": "Ch. 1 (Introduction)",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "kaufman-etal-2012-leakage-data-mining",
+          "source_type": "paper",
+          "title": "Leakage in Data Mining: Formulation, Detection, and Avoidance",
+          "authors": "Shachar Kaufman, Saharon Rosset, Claudia Perlich, Ori Stitelman",
+          "year": "2012",
+          "container": "ACM Transactions on Knowledge Discovery from Data (TKDD)",
+          "publisher": "Association for Computing Machinery",
+          "doi": "10.1145/2382577.2382579",
+          "url": "https://doi.org/10.1145/2382577.2382579",
+          "links": [
+            {
+              "block_ordinal": 35,
+              "relation": "background",
+              "locator": "Abstract",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "jones-etal-1993-partial-evaluation",
+          "source_type": "book",
+          "title": "Partial Evaluation and Automatic Program Generation",
+          "authors": "Neil D. Jones, Carsten K. Gomard, Peter Sestoft",
+          "year": "1993",
+          "container": "",
+          "publisher": "Prentice Hall",
+          "doi": "",
+          "url": "https://openlibrary.org/books/OL1408145M/Partial_evaluation_and_automatic_program_generation",
+          "links": [
+            {
+              "block_ordinal": 38,
+              "relation": "background",
+              "locator": "Ch. 1 (Introduction)",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "grunwald-2007-mdl",
+          "source_type": "book",
+          "title": "The Minimum Description Length Principle",
+          "authors": "Peter D. Grünwald",
+          "year": "2007",
+          "container": "",
+          "publisher": "MIT Press",
+          "doi": "10.7551/mitpress/4643.001.0001",
+          "url": "https://doi.org/10.7551/mitpress/4643.001.0001",
+          "links": [
+            {
+              "block_ordinal": 28,
+              "relation": "background",
+              "locator": "Ch. 1",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "pierce-2002-types-programming-languages",
+          "source_type": "book",
+          "title": "Types and Programming Languages",
+          "authors": "Benjamin C. Pierce",
+          "year": "2002",
+          "container": "",
+          "publisher": "MIT Press",
+          "doi": "",
+          "url": "https://openlibrary.org/books/OL9468435M/Types_and_Programming_Languages",
+          "links": [
+            {
+              "block_ordinal": 23,
+              "relation": "background",
+              "locator": "Ch. 1 (Introduction)",
+              "quote": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "ch03",
+      "title": "Chapter 3: The Quantized Semantic Bottleneck Architecture (QSBA)",
+      "sort_order": 4,
+      "path": "content/chapters/ch03.md",
+      "chars": 31398,
+      "headings": [
+        {
+          "ordinal": 1,
+          "level": 1,
+          "title": "Chapter 3: The Quantized Semantic Bottleneck Architecture (QSBA)"
+        },
+        {
+          "ordinal": 2,
+          "level": 2,
+          "title": "3.1 The Architectural Imperative: Decoupling Interface from Execution"
+        },
+        {
+          "ordinal": 12,
+          "level": 2,
+          "title": "3.2 Anatomy of the Hourglass Topology"
+        },
+        {
+          "ordinal": 15,
+          "level": 3,
+          "title": "3.2.1 The Top Bulb: Input Transduction Without Leaking Entropy"
+        },
+        {
+          "ordinal": 23,
+          "level": 3,
+          "title": "3.2.2 The Thin Waist: The Domain Instruction Set and Deterministic Core"
+        },
+        {
+          "ordinal": 38,
+          "level": 3,
+          "title": "3.2.3 The Bottom Bulb: Output Transduction and Grounded Rendering"
+        },
+        {
+          "ordinal": 41,
+          "level": 2,
+          "title": "3.3 Exact Attribution, Loud Syntax Checks, and Boundary Limits"
+        },
+        {
+          "ordinal": 55,
+          "level": 2,
+          "title": "3.4 Comparative Architecture: QSBA vs. Modern AI Stacks"
+        },
+        {
+          "ordinal": 61,
+          "level": 3,
+          "title": "Architectural Tradeoff Analysis"
+        },
+        {
+          "ordinal": 65,
+          "level": 2,
+          "title": "3.5 What Follows"
+        },
+        {
+          "ordinal": 69,
+          "level": 2,
+          "title": "References"
+        }
+      ],
+      "speech_path": "api/speech/v1.2a/ch03.json",
+      "references": [
+        {
+          "key": "goodfellow-2015-adversarial-examples",
+          "source_type": "paper",
+          "title": "Explaining and Harnessing Adversarial Examples",
+          "authors": "Ian J. Goodfellow; Jonathon Shlens; Christian Szegedy",
+          "year": "2015",
+          "container": "International Conference on Learning Representations (ICLR 2015)",
+          "publisher": "ICLR",
+          "doi": "",
+          "url": "https://arxiv.org/abs/1412.6572",
+          "links": [
+            {
+              "block_ordinal": 7,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "inputs formed by applying small but intentionally worst-case perturbations to examples from the dataset, such that the perturbed input results in the model outputting an incorrect answer with high confidence"
+            }
+          ]
+        },
+        {
+          "key": "vandenoord-2017-vq-vae",
+          "source_type": "paper",
+          "title": "Neural Discrete Representation Learning",
+          "authors": "Aaron van den Oord; Oriol Vinyals; Koray Kavukcuoglu",
+          "year": "2017",
+          "container": "Advances in Neural Information Processing Systems 30 (NeurIPS 2017)",
+          "publisher": "Neural Information Processing Systems Foundation",
+          "doi": "",
+          "url": "https://arxiv.org/abs/1711.00937",
+          "links": [
+            {
+              "block_ordinal": 19,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "the encoder network outputs discrete, rather than continuous, codes"
+            }
+          ]
+        },
+        {
+          "key": "garcez-lamb-2023-neurosymbolic",
+          "source_type": "paper",
+          "title": "Neurosymbolic AI: the 3rd wave",
+          "authors": "Artur d'Avila Garcez; Luís C. Lamb",
+          "year": "2023",
+          "container": "Artificial Intelligence Review, 56, 12387-12406",
+          "publisher": "Springer",
+          "doi": "10.1007/s10462-023-10448-w",
+          "url": "https://doi.org/10.1007/s10462-023-10448-w",
+          "links": [
+            {
+              "block_ordinal": 64,
+              "relation": "background",
+              "locator": "Abstract",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "tishby-1999-information-bottleneck",
+          "source_type": "paper",
+          "title": "The information bottleneck method",
+          "authors": "Naftali Tishby; Fernando C. Pereira; William Bialek",
+          "year": "2000",
+          "container": "arXiv preprint (physics/0004057); later published in Proc. 37th Allerton Conference on Communication, Control and Computing (1999)",
+          "publisher": "arXiv",
+          "doi": "",
+          "url": "https://arxiv.org/abs/physics/0004057",
+          "links": [
+            {
+              "block_ordinal": 24,
+              "relation": "background",
+              "locator": "Abstract",
+              "quote": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "ch04",
+      "title": "Chapter 4: Empirical Knowledge Compilation (EKC)",
+      "sort_order": 5,
+      "path": "content/chapters/ch04.md",
+      "chars": 29730,
+      "headings": [
+        {
+          "ordinal": 1,
+          "level": 1,
+          "title": "Chapter 4: Empirical Knowledge Compilation (EKC)"
+        },
+        {
+          "ordinal": 2,
+          "level": 2,
+          "title": "4.1 Turning a Stochastic Model into an Offline Compiler"
+        },
+        {
+          "ordinal": 11,
+          "level": 2,
+          "title": "4.2 Stage 1: Answer-Key Interrogation"
+        },
+        {
+          "ordinal": 13,
+          "level": 3,
+          "title": "Ground-Truth Anchoring"
+        },
+        {
+          "ordinal": 17,
+          "level": 3,
+          "title": "Interrogation Mechanics"
+        },
+        {
+          "ordinal": 24,
+          "level": 3,
+          "title": "Output of Stage 1"
+        },
+        {
+          "ordinal": 26,
+          "level": 2,
+          "title": "4.3 Stage 2: Canonicalization"
+        },
+        {
+          "ordinal": 28,
+          "level": 3,
+          "title": "The Synonymy Problem"
+        },
+        {
+          "ordinal": 34,
+          "level": 3,
+          "title": "Equivalence Clustering & Structural Normalization"
+        },
+        {
+          "ordinal": 37,
+          "level": 3,
+          "title": "The Instrumental Validity Test"
+        },
+        {
+          "ordinal": 40,
+          "level": 3,
+          "title": "Output of Stage 2"
+        },
+        {
+          "ordinal": 42,
+          "level": 2,
+          "title": "4.4 Stage 3: Tail Ablation"
+        },
+        {
+          "ordinal": 44,
+          "level": 3,
+          "title": "The Ablation Loop"
+        },
+        {
+          "ordinal": 50,
+          "level": 3,
+          "title": "Guarding Against Action Aliasing"
+        },
+        {
+          "ordinal": 53,
+          "level": 3,
+          "title": "Output of Stage 3"
+        },
+        {
+          "ordinal": 56,
+          "level": 2,
+          "title": "4.5 Stage 4: Static Lowering"
+        },
+        {
+          "ordinal": 62,
+          "level": 3,
+          "title": "Severing the Teacher Model from the Core Kernel"
+        },
+        {
+          "ordinal": 65,
+          "level": 3,
+          "title": "Target Lowering Mechanics"
+        },
+        {
+          "ordinal": 67,
+          "level": 3,
+          "title": "Target Deterministic Verification Pass"
+        },
+        {
+          "ordinal": 70,
+          "level": 2,
+          "title": "4.6 The Target EKC Verification Contract"
+        },
+        {
+          "ordinal": 74,
+          "level": 2,
+          "title": "4.7 What Follows"
+        },
+        {
+          "ordinal": 77,
+          "level": 2,
+          "title": "References"
+        }
+      ],
+      "speech_path": "api/speech/v1.2a/ch04.json",
+      "references": [
+        {
+          "key": "darwiche-marquis-2002-knowledge-compilation",
+          "source_type": "paper",
+          "title": "A Knowledge Compilation Map",
+          "authors": "Adnan Darwiche; Pierre Marquis",
+          "year": "2002",
+          "container": "Journal of Artificial Intelligence Research, 17, 229-264",
+          "publisher": "AI Access Foundation",
+          "doi": "10.1613/jair.989",
+          "url": "https://doi.org/10.1613/jair.989",
+          "links": [
+            {
+              "block_ordinal": 4,
+              "relation": "background",
+              "locator": "Abstract",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "wei-2022-chain-of-thought",
+          "source_type": "paper",
+          "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+          "authors": "Jason Wei; Xuezhi Wang; Dale Schuurmans; Maarten Bosma; Brian Ichter; Fei Xia; Ed Chi; Quoc Le; Denny Zhou",
+          "year": "2022",
+          "container": "Advances in Neural Information Processing Systems 35 (NeurIPS 2022)",
+          "publisher": "Neural Information Processing Systems Foundation",
+          "doi": "",
+          "url": "https://arxiv.org/abs/2201.11903",
+          "links": [
+            {
+              "block_ordinal": 15,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "generating a chain of thought -- a series of intermediate reasoning steps -- significantly improves the ability of large language models to perform complex reasoning"
+            }
+          ]
+        },
+        {
+          "key": "lenat-1995-cyc",
+          "source_type": "paper",
+          "title": "CYC: A Large-Scale Investment in Knowledge Infrastructure",
+          "authors": "Douglas B. Lenat",
+          "year": "1995",
+          "container": "Communications of the ACM, 38(11), 33-38",
+          "publisher": "ACM",
+          "doi": "10.1145/219717.219745",
+          "url": "https://doi.org/10.1145/219717.219745",
+          "links": [
+            {
+              "block_ordinal": 3,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "a person-century of effort has gone into building CYC"
+            }
+          ]
+        },
+        {
+          "key": "hinton-2015-distilling-knowledge",
+          "source_type": "paper",
+          "title": "Distilling the Knowledge in a Neural Network",
+          "authors": "Geoffrey Hinton; Oriol Vinyals; Jeff Dean",
+          "year": "2015",
+          "container": "arXiv preprint (NIPS 2014 Deep Learning Workshop)",
+          "publisher": "arXiv",
+          "doi": "",
+          "url": "https://arxiv.org/abs/1503.02531",
+          "links": [
+            {
+              "block_ordinal": 5,
+              "relation": "background",
+              "locator": "Abstract",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "ellis-2021-dreamcoder",
+          "source_type": "paper",
+          "title": "DreamCoder: Bootstrapping Inductive Program Synthesis with Wake-Sleep Library Learning",
+          "authors": "Kevin Ellis; Catherine Wong; Maxwell Nye; Mathias Sablé-Meyer; Lucas Morales; Luke Hewitt; Luc Cary; Armando Solar-Lezama; Joshua B. Tenenbaum",
+          "year": "2021",
+          "container": "Proceedings of the 42nd ACM SIGPLAN International Conference on Programming Language Design and Implementation (PLDI 2021), 835-850",
+          "publisher": "ACM",
+          "doi": "10.1145/3453483.3454080",
+          "url": "https://doi.org/10.1145/3453483.3454080",
+          "links": [
+            {
+              "block_ordinal": 35,
+              "relation": "methodology",
+              "locator": "Abstract",
+              "quote": "A new refactoring algorithm based on E-graph matching identifies common sub-components across synthesized programs, building progressively deeper abstractions capturing the structure of the input domain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "ch05",
+      "title": "Chapter 5: The Domain Instruction Set (DIS)",
+      "sort_order": 6,
+      "path": "content/chapters/ch05.md",
+      "chars": 42958,
+      "headings": [
+        {
+          "ordinal": 1,
+          "level": 1,
+          "title": "Chapter 5: The Domain Instruction Set (DIS)"
+        },
+        {
+          "ordinal": 2,
+          "level": 2,
+          "title": "5.1 The Deliverable Is a Binary, Not a Checkpoint"
+        },
+        {
+          "ordinal": 10,
+          "level": 3,
+          "title": "Four Proposed Runtime Modes"
+        },
+        {
+          "ordinal": 13,
+          "level": 2,
+          "title": "5.2 DIS Data Model and Binary Layout Profiles"
+        },
+        {
+          "ordinal": 17,
+          "level": 3,
+          "title": "Primary Repository Specification: Normalized Relational DIS Schema (`cde/README.md` §3.1)"
+        },
+        {
+          "ordinal": 23,
+          "level": 3,
+          "title": "Illustrative Formal-Domain Binary Layout (`ILLUSTRATIVE` / `DESIGN_SPEC`)"
+        },
+        {
+          "ordinal": 28,
+          "level": 4,
+          "title": "Illustrative Binary Section Breakdown"
+        },
+        {
+          "ordinal": 31,
+          "level": 4,
+          "title": "Illustrative Formal-Domain Binary Target Layout (Summary — `DESIGN_SPEC`, Unbuilt)"
+        },
+        {
+          "ordinal": 33,
+          "level": 2,
+          "title": "5.3 The Bare-Silicon Execution Model (Target Architecture)"
+        },
+        {
+          "ordinal": 39,
+          "level": 3,
+          "title": "Bounded-Time Traversal (`ILLUSTRATIVE` Target Design)"
+        },
+        {
+          "ordinal": 47,
+          "level": 3,
+          "title": "Target Latency Budget vs. Neural Runtimes"
+        },
+        {
+          "ordinal": 53,
+          "level": 2,
+          "title": "5.4 Auditability by Construction"
+        },
+        {
+          "ordinal": 58,
+          "level": 3,
+          "title": "The Proof Trace Buffer (`ILLUSTRATIVE` Target Design)"
+        },
+        {
+          "ordinal": 62,
+          "level": 3,
+          "title": "Deterministic Replay and Symbol Resolution"
+        },
+        {
+          "ordinal": 68,
+          "level": 2,
+          "title": "5.5 Cross-Platform Portability: Server, Edge, and Browser WASM (Target Profiles)"
+        },
+        {
+          "ordinal": 72,
+          "level": 3,
+          "title": "Target Deployment Environments"
+        },
+        {
+          "ordinal": 73,
+          "level": 4,
+          "title": "1. Cloud & Microservice Backends"
+        },
+        {
+          "ordinal": 75,
+          "level": 4,
+          "title": "2. Air-Gapped & Embedded Edge Hardware"
+        },
+        {
+          "ordinal": 77,
+          "level": 4,
+          "title": "3. Browser-Native WebAssembly (WASM)"
+        },
+        {
+          "ordinal": 79,
+          "level": 4,
+          "title": "Illustrative Target Deployment Profiles (Unmeasured Design Targets)"
+        },
+        {
+          "ordinal": 82,
+          "level": 2,
+          "title": "5.6 What Follows"
+        },
+        {
+          "ordinal": 87,
+          "level": 2,
+          "title": "References"
+        }
+      ],
+      "speech_path": "api/speech/v1.2a/ch05.json",
+      "references": [
+        {
+          "key": "haas-2017-webassembly",
+          "source_type": "paper",
+          "title": "Bringing the Web up to Speed with WebAssembly",
+          "authors": "Andreas Haas; Andreas Rossberg; Derek L. Schuff; Ben L. Titzer; Michael Holman; Dan Gohman; Luke Wagner; Alon Zakai; JF Bastien",
+          "year": "2017",
+          "container": "Proceedings of the 38th ACM SIGPLAN Conference on Programming Language Design and Implementation (PLDI '17)",
+          "publisher": "Association for Computing Machinery",
+          "doi": "10.1145/3062341.3062363",
+          "url": "https://doi.org/10.1145/3062341.3062363",
+          "links": [
+            {
+              "block_ordinal": 69,
+              "relation": "background",
+              "locator": "pp. 185–200",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "aho-corasick-1975-string-matching",
+          "source_type": "paper",
+          "title": "Efficient String Matching: An Aid to Bibliographic Search",
+          "authors": "Alfred V. Aho; Margaret J. Corasick",
+          "year": "1975",
+          "container": "Communications of the ACM",
+          "publisher": "Association for Computing Machinery",
+          "doi": "10.1145/360825.360855",
+          "url": "https://doi.org/10.1145/360825.360855",
+          "links": [
+            {
+              "block_ordinal": 35,
+              "relation": "background",
+              "locator": "pp. 333–340",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "leroy-2009-compcert",
+          "source_type": "paper",
+          "title": "Formal Verification of a Realistic Compiler",
+          "authors": "Xavier Leroy",
+          "year": "2009",
+          "container": "Communications of the ACM",
+          "publisher": "Association for Computing Machinery",
+          "doi": "10.1145/1538788.1538814",
+          "url": "https://doi.org/10.1145/1538788.1538814",
+          "links": [
+            {
+              "block_ordinal": 8,
+              "relation": "background",
+              "locator": "pp. 107–115",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "necula-1997-proof-carrying-code",
+          "source_type": "paper",
+          "title": "Proof-Carrying Code",
+          "authors": "George C. Necula",
+          "year": "1997",
+          "container": "Proceedings of the 24th ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL '97), 106–119",
+          "publisher": "Association for Computing Machinery",
+          "doi": "10.1145/263699.263712",
+          "url": "https://doi.org/10.1145/263699.263712",
+          "links": [
+            {
+              "block_ordinal": 63,
+              "relation": "background",
+              "locator": "pp. 106–119",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "forgy-1982-rete",
+          "source_type": "paper",
+          "title": "Rete: A Fast Algorithm for the Many Pattern/Many Object Pattern Match Problem",
+          "authors": "Charles L. Forgy",
+          "year": "1982",
+          "container": "Artificial Intelligence",
+          "publisher": "Elsevier",
+          "doi": "10.1016/0004-3702(82)90020-0",
+          "url": "https://doi.org/10.1016/0004-3702(82)90020-0",
+          "links": [
+            {
+              "block_ordinal": 14,
+              "relation": "background",
+              "locator": "pp. 17–37",
+              "quote": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "ch06",
+      "title": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra)",
+      "sort_order": 7,
+      "path": "content/chapters/ch06.md",
+      "chars": 33438,
+      "headings": [
+        {
+          "ordinal": 1,
+          "level": 1,
+          "title": "Chapter 6: Crisp Boundaries — Compiling Formal Domains (domains/algebra)"
+        },
+        {
+          "ordinal": 2,
+          "level": 2,
+          "title": "6.1 Why Formal Domains First? Isolating the Compiler from Linguistic Noise"
+        },
+        {
+          "ordinal": 9,
+          "level": 3,
+          "title": "The Flagship Target: An Offline Student Textbook-Tutor DIS"
+        },
+        {
+          "ordinal": 14,
+          "level": 2,
+          "title": "6.2 Repository Reality: Bounded Arithmetic and the Stage 1 Algebra Workbench"
+        },
+        {
+          "ordinal": 16,
+          "level": 3,
+          "title": "Closed-Universe Grounding: The Bounded Arithmetic Universe"
+        },
+        {
+          "ordinal": 19,
+          "level": 3,
+          "title": "Implemented Artifact: The `domains/algebra/` Stage 1 Workbench"
+        },
+        {
+          "ordinal": 26,
+          "level": 2,
+          "title": "6.3 `ILLUSTRATIVE` Target-Architecture Walkthrough: Lowering Linear Equations"
+        },
+        {
+          "ordinal": 28,
+          "level": 3,
+          "title": "Planned Four-Stage Compilation Pipeline (`ILLUSTRATIVE`)"
+        },
+        {
+          "ordinal": 31,
+          "level": 3,
+          "title": "Narrowed Curriculum Boundary (`ILLUSTRATIVE`)"
+        },
+        {
+          "ordinal": 35,
+          "level": 3,
+          "title": "Stage 1: Answer-Key Interrogation (`ILLUSTRATIVE`)"
+        },
+        {
+          "ordinal": 38,
+          "level": 3,
+          "title": "Stage 2: Canonicalization (`ILLUSTRATIVE`)"
+        },
+        {
+          "ordinal": 41,
+          "level": 3,
+          "title": "Stage 3: Tail Ablation (`ILLUSTRATIVE`)"
+        },
+        {
+          "ordinal": 45,
+          "level": 3,
+          "title": "Stage 4: Static Lowering (`ILLUSTRATIVE`)"
+        },
+        {
+          "ordinal": 47,
+          "level": 3,
+          "title": "Illustrative Predicate and Transformation Opcode Table"
+        },
+        {
+          "ordinal": 50,
+          "level": 3,
+          "title": "Illustrative Execution Trace: `2(x + 3) - 4 = 10`"
+        },
+        {
+          "ordinal": 54,
+          "level": 3,
+          "title": "Handling Degenerate and Out-of-Domain Inputs (`ILLUSTRATIVE`)"
+        },
+        {
+          "ordinal": 57,
+          "level": 2,
+          "title": "6.4 Grounded Repository Metrics and Runtime Design Targets"
+        },
+        {
+          "ordinal": 59,
+          "level": 3,
+          "title": "Part 1: Measured Stage 1 Workbench Artifacts (`submodules/cde/domains/algebra/`)"
+        },
+        {
+          "ordinal": 61,
+          "level": 3,
+          "title": "Part 2: Edge Runtime Design Target Ceiling (`submodules/cde/README.md` §6.4 — Unachieved Targets)"
+        },
+        {
+          "ordinal": 64,
+          "level": 3,
+          "title": "Architectural Execution Contrast (Design-Spec Analysis)"
+        },
+        {
+          "ordinal": 68,
+          "level": 4,
+          "title": "Latency Architecture"
+        },
+        {
+          "ordinal": 70,
+          "level": 4,
+          "title": "Deterministic Execution"
+        },
+        {
+          "ordinal": 73,
+          "level": 4,
+          "title": "Footprint and Disconnected-Edge Deployment"
+        },
+        {
+          "ordinal": 76,
+          "level": 2,
+          "title": "6.5 What Follows"
+        },
+        {
+          "ordinal": 80,
+          "level": 2,
+          "title": "References"
+        }
+      ],
+      "speech_path": "api/speech/v1.2a/ch06.json",
+      "references": [
+        {
+          "key": "anderson-1995-cognitive-tutors",
+          "source_type": "paper",
+          "title": "Cognitive Tutors: Lessons Learned",
+          "authors": "John R. Anderson; Albert T. Corbett; Kenneth R. Koedinger; Ray Pelletier",
+          "year": "1995",
+          "container": "Journal of the Learning Sciences",
+          "publisher": "Routledge",
+          "doi": "10.1207/s15327809jls0402_2",
+          "url": "https://doi.org/10.1207/s15327809jls0402_2",
+          "links": [
+            {
+              "block_ordinal": 11,
+              "relation": "background",
+              "locator": "pp. 167-207 (article; model-tracing tutor architecture)",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "lample-charton-2020-symbolic-mathematics",
+          "source_type": "paper",
+          "title": "Deep Learning for Symbolic Mathematics",
+          "authors": "Guillaume Lample; Francois Charton",
+          "year": "2020",
+          "container": "International Conference on Learning Representations (ICLR)",
+          "publisher": "",
+          "doi": "",
+          "url": "https://arxiv.org/abs/1912.01412",
+          "links": [
+            {
+              "block_ordinal": 36,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "they can be surprisingly good at more elaborated tasks in mathematics, such as symbolic integration and solving differential equations"
+            }
+          ]
+        },
+        {
+          "key": "openstax-elementary-algebra-2e",
+          "source_type": "book",
+          "title": "Elementary Algebra 2e",
+          "authors": "Lynn Marecek; MaryAnne Anthony-Smith; Andrea Honeycutt Mathis",
+          "year": "2020",
+          "container": "OpenStax textbook",
+          "publisher": "OpenStax, Rice University",
+          "doi": "",
+          "url": "https://openstax.org/details/books/elementary-algebra-2e",
+          "links": [
+            {
+              "block_ordinal": 6,
+              "relation": "background",
+              "locator": "OpenStax book record, elementary-algebra-2e (2020 PDF edition)",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "ford-2004-parsing-expression-grammars",
+          "source_type": "paper",
+          "title": "Parsing Expression Grammars: A Recognition-Based Syntactic Foundation",
+          "authors": "Bryan Ford",
+          "year": "2004",
+          "container": "Proceedings of the 31st ACM SIGPLAN-SIGACT Symposium on Principles of Programming Languages (POPL '04)",
+          "publisher": "Association for Computing Machinery",
+          "doi": "10.1145/964001.964011",
+          "url": "https://doi.org/10.1145/964001.964011",
+          "links": [
+            {
+              "block_ordinal": 4,
+              "relation": "background",
+              "locator": "Abstract",
+              "quote": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "ch07",
+      "title": "Chapter 7: Messy Reality — Statutory Privacy Compliance (QSBC / C3PA)",
+      "sort_order": 8,
+      "path": "content/chapters/ch07.md",
+      "chars": 29417,
+      "headings": [
+        {
+          "ordinal": 1,
+          "level": 1,
+          "title": "Chapter 7: Messy Reality — Statutory Privacy Compliance (QSBC / C3PA)"
+        },
+        {
+          "ordinal": 2,
+          "level": 2,
+          "title": "7.1 Leaving Formal Grammars Behind"
+        },
+        {
+          "ordinal": 9,
+          "level": 2,
+          "title": "7.2 Dataset Preparation: Upstream Parsing & Document-Grouped Partitioning"
+        },
+        {
+          "ordinal": 11,
+          "level": 3,
+          "title": "Corpus Scale and Upstream Provenance Tooling"
+        },
+        {
+          "ordinal": 17,
+          "level": 3,
+          "title": "The Cross-Document Leakage Trap"
+        },
+        {
+          "ordinal": 20,
+          "level": 3,
+          "title": "Mutually Exclusive Document-Grouped Splits"
+        },
+        {
+          "ordinal": 26,
+          "level": 2,
+          "title": "7.3 Statutory Compression: Distilling 1,408 Shared Concepts"
+        },
+        {
+          "ordinal": 28,
+          "level": 3,
+          "title": "Phase 1–2 in Practice: Teacher Introspection and MiniLM Clustering"
+        },
+        {
+          "ordinal": 32,
+          "level": 3,
+          "title": "Exp 3: Singleton Ablation and the 1,408-Concept Core"
+        },
+        {
+          "ordinal": 36,
+          "level": 3,
+          "title": "Representative Shared Concepts from `submodules/qsbc/`"
+        },
+        {
+          "ordinal": 39,
+          "level": 2,
+          "title": "7.4 Analytically Exact Attribution and Target Runtime Trace"
+        },
+        {
+          "ordinal": 40,
+          "level": 3,
+          "title": "How the Current QSBC Prototype Scores a Sentence"
+        },
+        {
+          "ordinal": 46,
+          "level": 3,
+          "title": "Target DIS Classification Trace (`ILLUSTRATIVE`)"
+        },
+        {
+          "ordinal": 49,
+          "level": 3,
+          "title": "Why Linear Attribution Matters for Compliance Review"
+        },
+        {
+          "ordinal": 53,
+          "level": 2,
+          "title": "7.5 Empirical Evaluation: Real `exp1`–`exp4` Results & The Phase 3 Wall"
+        },
+        {
+          "ordinal": 55,
+          "level": 3,
+          "title": "Measured Benchmark Results (`submodules/qsbc/`)"
+        },
+        {
+          "ordinal": 59,
+          "level": 3,
+          "title": "Edge Runtime Target Budget (Unachieved Design Specification)"
+        },
+        {
+          "ordinal": 62,
+          "level": 3,
+          "title": "Candid Lessons Learned"
+        },
+        {
+          "ordinal": 64,
+          "level": 4,
+          "title": "1. Long-Tail Compression Works—Up to a Coverage Boundary"
+        },
+        {
+          "ordinal": 66,
+          "level": 4,
+          "title": "2. The Phase 3 Extraction Wall and Multi-Clause Boundaries"
+        },
+        {
+          "ordinal": 71,
+          "level": 4,
+          "title": "3. Strict Document-Grouped Validation Exposed Reality Early"
+        },
+        {
+          "ordinal": 73,
+          "level": 2,
+          "title": "7.6 What Follows"
+        },
+        {
+          "ordinal": 76,
+          "level": 2,
+          "title": "References"
+        }
+      ],
+      "speech_path": "api/speech/v1.2a/ch07.json",
+      "references": [
+        {
+          "key": "c3pa-dataset-musa-2024",
+          "source_type": "dataset",
+          "title": "C3PA Dataset (CCPA Privacy Policy Provision Annotations)",
+          "authors": "Maaz Bin Musa et al.",
+          "year": "2024",
+          "container": "GitHub repository MaazBinMusa/C3PA_Dataset",
+          "publisher": "GitHub",
+          "doi": "",
+          "url": "https://github.com/MaazBinMusa/C3PA_Dataset",
+          "links": [
+            {
+              "block_ordinal": 12,
+              "relation": "dataset",
+              "locator": "Repository at pinned commit d482b942542dc434d3052064504d64133b7f5ab6; Htmls/DB (230) + Htmls/WS (170)",
+              "quote": "400 total privacy policy documents split into two subsets: DB (230 documents) and WS (170 documents)"
+            }
+          ]
+        },
+        {
+          "key": "musa-etal-2024-c3pa",
+          "source_type": "paper",
+          "title": "C3PA: An Open Dataset of Expert-Annotated and Regulation-Aware Privacy Policies to Enable Scalable Regulatory Compliance Audits",
+          "authors": "Maaz Bin Musa, Steven M. Winston, Garrison Allen, Jacob Schiller, Kevin Moore, Sean Quick, Johnathan Melvin, Padmini Srinivasan, Mihailis E. Diamantis, Rishab Nithyanand",
+          "year": "2024",
+          "container": "Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing",
+          "publisher": "Association for Computational Linguistics",
+          "doi": "10.18653/v1/2024.emnlp-main.217",
+          "url": "https://aclanthology.org/2024.emnlp-main.217/",
+          "links": [
+            {
+              "block_ordinal": 4,
+              "relation": "defines",
+              "locator": "Abstract",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "cal-civ-code-1798",
+          "source_type": "legal",
+          "title": "California Consumer Privacy Act of 2018 (as amended by the California Privacy Rights Act of 2020)",
+          "authors": "State of California",
+          "year": "2018/2020",
+          "container": "California Civil Code, Title 1.81.5",
+          "publisher": "California Legislative Information",
+          "doi": "",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?division=3.&lawCode=CIV&part=4.&title=1.81.5.",
+          "links": [
+            {
+              "block_ordinal": 4,
+              "relation": "legal-authority",
+              "locator": "Cal. Civ. Code §1798.130(a)(5)",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "zheng-2023-llm-as-judge",
+          "source_type": "paper",
+          "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+          "authors": "Lianmin Zheng; Wei-Lin Chiang; Ying Sheng; Siyuan Zhuang; Zhanghao Wu; Yonghao Zhuang; Zi Lin; Zhuohan Li; Dacheng Li; Eric P. Xing; Hao Zhang; Joseph E. Gonzalez; Ion Stoica",
+          "year": "2023",
+          "container": "Advances in Neural Information Processing Systems 36 (NeurIPS 2023)",
+          "publisher": "Neural Information Processing Systems Foundation",
+          "doi": "10.52202/075280-2020",
+          "url": "https://arxiv.org/abs/2306.05685",
+          "links": [
+            {
+              "block_ordinal": 50,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "We examine the usage and limitations of LLM-as-a-judge, including position, verbosity, and self-enhancement biases, as well as limited reasoning ability"
+            }
+          ]
+        },
+        {
+          "key": "kaufman-etal-2012-leakage-data-mining",
+          "source_type": "paper",
+          "title": "Leakage in Data Mining: Formulation, Detection, and Avoidance",
+          "authors": "Shachar Kaufman, Saharon Rosset, Claudia Perlich, Ori Stitelman",
+          "year": "2012",
+          "container": "ACM Transactions on Knowledge Discovery from Data (TKDD)",
+          "publisher": "Association for Computing Machinery",
+          "doi": "10.1145/2382577.2382579",
+          "url": "https://doi.org/10.1145/2382577.2382579",
+          "links": [
+            {
+              "block_ordinal": 18,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "Deemed “one of the top ten data mining mistakes”, leakage is the introduction of information about the target that should not be legitimately available to mine from."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "ch08",
+      "title": "Chapter 8: Where CDE Breaks",
+      "sort_order": 9,
+      "path": "content/chapters/ch08.md",
+      "chars": 36106,
+      "headings": [
+        {
+          "ordinal": 1,
+          "level": 1,
+          "title": "Chapter 8: Where CDE Breaks"
+        },
+        {
+          "ordinal": 2,
+          "level": 2,
+          "title": "8.1 Honesty About Architectural Limits"
+        },
+        {
+          "ordinal": 10,
+          "level": 2,
+          "title": "8.2 The Ingress Problem: The Fragile Top Bulb"
+        },
+        {
+          "ordinal": 14,
+          "level": 3,
+          "title": "The Empirical Wall: Measured Phase 3 Collapse in `qsbc` Exp 4"
+        },
+        {
+          "ordinal": 22,
+          "level": 3,
+          "title": "Trading Plausible Hallucinations for Silent False Negatives"
+        },
+        {
+          "ordinal": 30,
+          "level": 3,
+          "title": "The Hybrid Ingress Dilemma"
+        },
+        {
+          "ordinal": 36,
+          "level": 3,
+          "title": "Proposed Ingress Mitigation Patterns (`DESIGN_SPEC`)"
+        },
+        {
+          "ordinal": 38,
+          "level": 4,
+          "title": "1. Dual-Signal Coverage Checks (`DESIGN_SPEC`)"
+        },
+        {
+          "ordinal": 43,
+          "level": 4,
+          "title": "2. Constrained Structural Ingress (`DESIGN_SPEC`)"
+        },
+        {
+          "ordinal": 45,
+          "level": 4,
+          "title": "3. Bounded Abstention Thresholds (`DESIGN_SPEC`)"
+        },
+        {
+          "ordinal": 47,
+          "level": 2,
+          "title": "8.3 Action Aliasing: Confident Wrongness Under Quantization"
+        },
+        {
+          "ordinal": 49,
+          "level": 3,
+          "title": "Empirical Precedent: Singleton Pruning Collapse in `qsbc` Exp 3"
+        },
+        {
+          "ordinal": 53,
+          "level": 3,
+          "title": "Formal Structure of Representation Collision"
+        },
+        {
+          "ordinal": 59,
+          "level": 3,
+          "title": "Why Action Aliasing Is Uniquely Dangerous"
+        },
+        {
+          "ordinal": 62,
+          "level": 3,
+          "title": "Illustrative Example: The Nested Legal Exception (`ILLUSTRATIVE`)"
+        },
+        {
+          "ordinal": 70,
+          "level": 3,
+          "title": "Proposed Action Aliasing Mitigation Patterns (`DESIGN_SPEC`)"
+        },
+        {
+          "ordinal": 72,
+          "level": 4,
+          "title": "1. Adversarial Minimal-Pair Testing (`DESIGN_SPEC`)"
+        },
+        {
+          "ordinal": 76,
+          "level": 4,
+          "title": "2. Minimum-Separation Invariants (`DESIGN_SPEC`)"
+        },
+        {
+          "ordinal": 78,
+          "level": 2,
+          "title": "8.4 Domain Drift: When Closed Domains Stop Being Closed"
+        },
+        {
+          "ordinal": 81,
+          "level": 3,
+          "title": "Two Modes of Domain Drift (`DESIGN_SPEC`)"
+        },
+        {
+          "ordinal": 86,
+          "level": 3,
+          "title": "Target Operational Architecture: Drift Detection & Escalation (`DESIGN_SPEC`)"
+        },
+        {
+          "ordinal": 89,
+          "level": 3,
+          "title": "Loud Syntax Faults as Observability Signals (`DESIGN_SPEC`)"
+        },
+        {
+          "ordinal": 92,
+          "level": 2,
+          "title": "8.5 Failure Mode and Guardrail Matrix"
+        },
+        {
+          "ordinal": 95,
+          "level": 2,
+          "title": "8.6 What Follows"
+        },
+        {
+          "ordinal": 98,
+          "level": 2,
+          "title": "References"
+        }
+      ],
+      "speech_path": "api/speech/v1.2a/ch08.json",
+      "references": [
+        {
+          "key": "gama-2014-concept-drift-survey",
+          "source_type": "paper",
+          "title": "A survey on concept drift adaptation",
+          "authors": "João Gama; Indrė Žliobaitė; Albert Bifet; Mykola Pechenizkiy; Abdelhamid Bouchachia",
+          "year": "2014",
+          "container": "ACM Computing Surveys, 46(4), 1–37",
+          "publisher": "Association for Computing Machinery",
+          "doi": "10.1145/2523813",
+          "url": "https://doi.org/10.1145/2523813",
+          "links": [
+            {
+              "block_ordinal": 80,
+              "relation": "background",
+              "locator": "Sec. 1 (Introduction)",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "geifman-2017-selective-classification",
+          "source_type": "paper",
+          "title": "Selective Classification for Deep Neural Networks",
+          "authors": "Yonatan Geifman; Ran El-Yaniv",
+          "year": "2017",
+          "container": "Advances in Neural Information Processing Systems 30 (NIPS 2017), 4878–4887",
+          "publisher": "Curran Associates",
+          "doi": "",
+          "url": "https://arxiv.org/abs/1705.08500",
+          "links": [
+            {
+              "block_ordinal": 46,
+              "relation": "methodology",
+              "locator": "Abstract",
+              "quote": "At test time, the classifier rejects instances as needed, to grant the desired risk (with high probability)."
+            }
+          ]
+        },
+        {
+          "key": "geirhos-2020-shortcut-learning",
+          "source_type": "paper",
+          "title": "Shortcut learning in deep neural networks",
+          "authors": "Robert Geirhos; Jörn-Henrik Jacobsen; Claudio Michaelis; Richard S. Zemel; Wieland Brendel; Matthias Bethge; Felix A. Wichmann",
+          "year": "2020",
+          "container": "Nature Machine Intelligence, 2, 665–673",
+          "publisher": "Nature Portfolio",
+          "doi": "10.1038/s42256-020-00257-z",
+          "url": "https://doi.org/10.1038/s42256-020-00257-z",
+          "links": [
+            {
+              "block_ordinal": 19,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "Shortcuts are decision rules that perform well on standard benchmarks but fail to transfer to more challenging testing conditions, such as real-world scenarios."
+            }
+          ]
+        },
+        {
+          "key": "ji-2023-hallucination-survey",
+          "source_type": "paper",
+          "title": "Survey of Hallucination in Natural Language Generation",
+          "authors": "Ziwei Ji; Nayeon Lee; Rita Frieske; Tiezheng Yu; Dan Su; Yan Xu; Etsuko Ishii; Ye Jin Bang; Andrea Madotto; Pascale Fung",
+          "year": "2023",
+          "container": "ACM Computing Surveys, 55(12), 1–38",
+          "publisher": "Association for Computing Machinery",
+          "doi": "10.1145/3571730",
+          "url": "https://doi.org/10.1145/3571730",
+          "links": [
+            {
+              "block_ordinal": 23,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "deep learning based generation is prone to hallucinate unintended text, which degrades the system performance and fails to meet user expectations in many real-world scenarios."
+            }
+          ]
+        },
+        {
+          "key": "damour-2022-underspecification",
+          "source_type": "paper",
+          "title": "Underspecification Presents Challenges for Credibility in Modern Machine Learning",
+          "authors": "Alexander D'Amour; Katherine Heller; Dan Moldovan; Ben Adlam; Babak Alipanahi; Alex Beutel; Christina Chen; Jonathan Deaton; Jacob Eisenstein; Matthew D. Hoffman; Farhad Hormozdiari; Neil Houlsby; Shaobo Hou; Ghassen Jerfel; Alan Karthikesalingam; Mario Lucic; Yian Ma; Cory McLean; Diana Mincu; Akinori Mitani; Andrea Montanari; Zachary Nado; Vivek Natarajan; Christopher Nielson; Thomas F. Osborne; Rajiv Raman; Kim Ramasamy; Rory Sayres; Jessica Schrouff; Martin Seneviratne; Shannon Sequeira; Harini Suresh; Victor Veitch; Max Vladymyrov; Xuezhi Wang; Kellie Webster; Steve Yadlowsky; Taedong Yun; Xiaohua Zhai; D. Sculley",
+          "year": "2022",
+          "container": "Journal of Machine Learning Research, 23(226), 1–61",
+          "publisher": "JMLR",
+          "doi": "",
+          "url": "https://www.jmlr.org/papers/volume23/20-1335/20-1335.pdf",
+          "links": [
+            {
+              "block_ordinal": 20,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "Predictors returned by underspecified pipelines are often treated as equivalent based on their training domain performance, but we show here that such predictors can behave very differently in deployment domains."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "doc_id": "ch09",
+      "title": "Chapter 9: Operating and Versioning Compiled Expertise",
+      "sort_order": 10,
+      "path": "content/chapters/ch09.md",
+      "chars": 33489,
+      "headings": [
+        {
+          "ordinal": 1,
+          "level": 1,
+          "title": "Chapter 9: Operating and Versioning Compiled Expertise"
+        },
+        {
+          "ordinal": 2,
+          "level": 2,
+          "title": "9.1 Treating Compiled Expertise Like Production Code"
+        },
+        {
+          "ordinal": 12,
+          "level": 2,
+          "title": "9.2 Incremental Empirical Knowledge Compilation (Incremental EKC)"
+        },
+        {
+          "ordinal": 17,
+          "level": 3,
+          "title": "The Target Incremental EKC Workflow"
+        },
+        {
+          "ordinal": 19,
+          "level": 3,
+          "title": "Mandatory Full Recompile Triggers"
+        },
+        {
+          "ordinal": 22,
+          "level": 2,
+          "title": "9.3 Continuous Integration Pipelines for Domain Instruction Sets"
+        },
+        {
+          "ordinal": 28,
+          "level": 3,
+          "title": "The Five Target CI/CD Release Gates"
+        },
+        {
+          "ordinal": 29,
+          "level": 4,
+          "title": "Gate 1: Build & Lowering Verification (Target)"
+        },
+        {
+          "ordinal": 31,
+          "level": 4,
+          "title": "Gate 2: Compilation Audits & Boundary Enforcement (Target)"
+        },
+        {
+          "ordinal": 35,
+          "level": 4,
+          "title": "Gate 3: Ablation Diff Audit (Target)"
+        },
+        {
+          "ordinal": 38,
+          "level": 4,
+          "title": "Gate 4: Cross-Target Bitwise Parity Testing (Target)"
+        },
+        {
+          "ordinal": 42,
+          "level": 4,
+          "title": "Gate 5: Shadow-Mode Canary Deployment (Target)"
+        },
+        {
+          "ordinal": 45,
+          "level": 2,
+          "title": "9.4 The Architectural Decision Matrix"
+        },
+        {
+          "ordinal": 50,
+          "level": 3,
+          "title": "Production Architecture Selection Heuristic"
+        },
+        {
+          "ordinal": 54,
+          "level": 2,
+          "title": "9.5 Epilogue: From Probabilistic Prompting to Engineered Competence"
+        },
+        {
+          "ordinal": 66,
+          "level": 3,
+          "title": "Technical Appendices & Reference Materials • Read Full Appendices (A–C)"
+        },
+        {
+          "ordinal": 69,
+          "level": 2,
+          "title": "References"
+        }
+      ],
+      "speech_path": "api/speech/v1.2a/ch09.json",
+      "references": [
+        {
+          "key": "humble-farley-2010-continuous-delivery",
+          "source_type": "book",
+          "title": "Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation",
+          "authors": "Jez Humble; David Farley",
+          "year": "2010",
+          "container": "",
+          "publisher": "Addison-Wesley Professional",
+          "doi": "",
+          "url": "https://openlibrary.org/isbn/9780321601919",
+          "links": [
+            {
+              "block_ordinal": 23,
+              "relation": "background",
+              "locator": "Ch. 5 (Anatomy of the Deployment Pipeline)",
+              "quote": ""
+            }
+          ]
+        },
+        {
+          "key": "sculley-2015-hidden-technical-debt",
+          "source_type": "paper",
+          "title": "Hidden Technical Debt in Machine Learning Systems",
+          "authors": "D. Sculley; Gary Holt; Daniel Golovin; Eugene Davydov; Todd Phillips; Dietmar Ebner; Vinay Chaudhary; Michael Young; Jean-François Crespo; Dan Dennison",
+          "year": "2015",
+          "container": "Advances in Neural Information Processing Systems 28 (NIPS 2015)",
+          "publisher": "Curran Associates",
+          "doi": "",
+          "url": "https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html",
+          "links": [
+            {
+              "block_ordinal": 3,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "we find it is common to incur massive ongoing maintenance costs in real-world ML systems."
+            }
+          ]
+        },
+        {
+          "key": "lamb-zacchiroli-2021-reproducible-builds",
+          "source_type": "paper",
+          "title": "Reproducible Builds: Increasing the Integrity of Software Supply Chains",
+          "authors": "Chris Lamb; Stefano Zacchiroli",
+          "year": "2021",
+          "container": "IEEE Software, 39(2), 62–70",
+          "publisher": "IEEE Computer Society",
+          "doi": "10.1109/MS.2021.3073045",
+          "url": "https://doi.org/10.1109/MS.2021.3073045",
+          "links": [
+            {
+              "block_ordinal": 39,
+              "relation": "supports",
+              "locator": "Abstract",
+              "quote": "if we can guarantee that building a given source tree always generates bit-for-bit identical results, we can establish trust in these artifacts by comparing outputs acquired from multiple, independent builders."
+            }
+          ]
+        },
+        {
+          "key": "semver-2-0-0",
+          "source_type": "standard",
+          "title": "Semantic Versioning 2.0.0",
+          "authors": "Tom Preston-Werner",
+          "year": "2013",
+          "container": "",
+          "publisher": "semver.org",
+          "doi": "",
+          "url": "https://semver.org/",
+          "links": [
+            {
+              "block_ordinal": 9,
+              "relation": "supports",
+              "locator": "Summary",
+              "quote": "Given a version number MAJOR.MINOR.PATCH, increment the: MAJOR version when you make incompatible API changes"
+            }
+          ]
+        },
+        {
+          "key": "samuel-2010-tuf",
+          "source_type": "paper",
+          "title": "Survivable Key Compromise in Software Update Systems",
+          "authors": "Justin Samuel; Nick Mathewson; Justin Cappos; Roger Dingledine",
+          "year": "2010",
+          "container": "Proceedings of the 17th ACM Conference on Computer and Communications Security (CCS '10), 61–72",
+          "publisher": "Association for Computing Machinery",
+          "doi": "10.1145/1866307.1866315",
+          "url": "https://doi.org/10.1145/1866307.1866315",
+          "links": [
+            {
+              "block_ordinal": 8,
+              "relation": "background",
+              "locator": "Abstract; §2 (Threat Model)",
+              "quote": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

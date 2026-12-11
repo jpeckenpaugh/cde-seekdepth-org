@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Glossary{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/">Contents</a> / Glossary</p>
+<div class="section-head">
+  <div>
+    <h1>Glossary</h1>
+    <p class="muted">{{ glossary.terms|length }} terms &middot; three reading modes</p>
+  </div>
+  <input id="gloss-search" class="gloss-search" type="search" placeholder="Filter terms&hellip;">
+</div>
+
+{% for t in glossary.terms %}
+<section class="card gloss-entry" id="{{ t.slug }}" data-term="{{ t.term|lower }}" data-search="{{ (t.term ~ ' ' ~ (t.aliases|join(' ')))|lower }}">
+  <div class="gloss-title">
+    <h2>{{ t.term }}</h2>
+    {% if t.status %}<span class="cite-kind">{{ t.status }}</span>{% endif %}
+    {% if t.category %}<span class="muted">{{ t.category }}</span>{% endif %}
+  </div>
+  {% if t.aliases %}<p class="muted small">Also: {{ t.aliases|join(', ') }}</p>{% endif %}
+  <div class="gloss-levels">
+    {% for level in glossary.levels %}
+      {% set d = t.definitions.get(level) %}
+      <div class="gloss-level">
+        <h3>{{ glossary.labels[level] }}</h3>
+        {% if d %}
+          <div class="prose">{{ d.body }}</div>
+          {% if d.sources %}
+            <ul class="gloss-sources">
+              {% for s in d.sources %}
+                <li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.label }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        {% else %}
+          <p class="muted">Not written yet.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

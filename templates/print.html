@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Print edition{% endblock %}
+{% block content %}
+<div class="print-toolbar">
+  <div>
+    <p class="pub-kicker">Print / PDF</p>
+    <h1>{{ site.title }}</h1>
+    <p class="muted">{{ site.version_label }} &middot; {{ docs|length }} chapters</p>
+  </div>
+  <button class="btn" type="button" onclick="window.print()">Print / save PDF</button>
+</div>
+<p class="pub-note print-note">Use your browser’s print dialog and choose “Save as PDF.” Page breaks are configured for chapters and headings.</p>
+
+<div class="print-book book">
+{% for d in docs %}
+  <section class="print-chapter" id="print-{{ d.doc_id }}">
+    <h1>{{ d.title }}</h1>
+    {% for b in d.blocks %}
+      <div class="block" id="b-{{ b.ordinal }}">{{ b.html }}</div>
+    {% endfor %}
+  </section>
+{% endfor %}
+</div>
+
+<style>
+  @media print {
+    .topbar, .foot, .print-toolbar, .print-note { display: none !important; }
+    body { background: #fff; }
+    main { max-width: none; padding: 0; }
+    .print-book { display: block; }
+    .print-chapter { break-before: page; }
+    .print-chapter:first-child { break-before: auto; }
+    .print-chapter h1 { break-after: avoid; }
+    .print-chapter h2, .print-chapter h3 { break-after: avoid; }
+    .block { break-inside: avoid-page; }
+    .skip-print { display: none !important; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+{% endblock %}

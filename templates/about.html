@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}About this edition{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/">Contents</a> / About</p>
+<h1>About this edition</h1>
+<p class="pub-lede">{{ site.title }} &mdash; {{ site.subtitle }}</p>
+<p>{{ site.release_note }}</p>
+
+<div class="pub-grid">
+  <div class="card">
+    <h2>Release</h2>
+    <p><strong>{{ site.version_label }}</strong></p>
+    <p class="muted small">Generated {{ site.generated_at }}</p>
+    <p class="muted small">Source variant: {{ site.source_version or site.version_key }}</p>
+  </div>
+  <div class="card">
+    <h2>Contents</h2>
+    <p>{{ doc_count if doc_count is defined else docs|length }} chapters &middot; {{ ref_count }} references &middot; {{ gloss_count }} glossary terms</p>
+    <p class="muted small">Front matter, appendices, and the postmortem are intentionally outside this preview.</p>
+  </div>
+  <div class="card">
+    <h2>Status</h2>
+    <p>This is a public preview, not a final publication.</p>
+    <p class="muted small">References and glossary definitions remain under editorial review. Licensing and citation terms are not final.</p>
+  </div>
+</div>
+
+<section class="pub-section">
+  <h2>Provenance</h2>
+  <p>The public reader is built from the same ledger as the editorial edition. The machine-readable release manifest is available at <a href="/release.json">/release.json</a>.</p>
+  <ul>
+    <li>Content: chapters 1&ndash;9 from the reference-enriched variant.</li>
+    <li>References: author&ndash;year links plus per-chapter and global reference lists.</li>
+    <li>Reader: browser narration, glossary modes, search, and a print/PDF view.</li>
+  </ul>
+</section>
+
+<section class="pub-section">
+  <h2>Editorial notes</h2>
+  <p class="muted">The public edition intentionally hides proposals, internal notes, citation-pool status, verification workflow, and edit controls. Those remain in the private editorial ledger.</p>
+</section>
+{% endblock %}

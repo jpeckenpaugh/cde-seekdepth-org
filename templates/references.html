@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}References{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/">Contents</a> / References</p>
+<div class="section-head">
+  <div>
+    <h1>References</h1>
+    <p class="muted">{{ references|length }} sources linked to the reference-enriched chapters.</p>
+  </div>
+  <input id="ref-search" class="gloss-search" type="search" placeholder="Filter references&hellip;">
+</div>
+<p class="pub-note">
+  These references are part of the public preview and remain under editorial review.
+  Verified and proposed source status is intentionally not exposed in the public reader.
+</p>
+
+{% for s in references %}
+<section class="card citation-card ref-card" id="{{ s.key }}" data-search="{{ (s.key ~ ' ' ~ s.title ~ ' ' ~ s.authors ~ ' ' ~ s.source_type)|lower }}">
+  <div class="citation-title">
+    {% if s.url %}
+      <a href="{{ s.url }}" target="_blank" rel="noopener noreferrer"><strong>{{ s.title }}</strong></a>
+    {% else %}
+      <strong>{{ s.title }}</strong>
+    {% endif %}
+    <span class="cite-kind">{{ s.source_type }}</span>
+    {% if s.doi %}<span class="cite-alt">DOI {{ s.doi }}</span>{% endif %}
+  </div>
+  <p class="muted small">
+    {{ s.authors }}{% if s.authors and s.year %} &middot; {% endif %}{{ s.year }}
+    {% if s.container %}&middot; {{ s.container }}{% endif %}
+    {% if s.publisher %}&middot; {{ s.publisher }}{% endif %}
+  </p>
+  {% if s.url %}
+    <p class="small"><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.url }}</a></p>
+  {% endif %}
+  <div class="ref-cited">
+    Cited in:
+    {% for d in s.docs %}
+      <a href="{{ d.url }}{% if d.block_ordinal %}#b-{{ d.block_ordinal }}{% endif %}">{{ d.doc_id }}</a>{% if not loop.last %}, {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% else %}
+<p class="muted">No references in this release.</p>
+{% endfor %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function () {
+  const search = document.getElementById('ref-search');
+  if (!search) return;
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    document.querySelectorAll('.ref-card').forEach((card) => {
+      const hay = (card.dataset.search || card.textContent).toLowerCase();
+      card.hidden = Boolean(q) && !hay.includes(q);
+    });
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,547 @@
+{
+  "version_key": "v1.2a",
+  "doc_id": "ch08",
+  "title": "Chapter 8: Where CDE Breaks",
+  "blocks": [
+    {
+      "ordinal": 1,
+      "kind": "heading",
+      "text": "Chapter 8: Where C D E Breaks",
+      "heading_path": ""
+    },
+    {
+      "ordinal": 2,
+      "kind": "heading",
+      "text": "Eight point one. Honesty About Architectural Limits",
+      "heading_path": "Chapter 8: Where CDE Breaks"
+    },
+    {
+      "ordinal": 3,
+      "kind": "paragraph",
+      "text": "Every sound software architecture trades one class of failure modes for another. Distributed databases trade strict immediate consistency for partition tolerance; garbage-collected memory-safe languages trade manual pointer control for runtime garbage-collector pauses. An engineering specification earns trust not by claiming zero defects or universal applicability, but by explicitly defining its operating boundaries and naming the exact conditions under which its invariants break.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.1 Honesty About Architectural Limits"
+    },
+    {
+      "ordinal": 4,
+      "kind": "paragraph",
+      "text": "Compiled Domain Expertise (C D E) is designed to eliminate core vulnerabilities of general-purpose L L M deployments inside bounded domains: runtime stochastic hallucination within the decision core, uninspectable latent reasoning inside high-dimensional embeddings, multi-gigabyte model footprints, and multi-second G P U inference latency. In the Quantized Semantic Bottleneck Architecture (Q S B A), the Thin Waist—the compiled Domain Instruction Set (diss) kernel—is designed to be strictly deterministic, analytically auditable through exact concept-level attribution (Attribution jk = W jk s k), and executable on standard CPUs. In the submodules/cde specification, compact single-statute domains target a < 1.0 MiB total binary ceiling and < 50 µs integer-only C P U latency; today, the submodules/qsbc prototype verifies the ~17 KB int eight downstream linear head (1,408 x 12), while total < 1.0 MiB binary packaging and < 50 µs runtime execution remain unachieved design targets contingent on Phase 3 static lowering.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.1 Honesty About Architectural Limits"
+    },
+    {
+      "ordinal": 5,
+      "kind": "paragraph",
+      "text": "However, C D E does not eliminate the fundamental difficulty of mapping an open, adversarial world into a closed, discrete instruction set. By shifting computational work from runtime neural inference to compile-time discrete reduction, C D E concentrates its failure modes at the boundaries of the system.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.1 Honesty About Architectural Limits"
+    },
+    {
+      "ordinal": 6,
+      "kind": "paragraph",
+      "text": "When operating a Domain Instruction Set (diss) in real-world production environments rather than closed evaluation splits, three primary structural failure modes emerge:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.1 Honesty About Architectural Limits"
+    },
+    {
+      "ordinal": 7,
+      "kind": "list",
+      "text": "The Ingress Problem: Unstructured, adversarial, or out-of-vocabulary inputs fail to project cleanly at the Top Bulb (input transducer), corrupting or under-specifying the opcode vector before the Thin Waist even begins execution.. Action Aliasing: Over-aggressive semantic quantization or tail ablation collapses distinct real-world states into identical opcode signatures, yielding 100% confident, repeatable, yet incorrect terminal decisions.. Domain Drift: A closed, versioned domain mutates over time while the compiled artifact remains static, resulting in fast, deterministic enforcement of obsolete rules.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.1 Honesty About Architectural Limits"
+    },
+    {
+      "ordinal": 8,
+      "kind": "paragraph",
+      "text": "Understanding, detecting, and mitigating these three failure modes is mandatory for operating C D E systems safely in mission-critical environments—whether deployed standalone (Modes 1 and 4) or alongside generative L L Ms (Modes 2 and 3).",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.1 Honesty About Architectural Limits"
+    },
+    {
+      "ordinal": 10,
+      "kind": "heading",
+      "text": "Eight point two. The Ingress Problem: The Fragile Top Bulb",
+      "heading_path": "Chapter 8: Where CDE Breaks"
+    },
+    {
+      "ordinal": 11,
+      "kind": "paragraph",
+      "text": "The Q S B A hourglass established in Chapter 3 enforces a sharp structural asymmetry: the Thin Waist (the target compiled diss kernel) is syntactically sound and strictly deterministic over its bounded domain, whereas the Top Bulb (the input transducer) must translate unconstrained prose X into discrete concept opcodes C sub k before the Bottom Bulb renders explanatory or structured output.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb"
+    },
+    {
+      "ordinal": 13,
+      "kind": "paragraph",
+      "text": "In natural-language domains—such as the Q S B C 12-class statutory classifier for the California Consumer Privacy Act corpus (C three P A) examined in Chapter 7—the input space X is intrinsically open-ended. The fundamental tension of the Top Bulb is projecting an infinite continuous surface onto a finite set of discrete concept opcodes without introducing silent false negatives or stochastic noise.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb"
+    },
+    {
+      "ordinal": 14,
+      "kind": "heading",
+      "text": "The Empirical Wall: Measured Phase 3 Collapse in qsbc Exp 4",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb"
+    },
+    {
+      "ordinal": 15,
+      "kind": "paragraph",
+      "text": "The Ingress Problem is not a hypothetical concern; it is the exact empirical boundary measured in submodules/qsbc Experiment 4 (exp4 stageA extraction colab.ipynb) and formalized in submodules/cde/README.md section four point one. As the repository specification states, the epistemic integrity layer protects downstream of concept extraction:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Empirical Wall: Measured Phase 3 Collapse in `qsbc` Exp 4"
+    },
+    {
+      "ordinal": 16,
+      "kind": "blockquote",
+      "text": "If the upstream input transducer misprojects an input X into an incorrect yet internally well-formed opcode sequence C', the core engine will deterministically evaluate a valid derivation for the wrong problem. Global system integrity is therefore fundamentally bounded by the precision of the Phase 3 extraction pipeline.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Empirical Wall: Measured Phase 3 Collapse in `qsbc` Exp 4"
+    },
+    {
+      "ordinal": 17,
+      "kind": "paragraph",
+      "text": "On the 2,858-sample (390-document, 60/40 zero-overlap) C three P A benchmark, replacing oracle Stage-A concepts with a fast linear ridge TF-IDF extractor (X to B hat, predicting top-3 activations across 1,408 shared concepts) exposed severe ingress overfitting:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Empirical Wall: Measured Phase 3 Collapse in `qsbc` Exp 4"
+    },
+    {
+      "ordinal": 18,
+      "kind": "list",
+      "text": "Stage-A Extraction Collapse: The ridge TF-IDF extractor dropped from 0.915 Train Recall@3 to 0.098 Test Recall@3 on unseen corporate privacy policies.. Downstream Stage-B Degradation: Feeding those noisy projected opcodes into the Stage-B linear probe (LR(X + B hat to Y)) collapsed test performance to 0.6135 Accuracy / 0.6142 Macro-F1—falling 4.24 percentage points below the concept-blind LR(X to Y) text-only floor (0.6559 Accuracy / 0.6581 Macro-F1) and 13.33 percentage points below the Exp 3 shared-concept oracle ceiling (0.7468 Accuracy / 0.7488 Macro-F1).",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Empirical Wall: Measured Phase 3 Collapse in `qsbc` Exp 4"
+    },
+    {
+      "ordinal": 19,
+      "kind": "paragraph",
+      "text": "This train-to-test collapse is a textbook instance of shortcut learning, in which decision rules that perform well on standard benchmarks fail to transfer to challenging real-world conditions (Geirhos et al., 2020).",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Empirical Wall: Measured Phase 3 Collapse in `qsbc` Exp 4"
+    },
+    {
+      "ordinal": 20,
+      "kind": "paragraph",
+      "text": "When the Top Bulb fails to generalize across unseen corporate drafting, the downstream deterministic head cannot rescue the prediction. Aggregate held-out scores can mask exactly this kind of pipeline fragility, because predictors with equivalent training-domain performance may behave very differently in deployment (D'Amour et al., 2022). Crossing this Phase 3 wall is why submodules/cde/README.md section six point two defines a two-step extraction roadmap: Step A uses a build-time neural feasibility probe (such as DeBERTa-v3, alongside testing compositional factorization into ACTOR x ACTION x OBJECT x MODALITY) to verify whether concepts are learnable from raw text, followed by Step B static program lowering into multi-pass Aho-Corasick lexical anchors, sparse compositional decision lists, and quantized n-gram cascades.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Empirical Wall: Measured Phase 3 Collapse in `qsbc` Exp 4"
+    },
+    {
+      "ordinal": 21,
+      "kind": "paragraph",
+      "text": "Two local examples bracket this boundary. The c3pa-sentence-label-parser is a concrete upstream ingress stage: it extracts sentence boundaries from policy HTML and filters headings, table cells, and UI controls before sentence-level C three P A classification, so a loss there occurs before any classifier runs. The reflections repository is the human-context analog: a deliberately lossy narrative is explicitly subordinated to pushed commits and tests when the two disagree. Neither is a C D E runtime; together they show why projection loss is easiest to catch when an independent artifact can contradict the projection.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Empirical Wall: Measured Phase 3 Collapse in `qsbc` Exp 4"
+    },
+    {
+      "ordinal": 22,
+      "kind": "heading",
+      "text": "Trading Plausible Hallucinations for Silent False Negatives",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb"
+    },
+    {
+      "ordinal": 23,
+      "kind": "paragraph",
+      "text": "When standard L L M applications fail, they often fail via fluent, plausible-sounding hallucinations (Ji et al., 2023)—fabricating clauses, inventing statutory citations, or rationalizing an unsupported answer that requires semantic auditing to catch.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Trading Plausible Hallucinations for Silent False Negatives"
+    },
+    {
+      "ordinal": 24,
+      "kind": "paragraph",
+      "text": "C D E prevents generative hallucination inside the Thin Waist by constraining execution to a compiled, domain-appropriate diss structure (such as canonicalized inferences, opcodes, inference opcode map, and an int eight decision matrix for statutory classification, or rewrite rules and state-transition tables for formal domains). However, as qsbc Exp 4 demonstrates, if an ingress parser relies on brittle lexical patterns or under-generalized extractors, it introduces an equally serious failure mode: silent false negatives.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Trading Plausible Hallucinations for Silent False Negatives"
+    },
+    {
+      "ordinal": 25,
+      "kind": "paragraph",
+      "text": "To illustrate how silent omission propagates in a target statutory adjudication diss (illustrative / design spec—synthetic policy clause, opcodes, and verdicts extending beyond qsbc's 12-class sentence classifier), consider a corporate policy containing novel legal drafting:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Trading Plausible Hallucinations for Silent False Negatives"
+    },
+    {
+      "ordinal": 26,
+      "kind": "paragraph",
+      "text": "\"The company reserves the right to initiate strategic data-monetization syndication with select third-party telemetry vendors.\"",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Trading Plausible Hallucinations for Silent False Negatives"
+    },
+    {
+      "ordinal": 27,
+      "kind": "paragraph",
+      "text": "If the ingress parser fails to map \"strategic data-monetization syndication\" to the illustrative canonical concept sale of personal info (synthetic opcode C sub 118), the parser omits C sub 118 from the intermediate bitset. Because the phrase does not trigger a hard syntax error, no proposed err unmapped concept (design spec) fault is raised.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Trading Plausible Hallucinations for Silent False Negatives"
+    },
+    {
+      "ordinal": 28,
+      "kind": "paragraph",
+      "text": "The Thin Waist receives a clean, incomplete bitset. In a compiled target runtime, it would evaluate its decision structure deterministically, verify that all present opcodes satisfy statutory requirements, and return an illustrative verdict of compliant accompanied by a clean, traceable execution log. The deterministic core functioned as specified; it was rendered blind by silent omission at the ingress boundary.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Trading Plausible Hallucinations for Silent False Negatives"
+    },
+    {
+      "ordinal": 30,
+      "kind": "heading",
+      "text": "The Hybrid Ingress Dilemma",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb"
+    },
+    {
+      "ordinal": 31,
+      "kind": "paragraph",
+      "text": "To increase phrasing recall and capture novel expressions, architects may consider placing a small neural classifier or Small Language Model (SLM) in the Top Bulb to perform entity and concept extraction before passing opcodes to the Thin Waist—a tension directly reflected in submodules/cde/README.md section six point two's distinction between Step A (build-time DeBERTa-v3 probe) and Step B (static C P U lowering).",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Hybrid Ingress Dilemma"
+    },
+    {
+      "ordinal": 32,
+      "kind": "paragraph",
+      "text": "This introduces the Hybrid Ingress Dilemma:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Hybrid Ingress Dilemma"
+    },
+    {
+      "ordinal": 33,
+      "kind": "list",
+      "text": "Pure Lexical Ingress (design spec target): 100% deterministic, low-latency on standard CPUs, and zero variance, but brittle—carrying a high risk of silent false negatives on novel jargon or complex syntax, as demonstrated empirically by qsbc Exp 4's ridge TF-IDF collapse.. Neural / SLM Ingress: Higher phrasing recall and greater robustness to typos and stylistic variation, but re-introduces non-determinism, floating-point variance, runtime footprint overhead, and potential misclassification at the front door.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Hybrid Ingress Dilemma"
+    },
+    {
+      "ordinal": 34,
+      "kind": "paragraph",
+      "text": "A product-scale analog of the hybrid stack appears in C P, Live Vive dot net: semi-structured job prose and messaging coexist with a frozen J S O N A P I contract and strict role and state enforcement. That is the shape in which structured ingress shrinks the ambiguous surface before a deterministic gate—an analogy for the hybrid architecture, not an implementation of C D E.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Hybrid Ingress Dilemma"
+    },
+    {
+      "ordinal": 35,
+      "kind": "paragraph",
+      "text": "In an illustrative negation failure, if a neural ingress model misclassifies \"We do not sell data\" as activating synthetic opcode C sub 118 (sale of personal info), the Thin Waist deterministic kernel will enforce the wrong rule with 100% repeatability. Determinism in the Thin Waist guarantees only the deterministic propagation of ingress errors: garbage in, deterministic garbage out—the exact misprojection boundary documented in submodules/cde/README.md section four point one and empirically observed in qsbc Exp 4.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > The Hybrid Ingress Dilemma"
+    },
+    {
+      "ordinal": 36,
+      "kind": "heading",
+      "text": "Proposed Ingress Mitigation Patterns (design spec)",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb"
+    },
+    {
+      "ordinal": 37,
+      "kind": "paragraph",
+      "text": "None of the following runtime guardrails are implemented in the current Ring 1 prototypes; they define proposed design spec ingress patterns for securing the Top Bulb in production C D E deployments:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Proposed Ingress Mitigation Patterns (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 38,
+      "kind": "heading",
+      "text": "One. Dual-Signal Coverage Checks (design spec)",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Proposed Ingress Mitigation Patterns (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 39,
+      "kind": "paragraph",
+      "text": "Every input string X processed by the Top Bulb would undergo character-span coverage analysis, categorizing spans into:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Proposed Ingress Mitigation Patterns (`DESIGN_SPEC`) > 1. Dual-Signal Coverage Checks (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 40,
+      "kind": "list",
+      "text": "Mapped Spans: Tokens explicitly resolved to one or more concept opcodes C sub k.. Boilerplate Spans: Tokens matching known, low-risk structural template text (for example, standard legal headers or transitional phrases).. Unhandled Spans: Non-boilerplate tokens activating zero opcodes.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Proposed Ingress Mitigation Patterns (`DESIGN_SPEC`) > 1. Dual-Signal Coverage Checks (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 41,
+      "kind": "paragraph",
+      "text": "If the ratio of Unhandled Spans to total input length exceeds a configured threshold tau coverage (a proposed design spec parameter), the runtime refuses to execute the Thin Waist and raises an explicit proposed err low coverage fault:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Proposed Ingress Mitigation Patterns (`DESIGN_SPEC`) > 1. Dual-Signal Coverage Checks (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 43,
+      "kind": "heading",
+      "text": "Two. Constrained Structural Ingress (design spec)",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Proposed Ingress Mitigation Patterns (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 44,
+      "kind": "paragraph",
+      "text": "Wherever feasible—particularly in Mode 1 standalone services and Mode 4 constrained-edge systems—deployments should minimize or eliminate unconstrained natural-language ingress entirely. Moving ingress upstream into structured formats (J S O N Schema A P I payloads, typed ASTs from deterministic parsers, or explicit UI selections) shrinks the ambiguous surface area before data ever reaches the Thin Waist.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Proposed Ingress Mitigation Patterns (`DESIGN_SPEC`) > 2. Constrained Structural Ingress (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 45,
+      "kind": "heading",
+      "text": "Three. Bounded Abstention Thresholds (design spec)",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Proposed Ingress Mitigation Patterns (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 46,
+      "kind": "paragraph",
+      "text": "When lightweight neural models or SLMs are used at the Top Bulb for concept projection (or during Mode 2 co-execution alongside generative L L Ms), they should operate under strict abstention bounds rather than emitting probabilistic best guesses. Building on the confidence-gating (tau) and decile-quantization ablations sketched in submodules/qsbc/docs/Q S B C CONCEPT.md section three point four, any opcode activation falling within an ambiguous confidence band [p low, p high] would trigger abstention and escalate the segment rather than passing a speculative bit vector to the diss kernel. This is the reject-option, or selective-classification, formulation: the classifier abstains on low-confidence instances to hold a target risk (Geifman and El-Yaniv, 2017).",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.2 The Ingress Problem: The Fragile Top Bulb > Proposed Ingress Mitigation Patterns (`DESIGN_SPEC`) > 3. Bounded Abstention Thresholds (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 47,
+      "kind": "heading",
+      "text": "Eight point three. Action Aliasing: Confident Wrongness Under Quantization",
+      "heading_path": "Chapter 8: Where CDE Breaks"
+    },
+    {
+      "ordinal": 48,
+      "kind": "paragraph",
+      "text": "Action Aliasing is a structural failure mode unique to systems that perform discrete space reduction. It occurs when aggressive canonicalization (Stage 2 of Empirical Knowledge Compilation (E K C)) or tail ablation (Stage 3) collapses two semantically distinct inputs requiring different real-world terminal actions into the identical discrete opcode signature.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization"
+    },
+    {
+      "ordinal": 49,
+      "kind": "heading",
+      "text": "Empirical Precedent: Singleton Pruning Collapse in qsbc Exp 3",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization"
+    },
+    {
+      "ordinal": 50,
+      "kind": "paragraph",
+      "text": "A concrete, measured precursor to Action Aliasing appears directly in submodules/qsbc Experiment 3 (results/exp3/sample ideas shared.csv, examined in Chapter 7). Pruning 7,298 singleton ideas (support < 2—an 83.8% vocabulary reduction from 8,706 down to 1,408 shared concepts) preserved nearly all overall probe accuracy (0.7541 to 0.7468, -0.72 percentage points) because the Exp 3 probe LR(X + C to Y) still had access to raw surface text X. However, that same singleton pruning left 568 of the 2,858 samples (19.9%) with completely empty shared-concept vectors (C = []).",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Empirical Precedent: Singleton Pruning Collapse in `qsbc` Exp 3"
+    },
+    {
+      "ordinal": 51,
+      "kind": "paragraph",
+      "text": "In a pure C to Y deterministic diss kernel—where raw surface text X is removed after ingress—all 568 of those samples spanning multiple CPRA categories would collide onto the identical empty concept signature C = [] and receive the same default output. That measured coverage gap is the exact structural hazard that Action Aliasing formalizes.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Empirical Precedent: Singleton Pruning Collapse in `qsbc` Exp 3"
+    },
+    {
+      "ordinal": 52,
+      "kind": "paragraph",
+      "text": "A repository-scale analog of the same trade-off appears in grail, Live Vive dot net: its resolution parameter collapses commit bursts into anchors, and longer resolutions collapse further (for one repository, four anchors at 1d, three at 2d, and two at 7d). That is a real quantization-by-omission trade-off, but it compresses temporal detail rather than semantic states; it illustrates the mechanism, not a C D E opcode collision.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Empirical Precedent: Singleton Pruning Collapse in `qsbc` Exp 3"
+    },
+    {
+      "ordinal": 53,
+      "kind": "heading",
+      "text": "Formal Structure of Representation Collision",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization"
+    },
+    {
+      "ordinal": 54,
+      "kind": "paragraph",
+      "text": "Mathematically, let X sub one and X sub two be two distinct real-world inputs requiring distinct ground-truth terminal states Y 1 != Y 2. Action Aliasing occurs when the projection function P(X) to C maps both inputs to the exact same opcode vector:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Formal Structure of Representation Collision"
+    },
+    {
+      "ordinal": 55,
+      "kind": "paragraph",
+      "text": "P(X 1) = C X and P(X 2) = C X",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Formal Structure of Representation Collision"
+    },
+    {
+      "ordinal": 56,
+      "kind": "paragraph",
+      "text": "Because a pure C to Y compiled diss kernel operates strictly on opcode vector C sub X (without falling back to raw surface features X), it must deterministically evaluate to a single terminal state Y sub eval:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Formal Structure of Representation Collision"
+    },
+    {
+      "ordinal": 57,
+      "kind": "paragraph",
+      "text": "diss(C X) = Y 1 ==> Incorrect output Y 1 for input X 2",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Formal Structure of Representation Collision"
+    },
+    {
+      "ordinal": 59,
+      "kind": "heading",
+      "text": "Why Action Aliasing Is Uniquely Dangerous",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization"
+    },
+    {
+      "ordinal": 60,
+      "kind": "paragraph",
+      "text": "In a standard probabilistic L L M deployment, when an input contains subtle, conflicting, or rare exceptional clauses, the model's output distribution can flatten, sometimes surfacing measurable uncertainty or hedged text (for example, \"This clause appears compliant, but may depend on specific exceptions...\").",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Why Action Aliasing Is Uniquely Dangerous"
+    },
+    {
+      "ordinal": 61,
+      "kind": "paragraph",
+      "text": "A compiled discrete diss kernel does not hedge; it is a deterministic state machine executing low-level instructions (whereas the current qsbc linear prototype still emits real-valued class logits). When two distinct inputs alias onto the same integer opcode vector, a compiled diss kernel evaluates its compiled decision structure deterministically and returns a single terminal state with zero runtime variance and a clean, well-structured—yet fundamentally incorrect—proof trace.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Why Action Aliasing Is Uniquely Dangerous"
+    },
+    {
+      "ordinal": 62,
+      "kind": "heading",
+      "text": "Illustrative Example: The Nested Legal Exception (illustrative)",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization"
+    },
+    {
+      "ordinal": 63,
+      "kind": "paragraph",
+      "text": "To illustrate how tail pruning triggers Action Aliasing in a richer statutory adjudication domain beyond qsbc's 12-class sentence classifier (illustrative—synthetic clauses, opcodes, threshold, and verdicts), consider two consumer deletion statements:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Illustrative Example: The Nested Legal Exception (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 64,
+      "kind": "list",
+      "text": "Input X sub one: \"We delete all personal data upon verified consumer request.\". Input X sub two: \"We delete all personal data upon verified consumer request, except biometric authentication logs retained for 90 days under internal security policy.\"",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Illustrative Example: The Nested Legal Exception (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 65,
+      "kind": "paragraph",
+      "text": "The illustrative ground-truth terminal states are:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Illustrative Example: The Nested Legal Exception (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 66,
+      "kind": "list",
+      "text": "Y 1 = DELETION UNCONDITIONAL. Y 2 = DELETION WITH EXCEPTION (requiring validation against statutory exceptions such as CCPA § 1798.105(d)(2)).",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Illustrative Example: The Nested Legal Exception (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 67,
+      "kind": "paragraph",
+      "text": "Suppose that during Stage 3 Tail Ablation, an E K C optimizer prunes illustrative opcode C sub 899 (biometric exemption claimed) because it appears in less than an illustrative 0.05% of training documents (analogous to qsbc Exp 3's singleton threshold support < 2). Both X sub one and X sub two then project to the identical quantized opcode vector:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Illustrative Example: The Nested Legal Exception (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 68,
+      "kind": "paragraph",
+      "text": "C {X 1} = [C 0401] and C {X 2} = [C 0401]",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Illustrative Example: The Nested Legal Exception (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 69,
+      "kind": "paragraph",
+      "text": "A pure C to Y diss kernel executing [C 0401] would output deletion unconditional for both statements. X sub two has aliased onto X sub one, producing a repeatable, auditable compliance failure.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Illustrative Example: The Nested Legal Exception (`ILLUSTRATIVE`)"
+    },
+    {
+      "ordinal": 70,
+      "kind": "heading",
+      "text": "Proposed Action Aliasing Mitigation Patterns (design spec)",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization"
+    },
+    {
+      "ordinal": 71,
+      "kind": "paragraph",
+      "text": "In submodules/cde/README.md section six point three, the specification defines four baseline E K C compilation audits: (1) Vocabulary Saturation Audit, (2) Concept-Label Entropy Audit H(Y given C k), (3) Quantization Stress Test (Continuous to Decile to Ternary to Binary), and (4) Contrastive Weight Audit. To prevent Action Aliasing in pure C to Y deterministic domains, the compiler pipeline should extend those audits with two proposed design spec build-time invariants (neither is yet implemented in Ring 1):",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Proposed Action Aliasing Mitigation Patterns (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 72,
+      "kind": "heading",
+      "text": "One. Adversarial Minimal-Pair Testing (design spec)",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Proposed Action Aliasing Mitigation Patterns (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 73,
+      "kind": "paragraph",
+      "text": "A proposed compiler test suite would include synthetic and curated minimal pairs: input pairs (X a, X b) that differ by a single syntactic modifier, negation, or exception clause while carrying different target labels Y a != Y b.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Proposed Action Aliasing Mitigation Patterns (`DESIGN_SPEC`) > 1. Adversarial Minimal-Pair Testing (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 75,
+      "kind": "paragraph",
+      "text": "Under this design specification, minimal pairs would serve as build-blocking unit tests in proposed Stage 2 validity checks (Stage 2 Instrumental Validity Test, design spec) and Stage 3 regression gates (Stage 3 Zero-Regression Gate, design spec). If P(X a) == P(X b), the build fails before artifact emission.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Proposed Action Aliasing Mitigation Patterns (`DESIGN_SPEC`) > 1. Adversarial Minimal-Pair Testing (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 76,
+      "kind": "heading",
+      "text": "Two. Minimum-Separation Invariants (design spec)",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Proposed Action Aliasing Mitigation Patterns (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 77,
+      "kind": "paragraph",
+      "text": "For pure C to Y deterministic domains, an E K C optimizer can compute pairwise Hamming distance d H(C i, C j) across validation-corpus opcode vectors. If any two items with different ground-truth labels Y i != Y j map to an identical opcode vector (d H(C i, C j) = 0), the compiler halts and emits a proposed build error err alias collision (design spec). (Note that the current qsbc Exp 3 prototype does not enforce this gate because it evaluates LR(X + C to Y) rather than a pure C to Y kernel, which is why its 568 empty-vector samples did not halt training.) Under a pure C to Y build gate, no production .dis artifact would be emitted until the concept alphabet restores the distinguishing opcode or reverts the pruning rule.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.3 Action Aliasing: Confident Wrongness Under Quantization > Proposed Action Aliasing Mitigation Patterns (`DESIGN_SPEC`) > 2. Minimum-Separation Invariants (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 78,
+      "kind": "heading",
+      "text": "Eight point four. Domain Drift: When Closed Domains Stop Being Closed",
+      "heading_path": "Chapter 8: Where CDE Breaks"
+    },
+    {
+      "ordinal": 79,
+      "kind": "paragraph",
+      "text": "As established in Chapter 2 (The Map and the Territory Disclaimer), a Domain Instruction Set targets deterministic, sub-millisecond C P U execution by binding itself to a strictly versioned, closed domain corpus D.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.4 Domain Drift: When Closed Domains Stop Being Closed"
+    },
+    {
+      "ordinal": 80,
+      "kind": "paragraph",
+      "text": "Real-world operational environments rarely remain static. Statutory frameworks evolve (for example, CCPA updating to CPRA, followed by novel state-level privacy mandates), corporate policies are revised, and adversarial actors alter phrasing to evade static detection rules. Concept-drift research treats such mismatch between a fixed model and a changing distribution as a first-class adaptation problem (Gama et al., 2014).",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.4 Domain Drift: When Closed Domains Stop Being Closed"
+    },
+    {
+      "ordinal": 81,
+      "kind": "heading",
+      "text": "Two Modes of Domain Drift (design spec)",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.4 Domain Drift: When Closed Domains Stop Being Closed"
+    },
+    {
+      "ordinal": 82,
+      "kind": "paragraph",
+      "text": "Domain drift impacts C D E architectures across two distinct vectors:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.4 Domain Drift: When Closed Domains Stop Being Closed > Two Modes of Domain Drift (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 84,
+      "kind": "list",
+      "text": "Lexical / Surface Drift: The underlying domain rules F T(D) remain unchanged, but external phrasing X evolves. New industry acronyms, novel legal euphemisms, or AI-generated prose shift the input distribution away from the compiled Top Bulb vocabulary, triggering proposed err unmapped concept (design spec) faults when coverage checks catch the miss.. Semantic / Rule Drift: The underlying ground-truth function F T(D) itself shifts—a legislature amends a statute, or an executive committee alters risk thresholds. Because a compiled diss artifact is immutable and self-contained, it continues enforcing obsolete rules deterministically until superseded by a new compiled version.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.4 Domain Drift: When Closed Domains Stop Being Closed > Two Modes of Domain Drift (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 85,
+      "kind": "paragraph",
+      "text": "A working observability analog appears in grail, Live Vive dot net, where as-of queries, temporal edge spans (first seen/last seen), and graph compare mode expose how a bounded repository-history domain changes between two points. It is a drift-detection and visualization analogy, not a C D E telemetry store or a diss runtime.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.4 Domain Drift: When Closed Domains Stop Being Closed > Two Modes of Domain Drift (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 86,
+      "kind": "heading",
+      "text": "Target Operational Architecture: Drift Detection and Escalation (design spec)",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.4 Domain Drift: When Closed Domains Stop Being Closed"
+    },
+    {
+      "ordinal": 87,
+      "kind": "paragraph",
+      "text": "To operate safely over extended time horizons, a target production C D E deployment embeds the compiled diss kernel within an active telemetry and escalation topology. This aligns directly with C D E's four proposed runtime modes: Mode 1 standalone execution handles clean in-domain traffic directly, Mode 4 edge deployments log out-of-domain faults locally for periodic sync, and Modes 2–3 route ambiguous or faulted inputs to human review or frontier L L M fallbacks while preserving contrastive audit traces. None of the runtime routing or telemetry stores below are implemented in Ring 1; they represent the target operational architecture:",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.4 Domain Drift: When Closed Domains Stop Being Closed > Target Operational Architecture: Drift Detection & Escalation (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 89,
+      "kind": "heading",
+      "text": "Loud Syntax Faults as Observability Signals (design spec)",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.4 Domain Drift: When Closed Domains Stop Being Closed"
+    },
+    {
+      "ordinal": 90,
+      "kind": "paragraph",
+      "text": "In conventional software engineering, runtime exceptions are treated as defects to be eliminated. In a target C D E deployment, loud syntax faults (such as proposed err unmapped concept and err low coverage, extending submodules/cde/README.md section three point three's loud out-of-domain halt) serve as the primary observability signal for system health.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.4 Domain Drift: When Closed Domains Stop Being Closed > Loud Syntax Faults as Observability Signals (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 91,
+      "kind": "paragraph",
+      "text": "A sudden increase in the baseline fault rate indicates that incoming traffic is diverging from compiled corpus D. Because the engine halts explicitly on unmapped concepts rather than guessing, operational teams receive quantitative alerts when domain boundaries drift—allowing them to schedule incremental E K C recompilation before system integrity is compromised.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.4 Domain Drift: When Closed Domains Stop Being Closed > Loud Syntax Faults as Observability Signals (`DESIGN_SPEC`)"
+    },
+    {
+      "ordinal": 92,
+      "kind": "heading",
+      "text": "Eight point five. Failure Mode and Guardrail Matrix",
+      "heading_path": "Chapter 8: Where CDE Breaks"
+    },
+    {
+      "ordinal": 93,
+      "kind": "paragraph",
+      "text": "The following matrix summarizes structural failure modes in C D E systems, pairing measured prototype risks (qsbc Exp 3–4) with proposed design spec detection signals and architectural mitigations.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.5 Failure Mode and Guardrail Matrix"
+    },
+    {
+      "ordinal": 95,
+      "kind": "heading",
+      "text": "Eight point six. What Follows",
+      "heading_path": "Chapter 8: Where CDE Breaks"
+    },
+    {
+      "ordinal": 96,
+      "kind": "paragraph",
+      "text": "This chapter has detailed where Compiled Domain Expertise breaks: at the noisy ingress boundary (measured empirically in qsbc Exp 4), under over-aggressive quantization (foreshadowed by qsbc Exp 3's empty-vector collapse), and when closed operational domains drift over time. None of these failure modes are fatal to the architecture. Rather, they define the operational bounds within which deterministic AI systems must be designed, monitored, and maintained.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.6 What Follows"
+    },
+    {
+      "ordinal": 97,
+      "kind": "paragraph",
+      "text": "Understanding these boundaries shifts the engineering challenge from one-off model training to lifecycle management. A compiled diss artifact cannot be treated as a static research file; it must be operated as living, versioned production code. Chapter 9 (\"Operating and Versioning Compiled Expertise\") addresses this target operational paradigm, detailing continuous integration pipelines for .dis artifacts, automated regression testing, incremental E K C recompilation, and the architectural criteria for orchestrating hybrid deployments across standalone diss kernels, deterministic guardrails, and frontier L L Ms.",
+      "heading_path": "Chapter 8: Where CDE Breaks > 8.6 What Follows"
+    },
+    {
+      "ordinal": 98,
+      "kind": "heading",
+      "text": "References",
+      "heading_path": "Chapter 8: Where CDE Breaks"
+    },
+    {
+      "ordinal": 99,
+      "kind": "list",
+      "text": "D'Amour, A., Heller, K., Moldovan, D., Adlam, B., Alipanahi, B., Beutel, A., et al. (2022). Underspecification Presents Challenges for Credibility in Modern Machine Learning. Journal of Machine Learning Research, 23(226), 1–61. PDF.. Gama, J., Žliobaitė, I., Bifet, A., Pechenizkiy, M., and Bouchachia, A. (2014). A survey on concept drift adaptation. ACM Computing Surveys, 46(4), 1–37. DOI.. Geifman, Y., and El-Yaniv, R. (2017). Selective Classification for Deep Neural Networks. In Advances in Neural Information Processing Systems 30 (pp. 4878–4887). Curran Associates. arXiv.. Geirhos, R., Jacobsen, J.-H., Michaelis, C., Zemel, R. S., Brendel, W., Bethge, M., and Wichmann, F. A. (2020). Shortcut learning in deep neural networks. Nature Machine Intelligence, 2, 665–673. DOI.. Ji, Z., Lee, N., Frieske, R., Yu, T., Su, D., Xu, Y., Ishii, E., Bang, Y. J., Madotto, A., and Fung, P. (2023). Survey of Hallucination in Natural Language Generation. ACM Computing Surveys, 55(12), 1–38. DOI.",
+      "heading_path": "Chapter 8: Where CDE Breaks > References"
+    }
+  ]
+}

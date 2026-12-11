@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="/">Contents</a> / Search</p>
+<div class="section-head">
+  <div>
+    <h1>Search</h1>
+    <p class="muted">Search across chapters, headings, and paragraphs.</p>
+  </div>
+</div>
+
+<form class="pub-search" onsubmit="return false;">
+  <input id="site-search" type="search" placeholder="Search the book&hellip;" autocomplete="off" autofocus>
+</form>
+<p id="search-meta" class="muted small">Type at least two characters.</p>
+<div id="search-results"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/search.js?v=20261210-public"></script>
+{% endblock %}

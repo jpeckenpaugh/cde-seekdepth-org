@@ -1,0 +1,373 @@
+{
+  "version_key": "v1.2a",
+  "doc_id": "ch09",
+  "title": "Chapter 9: Operating and Versioning Compiled Expertise",
+  "blocks": [
+    {
+      "ordinal": 1,
+      "kind": "heading",
+      "text": "Chapter 9: Operating and Versioning Compiled Expertise",
+      "heading_path": ""
+    },
+    {
+      "ordinal": 2,
+      "kind": "heading",
+      "text": "Nine point one. Treating Compiled Expertise Like Production Code",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise"
+    },
+    {
+      "ordinal": 3,
+      "kind": "paragraph",
+      "text": "A Domain Instruction Set (diss) binary is designed to be operated as compiled production software rather than a static research artifact, a probabilistic prompt wrapper, or a fine-tuned model checkpoint left unversioned after training. Machine-learning systems readily accumulate hidden maintenance and coupling costs after training, which makes that lifecycle discipline a practical necessity rather than a stylistic preference (Sculley et al., 2015). The central operational thesis of Compiled Domain Expertise (C D E) is that deterministic domain reasoning must be governed by the same release engineering, immutable artifact management, and deployment rigor as a mission-critical native binary or database engine.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.1 Treating Compiled Expertise Like Production Code"
+    },
+    {
+      "ordinal": 4,
+      "kind": "paragraph",
+      "text": "Operating a hosted frontier L L M in a production runtime forces an organization to accept systemic non-determinism. Even where pinned model snapshots or local weights reduce vendor drift, G P U floating-point variance and stochastic sampling persist; on unpinned hosted endpoints, upstream cloud providers can modify model weights, optimize token routing, or update safety alignment filters between releases, causing system behavior to drift unexpectedly. While local prompt text can be tracked in Git, upstream model, routing, and alignment changes cannot be isolated via git diff. When an outage or logic regression occurs, no self-contained, deterministic rollback path exists under the operator's sole control.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.1 Treating Compiled Expertise Like Production Code"
+    },
+    {
+      "ordinal": 7,
+      "kind": "paragraph",
+      "text": "By contrast, operating a compiled diss binary is designed to decouple build-time intelligence from runtime execution. In the target operational model, the domain specification D, the compiler toolchain version, the concept alphabet C, and the lowered .dis artifact—alongside any optional .dis.sym symbol sidecar or inline debug mnemonic metadata—are pinned in version control as immutable build inputs and outputs. In the companion Ring 1 repositories, no .dis compiler or runtime binary has been shipped yet, though c3pa-explorer/builds.json already demonstrates an analogous hash-pinned artifact registry (c3pa-db v0.1 663586da.tar.gz), recording version, schema version, envelope hash, db sha256, db bytes, exact table row counts, and dataset commit for immutable corpus snapshots.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.1 Treating Compiled Expertise Like Production Code"
+    },
+    {
+      "ordinal": 8,
+      "kind": "paragraph",
+      "text": "In the target C D E runtime contract, every production outcome emitted by the virtual machine carries the cryptographically immutable domain hash that generated it. If a logic regression is detected in production telemetry, rolling back domain behavior would not require retraining, prompt tweaking, or emergency fine-tuning—it would require an atomic pointer swap in runtime memory (for example, targeting single-digit milliseconds, 5 ms ILLUSTRATIVE) to a previous immutable .dis hash. Secure update frameworks treat versioned metadata and recoverable trust roots as first-class design concerns, so a bad or compromised release can be superseded without trusting the failing channel (Samuel et al., 2010).",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.1 Treating Compiled Expertise Like Production Code"
+    },
+    {
+      "ordinal": 9,
+      "kind": "paragraph",
+      "text": "Under this target operational contract, diss artifacts should follow strict Semantic Versioning (MAJOR.MINOR.PATCH) (Preston-Werner, 2013):",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.1 Treating Compiled Expertise Like Production Code"
+    },
+    {
+      "ordinal": 10,
+      "kind": "list",
+      "text": "MAJOR Version Increment (for example, v1.0.0 to v2.0.0): Triggered by breaking changes to the underlying Concept Alphabet C. This includes retiring legacy opcodes, splitting an established concept into multiple distinct children, altering fixed-point argument layouts, or adapting to major statutory overhauls (for example, transitioning an engine from CCPA to CPRA compliance).. MINOR Version Increment (for example, v1.2.0 to v1.3.0): Triggered by backward-compatible additions to the concept space. This includes introducing new non-breaking sub-concepts, appending exception branches to existing rule nodes, or updating ingress phrasing mappings to resolve minor concept aliasing without invalidating prior execution traces.. PATCH Version Increment (for example, v1.2.1 to v1.2.2): Triggered by non-breaking bug fixes within invariant guards, threshold calibrations, or localized ablation updates. Patch updates do not alter the external concept alphabet signature or break prior trace log compatibility.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.1 Treating Compiled Expertise Like Production Code"
+    },
+    {
+      "ordinal": 11,
+      "kind": "paragraph",
+      "text": "Release engineering is already practiced in the companion repositories, even though the diss toolchain is not. tool, ops, Live Vive dot net is a self-hosted control plane for company-built tools: manifests pin adapter, entrypoint, input/output schemas, and secret references; an isolated evaluation worker runs operator-owned suites; a human approval and promotion gate moves a candidate only after a passing evaluation; the gateway records an audit trail; and rollback restores a previously active version through a generation-checked pointer. The repository's Sprint 001 verification report exercises that lifecycle across eleven concept scenarios, including a cold Compose build and a clean clone. The governed artifacts are tools rather than .dis binaries, so this is an operational analogue, not evidence that the diss compiler or runtime exists. It is nevertheless a concrete demonstration that registry, evaluation, promotion, audit, and rollback can be engineered and tested.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.1 Treating Compiled Expertise Like Production Code"
+    },
+    {
+      "ordinal": 12,
+      "kind": "heading",
+      "text": "Nine point two. Incremental Empirical Knowledge Compilation (Incremental E K C)",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise"
+    },
+    {
+      "ordinal": 13,
+      "kind": "paragraph",
+      "text": "In the full-scale E K C design specification, ground-up compilation involves interrogating a teacher L L M across large sets of boundary conditions, generating targeted Minimal-Pair probes, and performing iterative tail ablation across canonical concepts. (In the current Ring 1 qsbc prototype, by contrast, extraction runs single-pass chain-of-thought probing over real C three P A sentences followed by a one-shot support >= 2 singleton cut.) When a single clause in a legal statute is amended or minor terminology drift is detected in production ingress telemetry, executing a complete recompile—even across a modest alphabet such as the 1,408 provisional shared concepts extracted from the 2,858-sentence C three P A subset (Chapter 7)—would be computationally wasteful and operationally inefficient.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.2 Incremental Empirical Knowledge Compilation (Incremental EKC)"
+    },
+    {
+      "ordinal": 14,
+      "kind": "paragraph",
+      "text": "Incremental E K C is the target maintenance architecture designed to compile delta updates over discrete affected regions of a diss without compromising the global determinism of the compiled artifact. Because diss internal layouts are domain-appropriate rather than one-size-fits-all (Chapter 5), the scoped delta region depends on the domain profile: an affected rule subgraph in an illustrative Compressed Sparse Row (CSR) dependency profile for formal/procedural domains, or scoped rows and transition weights in the relational inferences / opcodes / inference opcode map / int eight decision matrix profile for statutory classification domains.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.2 Incremental Empirical Knowledge Compilation (Incremental EKC)"
+    },
+    {
+      "ordinal": 15,
+      "kind": "paragraph",
+      "text": "grail, Live Vive dot net offers a narrower, real precedent for the economics behind incremental work. Its make web target deletes only the SQLite database and reuses the cached bare Git clones; CI rebuilds the export from the same cohort and horizon and fails if the committed J S O N changes. This is cache-preserving input reuse plus byte-for-byte rebuild verification, not delta-subgraph recompilation: the index is rebuilt, not repaired in place. It therefore illustrates the value of preserving expensive upstream artifacts and of making the result reproducible, while the scoped delta workflow above remains a target.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.2 Incremental Empirical Knowledge Compilation (Incremental EKC)"
+    },
+    {
+      "ordinal": 17,
+      "kind": "heading",
+      "text": "The Target Incremental E K C Workflow",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.2 Incremental Empirical Knowledge Compilation (Incremental EKC)"
+    },
+    {
+      "ordinal": 18,
+      "kind": "list",
+      "text": "Delta Scoping and Impact Isolation: The target compiler diffs the updated domain specification D sub v2 against D sub v1 (or ingests a quarantined drift telemetry cluster from production logs). It identifies the exact statutory sections, rule branches, and dependent opcode neighborhoods inside the diss structure (whether a CSR dependency graph or a relational opcode-mapping index).. Localized Interrogation (Stage 1 Delta): The compiler executes Answer-Key Interrogation exclusively on the modified clauses and their immediate boundary neighbors. Untouched canonical concepts remain frozen as invariant structural anchors.. Conflict-Checked Alphabet Extension (Stage 2 Delta): If new opcodes C sub new are added—or if an existing opcode is split into child opcodes—the compiler validates the extended alphabet against the historical document-grouped evaluation suite and runs the four mandatory compilation audits defined in cde/README.md section six point three (Vocabulary Saturation, Concept-Label Entropy H(Y given C k), Quantization Stress, and Contrastive Weight Audit) to verify that the extension introduces neither label-paraphrase leakage nor conflicting terminal transitions.. Scoped Tail Ablation and Static Relinking (Stages 3–4 Delta): Tail ablation runs strictly over the modified nodes and their immediate dependency cone. Once verified, the compiler links the frozen baseline region with the updated delta region, lowering the output into a new immutable .dis binary image with an incremented version hash.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.2 Incremental Empirical Knowledge Compilation (Incremental EKC) > The Target Incremental EKC Workflow"
+    },
+    {
+      "ordinal": 19,
+      "kind": "heading",
+      "text": "Mandatory Full Recompile Triggers",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.2 Incremental Empirical Knowledge Compilation (Incremental EKC)"
+    },
+    {
+      "ordinal": 20,
+      "kind": "paragraph",
+      "text": "Even once Incremental E K C is built to enable fast, low-cost maintenance cycles, certain system shifts will still require invalidating all cached symbols and running a clean, ground-up full recompile:",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.2 Incremental Empirical Knowledge Compilation (Incremental EKC) > Mandatory Full Recompile Triggers"
+    },
+    {
+      "ordinal": 21,
+      "kind": "list",
+      "text": "Statutory Overhauls: Major legal or business policy restructurings that redefine core definitions across the entire domain model.. Alphabet Garbage Collection: Periodic optimization runs designed to prune deprecated opcodes, consolidate redundant alias mappings, and defragment concept ID space.. Teacher Model Class Upgrades: Upgrading the build-time teacher model (for example, moving from a legacy frontier model to a next-generation architecture, analogous to qsbc's separate DeepSeek V4 and Gemma 4 Phase 1 extraction runs) to leverage higher-order reasoning capabilities during Stage 1 interrogation.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.2 Incremental Empirical Knowledge Compilation (Incremental EKC) > Mandatory Full Recompile Triggers"
+    },
+    {
+      "ordinal": 22,
+      "kind": "heading",
+      "text": "Nine point three. Continuous Integration Pipelines for Domain Instruction Sets",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise"
+    },
+    {
+      "ordinal": 23,
+      "kind": "paragraph",
+      "text": "To ship domain competence with the reliability of modern software engines, the target C D E release architecture integrates E K C and .dis lowering directly into standard continuous integration pipelines (such as GitHub Actions or GitLab CI), so domain updates are reviewed, audited, and compiled through automated pull requests rather than manual, unverified prompt edits. That is the deployment-pipeline pattern: every change travels the same automated build, test, and release path, with promotion gated on passing stages (Humble and Farley, 2010).",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets"
+    },
+    {
+      "ordinal": 24,
+      "kind": "paragraph",
+      "text": "While neither cde nor qsbc yet implements a .dis compiler CLI or five-gate CI pipeline, Ring 1 already contains a concrete deterministic CI precedent in c3pa-explorer/.github/workflows/pages.yml. On every pull request, push to main, and weekly schedule, that workflow builds a deterministic SQLite fixture (tests/make fixture db.py), verifies canonical snapshot integrity against builds.json via scripts/verify snapshot.py (running a HEAD check on pull requests and full byte-length and SHA-256 hash verification on push and weekly schedule), executes Python-SQLite versus browser sql.js (WebAssembly) cross-runtime parity tests (tests/jbrowser parity.test.js), and deploys the static browser application.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets"
+    },
+    {
+      "ordinal": 25,
+      "kind": "paragraph",
+      "text": "tool-ops supplies a second, non-diss verification harness. scripts/verify.sh validates evaluation suites, runs unit and security suites, acceptance scenarios, a lifecycle phase, and a clean-clone check; scripts/compose-verify.sh performs a cold Compose build, live lifecycle, restart persistence, and teardown. The Sprint 001 report records 164 JUnit tests with zero failures and two skips, 144 passing pytest cases in the clean clone, and all eleven concept scenarios passing. These gates govern tool artifacts rather than compiled domain binaries, but they show the operational shape the five diss gates are meant to assume.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets"
+    },
+    {
+      "ordinal": 26,
+      "kind": "paragraph",
+      "text": "The five-gate blueprint below extends that same deterministic verification discipline into the target CI/CD architecture for compiled .dis artifacts:",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets"
+    },
+    {
+      "ordinal": 28,
+      "kind": "heading",
+      "text": "The Five Target CI/CD Release Gates",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets"
+    },
+    {
+      "ordinal": 29,
+      "kind": "heading",
+      "text": "Gate 1: Build and Lowering Verification (Target)",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates"
+    },
+    {
+      "ordinal": 30,
+      "kind": "paragraph",
+      "text": "In the target pipeline, the CI runner invokes a C D E compiler CLI in either incremental or full mode against the pinned domain specification. The gate asserts that compilation completes with zero syntax or linkage errors, producing a valid .dis binary and optional .dis.sym symbol map within the domain's configured memory budget (for example, < 1.0 MiB total binary ceiling as an illustrative design target for compact edge and wazum domains, matching cde/README.md section six point four).",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates > Gate 1: Build & Lowering Verification (Target)"
+    },
+    {
+      "ordinal": 31,
+      "kind": "heading",
+      "text": "Gate 2: Compilation Audits and Boundary Enforcement (Target)",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates"
+    },
+    {
+      "ordinal": 32,
+      "kind": "paragraph",
+      "text": "The pipeline evaluates the candidate binary against document-grouped validation splits (preserving zero doc key overlap across train/test partitions, as enforced in qsbc), adversarial minimal-pair suites, and all four mandatory compilation audits from cde/README.md section six point three:",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates > Gate 2: Compilation Audits & Boundary Enforcement (Target)"
+    },
+    {
+      "ordinal": 33,
+      "kind": "list",
+      "text": "Vocabulary Saturation Audit: Confirms that the discovery rate of new decision-relevant opcodes decays toward zero as domain coverage expands.. Concept-Label Entropy Audit (H(Y given C k)): Rejects single-document, near-zero-entropy label paraphrases while retaining multi-document structural concepts.. Quantization Stress Test: Steps opcode activations down the quantization ladder (Continuous to Decile to Ternary to Binary) to flag soft-concept leakage.. Contrastive Weight Audit: Verifies opposing weight polarities across competing classes and ablates inactive or non-discriminating weights.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates > Gate 2: Compilation Audits & Boundary Enforcement (Target)"
+    },
+    {
+      "ordinal": 34,
+      "kind": "paragraph",
+      "text": "As an illustrative hard-fail guard for mutually exclusive terminal actions, the gate can also enforce zero conflicting alias collisions (for example, ERR ALIAS COLLISION > 0, illustrative). Crucially, that check must be scoped to conflicting mutually exclusive outcomes rather than rejecting any input that activates multiple opcodes: in real statutory corpora such as C three P A, multi-label sentences are normal (24,408 multi-label sentences in c3pa-sentence-label-parser).",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates > Gate 2: Compilation Audits & Boundary Enforcement (Target)"
+    },
+    {
+      "ordinal": 35,
+      "kind": "heading",
+      "text": "Gate 3: Ablation Diff Audit (Target)",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates"
+    },
+    {
+      "ordinal": 36,
+      "kind": "paragraph",
+      "text": "An automated CI process generates a structured markdown report appended directly to the pull request. This diff highlights:",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates > Gate 3: Ablation Diff Audit (Target)"
+    },
+    {
+      "ordinal": 37,
+      "kind": "list",
+      "text": "Newly registered or pruned concept opcodes.. Changes in fixed-point weight allocations across rule nodes or decision-matrix rows.. Divergences in execution trace paths across golden regression test suites.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates > Gate 3: Ablation Diff Audit (Target)"
+    },
+    {
+      "ordinal": 38,
+      "kind": "heading",
+      "text": "Gate 4: Cross-Target Bitwise Parity Testing (Target)",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates"
+    },
+    {
+      "ordinal": 39,
+      "kind": "paragraph",
+      "text": "The target pipeline executes the exact same .dis binary file across native x86 64, arm64, and WebAssembly (wazum) runtimes, asserting 100.0% bit-for-bit identity across execution outputs, proof traces, and state registers. That gate applies the reproducibility property in its strongest form: if a build always yields bit-for-bit identical results, independent parties can compare outputs and treat a match as evidence that the artifact corresponds to its source (Lamb and Zacchiroli, 2021).",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates > Gate 4: Cross-Target Bitwise Parity Testing (Target)"
+    },
+    {
+      "ordinal": 41,
+      "kind": "paragraph",
+      "text": "Ring 1 provides a practical engineering precedent for this pattern in c3pa-explorer/tests/jbrowser parity.test.js, which runs Python SQLite and browser sql.js (wazum) over the exact same SQLite database bytes and verifies matching outputs—including real-world canonicalization details such as deterministic sorting of unordered sequel result collections.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates > Gate 4: Cross-Target Bitwise Parity Testing (Target)"
+    },
+    {
+      "ordinal": 42,
+      "kind": "heading",
+      "text": "Gate 5: Shadow-Mode Canary Deployment (Target)",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates"
+    },
+    {
+      "ordinal": 43,
+      "kind": "paragraph",
+      "text": "Before updating active routing pointers, the target release orchestrator deploys the candidate .dis image in shadow mode alongside live production traffic, executing production inputs concurrently against both the active binary (for example, v1.2.0, illustrative) and the candidate binary (for example, v1.3.0, illustrative). The orchestrator monitors divergence rates and trace telemetry. Note that aborting on a raw 0.00% boundary-fault rate (illustrative naive threshold) would be operationally brittle in production: legitimate out-of-domain ingress traffic is supposed to trigger loud boundary halts. Instead, the canary gate should abort on unexpected regression divergence relative to the active binary (for example, 0.00% unexplained divergence on in-domain traffic, illustrative); once cleared, the orchestrator executes an atomic pointer swap to activate the candidate image.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates > Gate 5: Shadow-Mode Canary Deployment (Target)"
+    },
+    {
+      "ordinal": 44,
+      "kind": "paragraph",
+      "text": "The same pattern appears in miniature in tool-ops: promotion requires a passing evaluation and human approval, and a failed candidate records a rejection reason instead of moving the pointer. That gate governs tool versions, not .dis images, so it is an analogy for the control, not a measurement of canary divergence.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.3 Continuous Integration Pipelines for Domain Instruction Sets > The Five Target CI/CD Release Gates > Gate 5: Shadow-Mode Canary Deployment (Target)"
+    },
+    {
+      "ordinal": 45,
+      "kind": "heading",
+      "text": "Nine point four. The Architectural Decision Matrix",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise"
+    },
+    {
+      "ordinal": 46,
+      "kind": "paragraph",
+      "text": "Quantized Semantic Bottlenecks and Domain Instruction Sets are designed to provide deterministic execution, microsecond-scale target latencies, and verifiable audit traces. However, compiled domain expertise is an engineering scalpel for structured, bounded domain logic—not a universal replacement for open-ended generative language models.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.4 The Architectural Decision Matrix"
+    },
+    {
+      "ordinal": 47,
+      "kind": "paragraph",
+      "text": "Selecting the right deployment architecture requires evaluating domain stability, input structure, operational latency and footprint budgets, connectivity or edge hardware constraints, and compliance requirements.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.4 The Architectural Decision Matrix"
+    },
+    {
+      "ordinal": 49,
+      "kind": "paragraph",
+      "text": "Two companion repositories make the static and hybrid rows concrete. theseus, Live Vive dot net is a no standard, allocation-free Rust state machine for a reconfigurable 5 times 5 maze, with an explicit apply(Action) surface and deterministic state keys; it is a useful bounded-control analogue for the static row, though it is not produced by E K C from a domain specification. C P, Live Vive dot net is a client-portal and field-service MVP with a frozen A P I contract and job-state transitions enforced by an Express/SQLite service, tested through pytest and Playwright; it is a plausible hybrid-stack domain, with semi-structured ingress and a strict core, but it does not currently deploy an SLM-plus-diss gate. The matrix therefore remains guidance about target architectures, now anchored by two honest examples of the domain shapes it describes.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.4 The Architectural Decision Matrix"
+    },
+    {
+      "ordinal": 50,
+      "kind": "heading",
+      "text": "Production Architecture Selection Heuristic",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.4 The Architectural Decision Matrix"
+    },
+    {
+      "ordinal": 51,
+      "kind": "paragraph",
+      "text": "To determine the appropriate deployment model for a given application domain, apply the following three-stage evaluation heuristic:",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.4 The Architectural Decision Matrix > Production Architecture Selection Heuristic"
+    },
+    {
+      "ordinal": 53,
+      "kind": "list",
+      "text": "Exploration Phase: Begin with a Hosted Frontier L L M while prototyping an undefined domain. Use the model's broad context window and semantic flexibility to explore edge cases, discover implicit domain boundary conditions, and iteratively define business requirements.. Stabilization Phase: As domain requirements stabilize and operational constraints (such as A P I costs, non-deterministic latency spikes, privacy compliance, or audit requirements) become limiting factors, transition to a Hybrid Architecture (Mode 2). Deploy a small language model (SLM) at the ingress layer to normalize messy natural language, while routing core decision logic and inline proposition checks (commit / fault / rollback) through a compiled, deterministic diss gate.. Compilation Phase (Target Milestone): When domain rules are codified in versioned specifications, bound by statutory or curriculum requirements, or targeted for constrained and disconnected runtimes (such as browser wazum, air-gapped edge controllers, or an offline student textbook-tutor diss running on an inexpensive phone or tablet with no cloud A P I or G P U), compile the domain logic directly into a standalone static diss binary via E K C (Modes 1, 3, and 4). Completing Phase 3 static lowering to realize this standalone binary remains the primary open engineering milestone in the companion repositories.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.4 The Architectural Decision Matrix > Production Architecture Selection Heuristic"
+    },
+    {
+      "ordinal": 54,
+      "kind": "heading",
+      "text": "Nine point five. Epilogue: From Probabilistic Prompting to Engineered Competence",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise"
+    },
+    {
+      "ordinal": 55,
+      "kind": "paragraph",
+      "text": "This monograph opened with a core question facing production software systems: \"Who verifies the verifier?\"",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence"
+    },
+    {
+      "ordinal": 56,
+      "kind": "paragraph",
+      "text": "In contemporary AI engineering, the default response to model unreliability has been adding layers of probabilistic oversight—placing guardrail models on top of agent orchestrators, which sit on top of primary language models, all operating over unversioned Retrieval-Augmented Generation contexts. Stacking non-deterministic systems on top of other non-deterministic systems does not yield operational reliability. It obscures failure modes behind compounding probability distributions.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence"
+    },
+    {
+      "ordinal": 57,
+      "kind": "paragraph",
+      "text": "Compiled Domain Expertise flips this dynamic by returning to a foundational principle of software engineering: separating build-time knowledge extraction from runtime execution.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence"
+    },
+    {
+      "ordinal": 60,
+      "kind": "paragraph",
+      "text": "Frontier language models are highly capable open-world synthesis engines and offline knowledge compilers. Their primary strength lies in build-time reasoning, structural extraction, and offline boundary discovery—not in serving as unconstrained, microsecond-latency execution engines for bounded, mission-critical software.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence"
+    },
+    {
+      "ordinal": 61,
+      "kind": "paragraph",
+      "text": "At the close of this edition, the companion Ring 1 prototypes have already demonstrated key foundations of this architecture: the C three P A concept signal and 83.8% tail compression in qsbc, the citation-linked OpenStax Elementary Algebra 2e Stage 1 provenance workbench in cde/domains/algebra/, and hash-verified Python-versus-wazum cross-runtime parity in c3pa-explorer. Completing Phase 3 static lowering and shipping standalone .dis runtimes remain active engineering targets ahead.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence"
+    },
+    {
+      "ordinal": 62,
+      "kind": "paragraph",
+      "text": "One companion repository turns the opening question into an operational rule. reflections records a multi-agent handoff as a deliberately lossy narrative and states its trust order explicitly: pushed commits and tags first; then test and evaluation outputs, including golden transcripts; then status and handoff documents; and finally the reflections and the narrative themselves. That ordering is the practical answer to \"who verifies the verifier?\"—the immutable artifact and its tests outrank the story told about them.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence"
+    },
+    {
+      "ordinal": 63,
+      "kind": "paragraph",
+      "text": "By pairing the build-time synthesis of frontier models with the architectural discipline of Quantized Semantic Bottlenecks and Domain Instruction Sets, compiled binaries are designed to:",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence"
+    },
+    {
+      "ordinal": 64,
+      "kind": "list",
+      "text": "Target microsecond-scale execution (< 50 us ceiling for compact domains) on commodity CPUs without GPUs or cloud APIs.. Operate with compact, domain-proportional footprints O of given C| + |V| + |E|—targeting three to six orders of magnitude smaller size than the teacher model (with a < 1.0 MiB compact-domain ceiling, anchored today by the arithmetically verified ~17 KB int eight downstream head for 1,408 x 12)—across servers, browser wazum runtimes, and constrained or disconnected edge devices such as an offline student textbook-tutor diss.. Fail predictably and explicitly at defined domain boundaries, supporting standalone adjudication (Mode 1), inline epistemic firmware (Mode 2), structural precedent and contrastive diagnostics (Correlate / Discriminate, Mode 3), and disconnected-edge state projection (Mode 4).. Produce bit-for-bit deterministic output traces for every execution path.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence"
+    },
+    {
+      "ordinal": 65,
+      "kind": "paragraph",
+      "text": "The shift from probabilistic prompt tuning to compiled domain binaries transforms bounded-domain AI integration into disciplined, verifiable software engineering.",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence"
+    },
+    {
+      "ordinal": 66,
+      "kind": "heading",
+      "text": "Technical Appendices and Reference Materials • Read Full Appendices (A–C)",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence"
+    },
+    {
+      "ordinal": 67,
+      "kind": "paragraph",
+      "text": "For technical specifications, terminology definitions, and the companion repository map, refer to the technical appendices and open-source repositories:",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence > Technical Appendices & Reference Materials • Read Full Appendices (A–C)"
+    },
+    {
+      "ordinal": 68,
+      "kind": "list",
+      "text": "Appendix A: diss Binary Format Specification and Opcode Schema (illustrative/target binary specification). Appendix B: Unified Glossary of C D E, E K C, and Q S B A Terminology. Appendix C: Companion Repository Map and Architectural Design Notes. Primary Specification and Algebra Workbench: github.com/jpeckenpaugh/cde. Companion Ring 1 Repositories: github.com/jpeckenpaugh/qsbc (C three P A/Q S B C empirical prototype and ablation notebooks), github.com/jpeckenpaugh/c3pa-sentence-label-parser (deterministic statutory sentence parsing), and github.com/jpeckenpaugh/c3pa-explorer (hash-verified corpus snapshots and Python-vs-wazum parity explorer)",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > 9.5 Epilogue: From Probabilistic Prompting to Engineered Competence > Technical Appendices & Reference Materials • Read Full Appendices (A–C)"
+    },
+    {
+      "ordinal": 69,
+      "kind": "heading",
+      "text": "References",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise"
+    },
+    {
+      "ordinal": 70,
+      "kind": "list",
+      "text": "Humble, J., and Farley, D. (2010). Continuous Delivery: Reliable Software Releases through Build, Test, and Deployment Automation. Addison-Wesley Professional. https://openlibrary.org/isbn/9780321601919. Lamb, C., and Zacchiroli, S. (2021). Reproducible Builds: Increasing the Integrity of Software Supply Chains. IEEE Software, 39(2), 62–70. https://doi.org/10.1109/MS.2021.3073045. Preston-Werner, T. (2013). Semantic Versioning 2.0.0. https://semver.org/. Samuel, J., Mathewson, N., Cappos, J., and Dingledine, R. (2010). Survivable Key Compromise in Software Update Systems. In Proceedings of the 17th ACM Conference on Computer and Communications Security (CCS '10) (pp. 61–72). Association for Computing Machinery. https://doi.org/10.1145/1866307.1866315. Sculley, D., Holt, G., Golovin, D., Davydov, E., Phillips, T., Ebner, D., Chaudhary, V., Young, M., Crespo, J.-F., and Dennison, D. (2015). Hidden Technical Debt in Machine Learning Systems. In Advances in Neural Information Processing Systems 28 (NIPS 2015). Curran Associates. https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html",
+      "heading_path": "Chapter 9: Operating and Versioning Compiled Expertise > References"
+    }
+  ]
+}

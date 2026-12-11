@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ page_title }}{% endblock %} &middot; {{ site.title }}</title>
+  <meta name="description" content="{{ site.subtitle }}. Public reference edition for {{ site.version_label }}.">
+  <meta name="theme-color" content="#f6f7f9">
+  <link rel="canonical" href="https://cde.seekdepth.org{{ page_url or '/' }}">
+  <meta property="og:title" content="{{ page_title }} &middot; {{ site.title }}">
+  <meta property="og:description" content="{{ site.subtitle }}. Public reference edition for {{ site.version_label }}.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cde.seekdepth.org{{ page_url or '/' }}">
+  <link rel="stylesheet" href="/static/style.css?v=20261210-public">
+</head>
+<body {% if doc is defined %}data-version-key="{{ site.version_key }}" data-doc-id="{{ doc.doc_id }}"{% endif %}>
+  <header class="topbar">
+    <a class="brand" href="/">CDE</a>
+    <nav class="mainnav" aria-label="Main navigation">
+      <a href="/#contents">Read</a>
+      <details class="nav-menu">
+        <summary>Reference <span class="chev" aria-hidden="true">&#9662;</span></summary>
+        <div class="nav-panel">
+          <a href="/glossary/">Glossary</a>
+          <a href="/references/">References</a>
+          <a href="/search/">Search</a>
+        </div>
+      </details>
+      <a href="/print/">Print</a>
+      <a href="/about/">About</a>
+    </nav>
+    <div class="tts-nav" id="tts-nav">
+      <div class="transport" role="group" aria-label="Read aloud">
+        <button id="tts-play" class="icon-btn" type="button" aria-label="Listen" title="Listen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button id="tts-pause" class="icon-btn ghost" type="button" aria-label="Pause" title="Pause" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>
+        </button>
+        <button id="tts-stop" class="icon-btn ghost" type="button" aria-label="Stop" title="Stop" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg>
+        </button>
+      </div>
+      <span id="tts-status" class="muted small tts-status"></span>
+      <details class="nav-menu tts-settings">
+        <summary class="icon-summary" aria-label="Reading settings" title="Reading settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.8 7.8 0 0 0 .1-1 7.8 7.8 0 0 0-.1-1l2.1-1.6-2-3.4-2.5 1a7.7 7.7 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.7 7.7 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.8 7.8 0 0 0-.1 1 7.8 7.8 0 0 0 .1 1l-2.1 1.6 2 3.4 2.5-1a7.7 7.7 0 0 0 1.7 1L11 21h4l.4-2.7a7.7 7.7 0 0 0 1.7-1l2.5 1 2-3.4-2.2-1.6zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+        </summary>
+        <div class="nav-panel tts-panel">
+          <label class="tts-rate">Voice
+            <select id="tts-voice"></select>
+          </label>
+          <label class="tts-rate">Speed
+            <select id="tts-rate">
+              <option value="0.8">0.8×</option>
+              <option value="1" selected>1×</option>
+              <option value="1.2">1.2×</option>
+              <option value="1.5">1.5×</option>
+            </select>
+          </label>
+          <label class="tts-rate">Glossary
+            <select id="gloss-level">
+              <option value="simple">Give it to me simple</option>
+              <option value="normal" selected>Normal Explanation</option>
+              <option value="deep">Deep Dive</option>
+            </select>
+          </label>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="foot">
+    <div>
+      <strong>{{ site.title }}</strong> &middot; {{ site.version_label }}
+    </div>
+    <div class="muted small">
+      Public reader preview &middot; content and references are under editorial review.
+    </div>
+  </footer>
+  <script src="/static/tts.js?v=20261210-public"></script>
+  <script src="/static/glossary.js?v=20261210-public"></script>
+  {% block scripts %}{% endblock %}
+  <script>
+  (function () {
+    const menus = document.querySelectorAll('details.nav-menu');
+    function closeMenus(except) {
+      menus.forEach((menu) => { if (menu !== except) menu.removeAttribute('open'); });
+    }
+    menus.forEach((menu) => {
+      menu.addEventListener('toggle', () => { if (menu.open) closeMenus(menu); });
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => menu.removeAttribute('open'));
+      });
+    });
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('details.nav-menu')) closeMenus(null);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeMenus(null);
+    });
+  })();
+  </script>
+</body>
+</html>

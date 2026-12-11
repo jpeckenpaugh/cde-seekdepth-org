@@ -1,0 +1,3072 @@
+{
+  "levels": [
+    "simple",
+    "normal",
+    "deep"
+  ],
+  "labels": {
+    "simple": "Give it to me simple",
+    "normal": "Normal Explanation",
+    "deep": "Deep Dive"
+  },
+  "terms": [
+    {
+      "id": 29,
+      "term": "Action Aliasing",
+      "slug": "action-aliasing",
+      "aliases": [
+        "action aliasing"
+      ],
+      "category": "other",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Action Aliasing is the compression failure in which two semantically distinct domain actions or states are pruned until they share the same opcode, leaving the runtime unable to distinguish them. Unlike benign terminology overlap, it is a correctness defect: an exception clause and its default collapse into one path, and behavior diverges only on the boundary cases that motivated the distinction. The defense is boundary-sensitive validation—the Regression Gate tests adversarial micro-edited pairs, not just aggregate accuracy—and, where detected, rollback of the offending merge. The term borrows from pointer aliasing in systems programming, where two references unexpectedly name one location.",
+          "sources": [
+            {
+              "label": "Wikipedia: Aliasing (computing)",
+              "url": "https://en.wikipedia.org/wiki/Aliasing_(computing)"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Action Aliasing is a failure mode of over-aggressive compression in which functionally distinct domain states collapse onto a single opcode or action surface. The compiled graph still runs, but a rare exception and a routine case now trigger the same response, so decisions silently diverge from the ground truth. It is caught by testing fine-grained adversarial edge pairs, not aggregate accuracy.",
+          "sources": [
+            {
+              "label": "Wikipedia: Aliasing (computing)",
+              "url": "https://en.wikipedia.org/wiki/Aliasing_(computing)"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Action Aliasing happens when two different situations get squeezed into the same internal code, so the system can no longer tell them apart. It is like labeling both 'refund' and 'chargeback' as 'money back' and then losing the distinction that mattered.",
+          "sources": [
+            {
+              "label": "Wikipedia: Aliasing (computing)",
+              "url": "https://en.wikipedia.org/wiki/Aliasing_(computing)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 58,
+      "term": "Adversarial Minimal-Pair Testing",
+      "slug": "adversarial-minimal-pair-testing",
+      "aliases": [
+        "adversarial minimal pair",
+        "adversarial minimal pairs",
+        "minimal pair",
+        "minimal pairs"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Adversarial minimal-pair testing is a DESIGN_SPEC compiler check aimed at Action Aliasing rather than at general accuracy. Each pair (X_a, X_b) differs by one syntactic feature, a negation, modifier, or exception clause, while requiring different labels Y_a != Y_b, and the test asserts that the projection P produces distinct opcode vectors C_a != C_b. Pairs would act as build-blocking unit tests in the proposed Stage 2 validity checks and Stage 3 zero-regression gates, failing the build on collision. It is narrower than broad evaluation: it targets the specific boundaries where quantization or tail ablation can erase a decision-relevant distinction, and it complements pairwise Hamming-distance invariants and ERR_ALIAS_COLLISION gates.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Minimal pair",
+              "url": "https://en.wikipedia.org/wiki/Minimal_pair"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Adversarial minimal-pair testing is a proposed build-blocking test in which input pairs differ by a single modifier, negation, or exception but carry different target labels. The compiler requires the two inputs to project to distinct opcode vectors; if they collapse to the same vector, the build fails before any .dis artifact is emitted.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Minimal pair",
+              "url": "https://en.wikipedia.org/wiki/Minimal_pair"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Adversarial minimal-pair testing compares two nearly identical inputs, such as one with the word not added, and checks that the system treats them differently. If both map to the same codes, the test fails before the build ships.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Minimal pair",
+              "url": "https://en.wikipedia.org/wiki/Minimal_pair"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 25,
+      "term": "Answer-Key Interrogation",
+      "slug": "answer-key-interrogation",
+      "aliases": [
+        "answer key interrogation"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Answer-Key Interrogation is the Stage 1 extraction protocol in which the teacher is constrained by verified (X, Y) pairs rather than asked open-ended questions. Given the known terminal state Y, the teacher is asked to name the minimal intermediate predicates that justify X to Y, and the resulting traces are intersected across passes and, optionally, across teacher architectures. It is a build-time method, not a runtime failure: having the answer key during compilation is the point, since the corpus is curated and versioned. It should not be confused with Target Leakage, where ground-truth labels reach a model at inference and inflate apparent performance.",
+          "sources": [
+            {
+              "label": "Wikipedia: Prompt engineering",
+              "url": "https://en.wikipedia.org/wiki/Prompt_engineering"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Answer-Key Interrogation is Stage 1 of EKC: the teacher model is shown an input X together with its verified outcome Y and asked what intermediate propositions justify that mapping. Because the answer is supplied, the model reverse-engineers reasoning instead of inventing an answer. The stage deliberately over-collects candidate traces, leaving compression and verification to later stages.",
+          "sources": [
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Answer-Key Interrogation is when you quiz a model with both the question and the correct answer already in hand. You ask it to explain how the input leads to that known answer, which keeps it from wandering off into open-ended guessing.",
+          "sources": [
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "term": "Aparigraha",
+      "slug": "aparigraha",
+      "aliases": [
+        "aparigraha"
+      ],
+      "category": "philosophy",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Aparigraha is used as an architectural principle rather than a metaphysical claim: the compiled artifact should retain only the distinctions the bounded domain requires, explicitly omitting latent structure that has no operational role. The analogy is to non-hoarding—keep what supports valid decisions, relinquish the rest.",
+          "sources": [
+            {
+              "label": "Wikipedia: Aparigraha",
+              "url": "https://en.wikipedia.org/wiki/Aparigraha"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Aparigraha is a Sanskrit concept from Indian philosophy meaning non-possession or non-attachment. Here it names the engineering discipline of discarding continuous scaffolding once a bounded domain has been compiled.",
+          "sources": [
+            {
+              "label": "Wikipedia: Aparigraha",
+              "url": "https://en.wikipedia.org/wiki/Aparigraha"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Aparigraha is the idea of not holding onto more than you need. In this book it means stripping away unnecessary model machinery once the useful rules have been extracted.",
+          "sources": [
+            {
+              "label": "Wikipedia: Aparigraha",
+              "url": "https://en.wikipedia.org/wiki/Aparigraha"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 61,
+      "term": "Atomic Pointer Swap",
+      "slug": "atomic-pointer-swap",
+      "aliases": [
+        "atomic pointer rollback",
+        "pointer swap"
+      ],
+      "category": "runtime",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "An atomic pointer swap is a deployment primitive: the runtime holds a reference to the currently active artifact, and activation or rollback rewrites that reference in a single operation that cannot be observed half-completed. In CDE it is what makes deterministic rollback practical—reverting a logic regression means repointing from the current immutable .dis hash to a prior one, targeting single-digit milliseconds, rather than rebuilding behavior. It is not a data migration or a gradual rollout; the candidate must already be built, verified, and ideally shadow-tested. The same generation-checked pointer pattern appears in the tool-ops control plane, though there it governs tool versions rather than DIS images, so it is an operational analogue rather than proof of a shipped DIS runtime.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "In target CDE operations, an atomic pointer swap changes the active DIS artifact by repointing runtime memory from one immutable hash to another in one indivisible operation. Because both binaries already exist and are pinned, rollback is the same move in reverse—no retraining, prompt editing, or fine-tuning. It replaces slow, risky repair with a fast, deterministic switch.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "An atomic pointer swap switches a running system from one version to another in a single, indivisible step. Instead of editing anything in place, it repoints traffic to a different prebuilt artifact—like flipping a railway switch so trains take a new track instantly.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 40,
+      "term": "Auditability by Construction",
+      "slug": "auditability-by-construction",
+      "aliases": [
+        "structural auditability"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Auditability by Construction is CDE's replacement for post-hoc explainability: correctness is inspectable because every bit that influenced a terminal state is recorded as the decision executes. In the qsbc prototype this appears as exact integer logit attribution, W_jk · s_k, in Validate; in a DAG-lowered binary it appears as a deterministic Proof Trace Buffer plus domain hash and input set that replay identically. It is a structural property of the artifact and runtime, not a confidence score, and it does not by itself guarantee end-to-end soundness—the upstream Phase 3 projection X → C must still be faithful.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Explainable artificial intelligence",
+              "url": "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Auditability by Construction is the principle that a DIS decision is provable because the artifact records every active rule by design, not because a separate explainability tool approximates it. The exact linear attribution of Validate and the replayable Proof Trace Buffer are two expressions of it. It contrasts with post-hoc techniques such as attention maps.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Explainable artificial intelligence",
+              "url": "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Auditability by construction means a system is built so that every step of a decision is recorded automatically, rather than reconstructed afterward by guessing. It is like a bank ledger written as transactions happen, not an explanation offered later from memory.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Explainable artificial intelligence",
+              "url": "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 39,
+      "term": "Bare-Silicon Execution Model",
+      "slug": "bare-silicon-execution-model",
+      "aliases": [
+        "bare-metal execution"
+      ],
+      "category": "runtime",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Bare-Silicon Execution Model is the target execution discipline for a DIS kernel: the runner works directly on raw or memory-mapped structures with fixed-width integer operations, no interpreter loop, no floating-point units, and no GPU. It applies downstream of input projection X → C, so a faithful upstream transducer is a precondition; if projection is wrong, the kernel still returns a valid derivation for the wrong problem. Its bounded working set and O(V + E) traversal are designed for cache-resident, zero-allocation execution from servers to ARM Cortex-M. No such runner ships in the companion repositories yet—the model is a design target.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Embedded system",
+              "url": "https://en.wikipedia.org/wiki/Embedded_system"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Bare-Silicon Execution Model is the target runner for a DIS kernel: it operates directly on mapped memory using bounded integer primitives, with no high-level interpreter loop and no GPU runtime. Input arrives already projected into opcode space, and traversal is a single linear pass. The aim is deterministic, low-latency execution on ordinary CPUs, down to microcontrollers.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Embedded system",
+              "url": "https://en.wikipedia.org/wiki/Embedded_system"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Bare-Silicon Execution Model means running compiled domain logic directly on the CPU, over raw memory, using plain integer math—with no interpreter, no GPU, and no operating-system conveniences. It is like doing the arithmetic on paper instead of asking a large machine to approximate it.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Embedded system",
+              "url": "https://en.wikipedia.org/wiki/Embedded_system"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 21,
+      "term": "Bottom Bulb",
+      "slug": "bottom-bulb",
+      "aliases": [
+        "Lower Bulb",
+        "output transduction zone"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Bottom Bulb (also Lower Bulb or output transduction zone) is the egress stage of the QSBA hourglass. It renders the Thin Waist's discrete state Y and proof trace into prose, compliance records, or serialized payloads, in any target locale. Its governing rule is trace-or-reject: formatting and translation are allowed, but the terminal decision and logged reasoning must remain unaltered. It is not a second inference engine—if rendering would require inventing a step, the correct behavior is refusal. This is how QSBA avoids the monolithic pattern where one model generates both the answer and its self-justification.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Bottom Bulb is QSBA's egress zone, performing grounded upscaling from discrete kernel state Y, attribution traces, and debug symbols into natural language, audit records, or structured API payloads. It may translate or reformat but cannot alter the decision or invent reasoning, per the trace-or-reject contract. On machine-to-machine deployments it collapses to a template formatter.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Bottom Bulb is the exit zone that turns the system's internal decision into readable prose, a report, or a data payload. It is like a clerk who explains an already-approved ruling but cannot change it.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 45,
+      "term": "Bounded Arithmetic Universe",
+      "slug": "bounded-arithmetic-universe",
+      "aliases": [
+        "bounded arithmetic",
+        "closed-universe grounding"
+      ],
+      "category": "domain",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Bounded Arithmetic Universe, documented in docs/cde_bounded_arithmetic_universe.md, is the smallest closed formal domain used to demonstrate CDE's core contract: canonical question tuples X, terminal states Y, and a finite concept alphabet C over which every transition is licensed. Its two parts, 242 questions over 0-10 with plus and minus and 1,764 over 0-20 with four operations, make cardinality exact and expose boundary cases such as NON-WHOLE-RESULT and UNDEFINED-DIVISION. It is a grounding and specification artifact, not a curriculum or a shipped DIS; its value is showing that validity requires a licensed path, not just a recognizable output token, before the same ideas scale to a real algebra textbook.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Bounded Arithmetic Universe is the minimal closed formal domain in the CDE repository, defined over small canonical question tuples with a finite concept alphabet. Part I uses operands 0-10 with addition and subtraction, giving exactly 242 questions; Part II extends to 0-20 with four operations, giving 1,764 questions plus boundary states for non-integer and undefined division. Because it is fully enumerable, it demonstrates licensed transitions and explicit fault routing without any prose ambiguity.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "It is a tiny, fully enumerable arithmetic world used as a worked example: small numbers and a few operations, so every possible question can be listed. Think of a sandbox containing only 0 to 10 with plus and minus. In CDE it is the simplest formal domain, used to show exact counting and explicit faults.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 47,
+      "term": "C3PA",
+      "slug": "c3pa",
+      "aliases": [
+        "C3PA corpus"
+      ],
+      "category": "domain",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "C3PA is the statutory privacy corpus and label taxonomy behind Chapter 7, not the classifier built on top of it. It comprises 400 corporate privacy policy documents split into data-broker and website subsets, annotated across thirteen verbatim labels (twelve in-scope CPRA categories plus Others). As the bounded, versioned domain for QSBC, it fixes what counts as a valid class and provides the ground truth for every experiment in submodules/qsbc/. C3PA is a dataset and schema; QSBC is the reference prototype that consumes it, and the Statutory Sentence Classifier is the task performed over it.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: California Consumer Privacy Act",
+              "url": "https://en.wikipedia.org/wiki/California_Consumer_Privacy_Act"
+            }
+          ]
+        },
+        "normal": {
+          "body": "C3PA is the bounded, versioned statutory corpus and taxonomy used in Chapter 7. It contains 400 corporate privacy policy documents—230 from data brokers and 170 from websites—annotated with twelve in-scope CPRA categories plus an 'Others' bucket. It supplies both the text and the labels that QSBC learns from and is measured against.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "C3PA is the fixed collection of 400 real corporate privacy policies the chapter studies, drawn from data brokers and websites. It is the reference shelf of legal text that the classifier is trained and tested on.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 26,
+      "term": "Canonicalization",
+      "slug": "canonicalization",
+      "aliases": [
+        "canonicalization stage"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Canonicalization is the Stage 2 transformation that compresses the redundant proposition superset from Stage 1 into a minimal, invariant Concept Alphabet C = {C_1 … C_n}. It combines equivalence clustering, integer identifier assignment, and polarity normalization, and it is gated by the Instrumental Validity Test: two phrases may merge only if substituting one for the other under identical context never flips a downstream decision. It is not mere string deduplication; the test is behavioral. It also produces the offline corpus-level mapping X to C, which is distinct from the Phase 3 runtime extractor needed for unseen inputs.",
+          "sources": [
+            {
+              "label": "Wikipedia: Canonicalization",
+              "url": "https://en.wikipedia.org/wiki/Canonicalization"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Canonicalization is Stage 2 of EKC, where raw natural-language propositions are grouped by meaning and replaced with stable integer concept identifiers. Synonymous phrasings collapse into a single opcode, and polarity is normalized so that a negation becomes an explicit truth value rather than a separate symbol. The output is a finite Concept Alphabet C that the rest of the pipeline can address by number.",
+          "sources": [
+            {
+              "label": "Wikipedia: Canonicalization",
+              "url": "https://en.wikipedia.org/wiki/Canonicalization"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Canonicalization is the cleanup step that turns many differently worded phrases into one standard label. It is like giving every synonym for 'no data selling' the same filing code, so the system stops treating them as separate ideas.",
+          "sources": [
+            {
+              "label": "Wikipedia: Canonicalization",
+              "url": "https://en.wikipedia.org/wiki/Canonicalization"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "term": "Compiled Domain Expertise",
+      "slug": "compiled-domain-expertise",
+      "aliases": [
+        "CDE"
+      ],
+      "category": "philosophy",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Compiled Domain Expertise names the governing thesis of the book: that bounded-domain validation can be treated as a compilation target rather than a runtime inference problem. A teacher function F_T, evaluated over a bounded domain D, is probed and canonicalized offline, then lowered into an invariant, language-agnostic artifact that runs deterministically on standard CPUs. CDE is the Level 1 theory layer of the five-tier taxonomy and supplies the premise that EKC operationalizes, QSBA structures, and DIS realizes. It is emphatically not a claim about open-world general intelligence, nor an argument for removing LLMs from drafting or synthesis; it is scoped to domains where determinism, latency, footprint, and auditability are hard requirements.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Compiled Domain Expertise is an engineering discipline in which competence over a bounded, versioned domain is extracted from a probabilistic teacher model and lowered into a static, deterministic artifact. Runtime validation then executes compiled rules rather than neural inference. In a regulatory-compliance checker, for example, the rules are fixed at build time and each request is adjudicated by a compact CPU program.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Compiled Domain Expertise is the idea that a system should learn the rules of a narrow field once, offline, and then answer questions by running a small deterministic program instead of re-asking a giant model every time. Think of baking a recipe into a machine rather than hiring a chef for each order.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 17,
+      "term": "Concept Alphabet",
+      "slug": "concept-alphabet",
+      "aliases": [
+        "Concept Alphabet C"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Concept Alphabet C = {C_1 … C_n} is the closed, strictly typed, integer-indexed vocabulary of a compiled domain: each C_k is a unique, immutable operational predicate, constraint, or entity. Human-readable mnemonics such as ASSERT_RIGHT_TO_DELETE are non-executable debug symbols for audit, not runtime code. Closure is the point—inputs outside C must fail loudly rather than be approximated. The alphabet is not a natural-language ontology or embedding space; it is the shared interface contract between EKC's compiler and the QSBA Thin Waist.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Type system",
+              "url": "https://en.wikipedia.org/wiki/Type_system"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Concept Alphabet C is the finite set of immutable, integer-indexed primitives that define a compiled domain's vocabulary—predicates, constraints, and entities needed for its decisions. Each concept has a stable number, so identical meaning maps to an identical opcode regardless of source language. In a compliance domain, one entry might represent the right to erasure.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Type system",
+              "url": "https://en.wikipedia.org/wiki/Type_system"
+            }
+          ]
+        },
+        "simple": {
+          "body": "A Concept Alphabet is the fixed, numbered list of ideas a compiled domain is allowed to use. It works like a vending machine keypad: only the listed buttons exist, so every input must select one of them rather than inventing a new option.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 32,
+      "term": "Concept-Label Entropy",
+      "slug": "concept-label-entropy",
+      "aliases": [
+        "Concept-Label Entropy Audit"
+      ],
+      "category": "metric",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Concept-Label Entropy is the conditional entropy H(Y given C_k) used as a diagnostic during canonicalization: after concept compression, how much label uncertainty remains for a given concept? It is not generic dataset entropy but a per-opcode measure of whether a shared concept still discriminates among output classes. Healthy domain opcodes carry intermediate entropy, roughly 1.0–2.8 bits, because they legitimately fire across several classes; entropy near zero means the concept has become a label proxy, and an unexpected drop flags a merge that erased an operational nuance. The audit therefore supports conflict rejection at the Stage 2 gate.",
+          "sources": [
+            {
+              "label": "Wikipedia: Conditional entropy",
+              "url": "https://en.wikipedia.org/wiki/Conditional_entropy"
+            },
+            {
+              "label": "Wikipedia: Entropy (information theory)",
+              "url": "https://en.wikipedia.org/wiki/Entropy_(information_theory)"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Concept-Label Entropy is H(Y given C_k): the remaining uncertainty about the output label Y once a canonical concept C_k is known to be present. In EKC's audit, healthy shared opcodes sit at an intermediate range—roughly 1.0 to 2.8 bits—because they inform decisions without binding one-to-one to a single class. A merge that drives entropy toward zero signals a collapsed distinction rather than a good concept.",
+          "sources": [
+            {
+              "label": "Wikipedia: Conditional entropy",
+              "url": "https://en.wikipedia.org/wiki/Conditional_entropy"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Concept-Label Entropy measures how spread out a concept's outcomes are across labels. A concept that fires for many different decisions carries high entropy; one that always points to the same label carries almost none, and that concentration can be a warning sign.",
+          "sources": [
+            {
+              "label": "Wikipedia: Conditional entropy",
+              "url": "https://en.wikipedia.org/wiki/Conditional_entropy"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 41,
+      "term": "Crisp Boundaries",
+      "slug": "crisp-boundaries",
+      "aliases": [],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Crisp boundaries name the property that a domain's ingress, transition, and fault limits are formally decidable rather than a matter of interpretation. A boundary is crisp when a lexer or type checker can classify an input as inside or outside the domain by rule, and when every rejected input resolves to a declared fault state instead of an approximation. In CDE this is what lets a compiled DIS isolate compiler defects from linguistic ambiguity: in algebra, an unmapped token such as sin halts at the Quantized Waist with ERR_OUT_OF_DOMAIN. It is not the same as clear documentation or tidy prose; a boundary that requires a human to judge edge cases is not crisp.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Formal grammar",
+              "url": "https://en.wikipedia.org/wiki/Formal_grammar"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Crisp boundaries describe a domain whose ingress and fault limits can be decided mechanically, so the compiler knows exactly which inputs are legal and what happens to the rest. In Chapter 6, an algebra equation like 2(x + 3) - 4 = 10 sits inside a crisp boundary, while sin(x) = 0.5 falls outside and triggers an explicit out-of-domain error. It is a formal property, not merely clear writing.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Formal grammar",
+              "url": "https://en.wikipedia.org/wiki/Formal_grammar"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Crisp boundaries are hard, checkable edges around what a system accepts and what it refuses. Picture a fenced yard: either you are inside or you are not, and a gate can test it. In CDE, a formal domain's boundary is crisp when a compiler can decide membership by rule, not by judgment.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Formal grammar",
+              "url": "https://en.wikipedia.org/wiki/Formal_grammar"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 52,
+      "term": "Cross-Document Leakage",
+      "slug": "cross-document-leakage",
+      "aliases": [
+        "data leakage",
+        "stylistic leakage"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Cross-document leakage is a validation failure in which material from a single source document appears in more than one data split, letting a model exploit document-specific artifacts rather than the target signal. In legal corpora the artifacts are pronounced: recurring entity names, standardized headers, internal vocabulary, and duplicated boilerplate. It is a property of the experimental design, not of the model, and it inflates metrics without any real generalization. QSBC counters it with zero-overlap document-grouped splits on doc_key; the chapter notes that a sentence-level random split would have masked the Phase 3 extractor's 0.915-to-0.098 recall collapse.",
+          "sources": [
+            {
+              "label": "Wikipedia: Leakage (machine learning)",
+              "url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)"
+            },
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Cross-document leakage is contamination that occurs when sentences from one privacy policy are split across training and evaluation sets. Corporate policies carry strong stylistic fingerprints—entity names, headers, duplicate boilerplate—so a model can memorize the source document and post inflated scores. Document-grouped partitioning exists specifically to prevent it.",
+          "sources": [
+            {
+              "label": "Wikipedia: Leakage (machine learning)",
+              "url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Cross-document leakage happens when parts of the same document end up in both training and test data. The model then recognizes the document's style instead of learning the actual task—like acing a test because you have already seen the answer sheet.",
+          "sources": [
+            {
+              "label": "Wikipedia: Leakage (machine learning)",
+              "url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 51,
+      "term": "Document-Grouped Partitioning",
+      "slug": "document-grouped-partitioning",
+      "aliases": [
+        "document-grouped splits",
+        "document-grouped validation",
+        "zero-overlap splits"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Document-grouped partitioning is a validation design in which whole documents—here keyed by doc_key—are assigned to train, validation, or test, guaranteeing that no parent document crosses a split boundary. It contrasts with sentence-level random splitting, which mixes a single policy across sets and invites cross-document leakage. It is a guardrail on measurement, not a modeling choice: it does not improve the classifier, it only prevents inflated scores. QSBC's full-corpus split (299/60/40 documents) and 60/40 idea-mapped split both enforce zero overlap, which is what exposed the Phase 3 extraction collapse instead of hiding it.",
+          "sources": [
+            {
+              "label": "Wikipedia: Cross-validation (statistics)",
+              "url": "https://en.wikipedia.org/wiki/Cross-validation_(statistics)"
+            },
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Document-grouped partitioning splits a corpus by document rather than by sentence, so no single policy appears in both training and test data. QSBC partitions on doc_key, giving zero parent-document overlap between splits. This prevents a model from memorizing a company's writing style and calling the result generalization.",
+          "sources": [
+            {
+              "label": "Wikipedia: Cross-validation (statistics)",
+              "url": "https://en.wikipedia.org/wiki/Cross-validation_(statistics)"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Document-grouped partitioning means splitting data so that every sentence from a given document lands in only one set. It is like keeping all pages of one contract together instead of dealing them across two piles.",
+          "sources": [
+            {
+              "label": "Wikipedia: Cross-validation (statistics)",
+              "url": "https://en.wikipedia.org/wiki/Cross-validation_(statistics)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 55,
+      "term": "Domain Drift",
+      "slug": "domain-drift",
+      "aliases": [
+        "domain drift"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Domain Drift is the third structural failure mode in CDE: the compiled artifact is bound to a versioned, closed domain corpus D, but the operational world does not stay closed. Lexical or surface drift changes the input distribution X while the ground-truth function F_T(D) is unchanged, so the Top Bulb misses concepts and raises coverage or unmapped-concept faults. Semantic or rule drift changes F_T(D) itself, such as an amended statute or revised policy threshold, so the static DIS deterministically enforces obsolete rules until recompiled. It is not a runtime bug or an ingress error; it is a lifecycle and versioning problem. Detection relies on fault-rate telemetry and shadow comparison, with incremental EKC recompilation as the remedy.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Concept drift",
+              "url": "https://en.wikipedia.org/wiki/Concept_drift"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Domain Drift is the failure mode in which a closed, versioned domain mutates while the compiled DIS artifact stays static. It appears in two forms: lexical drift, where phrasing changes but the underlying rules do not, and semantic drift, where the governing rules themselves change. Either way, a fast deterministic system can confidently enforce obsolete or mismatched rules.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Concept drift",
+              "url": "https://en.wikipedia.org/wiki/Concept_drift"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Domain Drift is when the rules or the wording in the real world change, but the compiled system keeps applying its old snapshot. It is like following last year's tax form after the law has been updated.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Concept drift",
+              "url": "https://en.wikipedia.org/wiki/Concept_drift"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 33,
+      "term": "Domain Instruction Set",
+      "slug": "domain-instruction-set",
+      "aliases": [
+        "DIS",
+        "Domain Instruction Sets"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Domain Instruction Set is the compiled binary artifact that EKC emits and that the QSBA Thin Waist executes: a static, self-contained, domain-proportional instruction image of integer opcodes, relational structures, and quantized weights. It is the execution target, distinct from the surrounding architecture—QSBA is the topology, EKC the offline compiler, and the DIS the thing that ships. Its footprint is designed to scale as O(|C| + |V| + |E|) with concepts, nodes, and edges, not with teacher parameters. It is not a model checkpoint, and no end-to-end .dis binary has yet been compiled in the companion repositories, so current size and latency figures remain design targets.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Instruction set architecture",
+              "url": "https://en.wikipedia.org/wiki/Instruction_set_architecture"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Domain Instruction Set is the deployable binary that Empirical Knowledge Compilation produces for one bounded domain. Instead of billions of floating-point weights, it holds compact integer opcodes, relational tables, and fixed-point weights sized to the domain's real logical complexity. It is the execution target, not the whole CDE architecture that surrounds it.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Instruction set architecture",
+              "url": "https://en.wikipedia.org/wiki/Instruction_set_architecture"
+            }
+          ]
+        },
+        "simple": {
+          "body": "A Domain Instruction Set is the compiled result of a domain: a small, self-contained file of numbered instructions and data that a CPU can run directly. Think of it as a recipe card baked down from a whole cookbook—everything needed for this kitchen, and nothing else.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Instruction set architecture",
+              "url": "https://en.wikipedia.org/wiki/Instruction_set_architecture"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 57,
+      "term": "Dual-Signal Coverage Checks",
+      "slug": "dual-signal-coverage-checks",
+      "aliases": [
+        "coverage checks",
+        "coverage gate",
+        "dual-signal coverage check"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Dual-signal coverage checks are a DESIGN_SPEC ingress guardrail, not a Ring 1 implementation. The Top Bulb classifies each character span of an input as mapped (resolved to one or more concept opcodes), boilerplate (known low-risk template text), or unhandled (non-boilerplate text activating no opcode). Coverage is computed as mapped plus boilerplate over total input length; if it falls below tau_coverage, execution halts with ERR_LOW_COVERAGE. The check is dual-signal because it combines explicit opcode mapping with a span-level accounting signal, catching omissions that a simple match count would miss. It converts a potential silent false negative into a loud, observable fault, complementing structured ingress and bounded abstention thresholds.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Dual-signal coverage checks are a proposed ingress guardrail: every input is analyzed by character span and sorted into mapped, boilerplate, and unhandled segments. If coverage, the share of text that is mapped or recognized boilerplate, falls below a threshold tau_coverage, the runtime halts with ERR_LOW_COVERAGE rather than passing a thin opcode vector to the Thin Waist.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Dual-signal coverage checks are a proposed safety gate that measures how much of an input the system actually understood. If too much text maps to nothing meaningful, the system refuses to decide and raises an error instead of guessing.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 24,
+      "term": "Empirical Knowledge Compilation",
+      "slug": "empirical-knowledge-compilation",
+      "aliases": [
+        "EKC"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Empirical Knowledge Compilation (EKC) is the architecture that treats a capable language model as an offline compiler rather than a runtime decision-maker. Against a versioned corpus D with ground-truth keys (X, Y), it extracts candidate reasoning traces, canonicalizes them into a small Concept Alphabet, prunes non-load-bearing concepts under a residual bound, and lowers the remainder into a Domain Instruction Set (DIS). It is not knowledge distillation in the usual sense: the target is not a smaller neural network but a static, integer-only artifact with explicit invariants. EKC is also distinct from manual rule authoring—experts certify the corpus and keys, not the rules—and from any claim that the current prototypes already implement all four stages.",
+          "sources": [
+            {
+              "label": "Wikipedia: Knowledge compilation",
+              "url": "https://en.wikipedia.org/wiki/Knowledge_compilation"
+            },
+            {
+              "label": "Wikipedia: Knowledge distillation",
+              "url": "https://en.wikipedia.org/wiki/Knowledge_distillation"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Empirical Knowledge Compilation (EKC) is the book's four-stage pipeline for distilling a stochastic teacher model into a static, deterministic artifact. The model is interrogated offline against a versioned corpus and verified answer keys, its outputs are canonicalized and pruned, and the surviving logic is lowered into integer instructions. The result runs without the model, preserving auditable decisions rather than open-ended generation.",
+          "sources": [
+            {
+              "label": "Wikipedia: Knowledge compilation",
+              "url": "https://en.wikipedia.org/wiki/Knowledge_compilation"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Empirical Knowledge Compilation is a way of turning a large language model's know-how into a small, fixed rulebook. Instead of asking the model at runtime, you interview it offline, test its answers against verified cases, and ship only the parts that survive.",
+          "sources": [
+            {
+              "label": "Wikipedia: Knowledge compilation",
+              "url": "https://en.wikipedia.org/wiki/Knowledge_compilation"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "term": "Epistemological Contract",
+      "slug": "epistemological-contract",
+      "aliases": [
+        "epistemological contract"
+      ],
+      "category": "CDE",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Epistemological Contract names the conditions under which a compiled artifact can act as an authority in a bounded domain: a specified domain D, a versioned evidence base, explicit invariants and failure modes, and a traceable mapping from inputs to decisions. It is an epistemic commitment rather than a performance claim—it states what the artifact may assert and where it must abstain.",
+          "sources": [
+            {
+              "label": "Stanford Encyclopedia of Philosophy: Epistemology",
+              "url": "https://plato.stanford.edu/entries/epistemology/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Epistemological Contract is the agreement between a domain expert and a compiled runtime: the runtime may decide only inside a bounded, versioned domain, and its outputs must trace to explicit rules. It replaces 'the model seems right' with a decision that can be inspected and reproduced.",
+          "sources": [
+            {
+              "label": "Stanford Encyclopedia of Philosophy: Epistemology",
+              "url": "https://plato.stanford.edu/entries/epistemology/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Epistemological Contract is the book's rule for trusting a compiled system: it must show the limits of its domain and make its decisions inspectable, rather than asking us to trust a black box.",
+          "sources": [
+            {
+              "label": "Stanford Encyclopedia of Philosophy: Epistemology",
+              "url": "https://plato.stanford.edu/entries/epistemology/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 1,
+      "term": "Epistemology",
+      "slug": "epistemology",
+      "aliases": [
+        "epistemological"
+      ],
+      "category": "philosophy",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Epistemology examines the conditions under which a belief counts as knowledge—typically truth, belief, and justification, with competing accounts such as foundationalism, coherentism, reliabilism, and externalism. In CDE the issue is operational: what provenance, invariants, and failure modes must accompany a bounded-domain decision so that correctness is auditable rather than merely correlated with an output.",
+          "sources": [
+            {
+              "label": "Wikipedia: Epistemology",
+              "url": "https://en.wikipedia.org/wiki/Epistemology"
+            },
+            {
+              "label": "Stanford Encyclopedia of Philosophy: Epistemology",
+              "url": "https://plato.stanford.edu/entries/epistemology/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Epistemology is the branch of philosophy concerned with knowledge, justification, and belief. It asks what counts as evidence and when a claim is warranted. CDE applies that question to software: a runtime that produces the right answer through an opaque process is not epistemically trustworthy.",
+          "sources": [
+            {
+              "label": "Wikipedia: Epistemology",
+              "url": "https://en.wikipedia.org/wiki/Epistemology"
+            },
+            {
+              "label": "Stanford Encyclopedia of Philosophy: Epistemology",
+              "url": "https://plato.stanford.edu/entries/epistemology/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Epistemology is the study of knowledge: how we know something, and how we can tell a real explanation from a confident guess. In this book it asks a practical question: can we verify why a system gave an answer, not just that the answer looks right?",
+          "sources": [
+            {
+              "label": "Wikipedia: Epistemology",
+              "url": "https://en.wikipedia.org/wiki/Epistemology"
+            },
+            {
+              "label": "Stanford Encyclopedia of Philosophy: Epistemology",
+              "url": "https://plato.stanford.edu/entries/epistemology/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 63,
+      "term": "Five Target CI/CD Release Gates",
+      "slug": "five-target-cicd-release-gates",
+      "aliases": [
+        "five DIS gates",
+        "five-gate CI pipeline"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Five Target CI/CD Release Gates are a named, ordered pipeline rather than a generic continuous-integration setup: each gate answers a distinct question about a candidate .dis binary. Gate 1 checks that compilation lowers cleanly inside the domain's memory budget; Gate 2 applies document-grouped validation, adversarial minimal pairs, and the four mandatory compilation audits plus boundary enforcement; Gate 3 renders a human-readable ablation diff of opcodes, weights, and trace paths; Gate 4 proves bit-for-bit identity across native and WASM targets; Gate 5 observes a shadow-mode canary for regression divergence. The sequence is deliberately cumulative—later gates assume earlier ones passed. It is a target architecture: Ring 1 supplies analogous deterministic CI harnesses, but no repository yet ships the full five-gate DIS pipeline.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The five-gate blueprint is CDE's target release checklist for .dis artifacts. Gate 1 verifies build and lowering within a memory budget; Gate 2 runs compilation audits and boundary checks; Gate 3 posts an ablation diff to the pull request; Gate 4 asserts bitwise parity across x86_64, ARM64, and WASM; Gate 5 runs a shadow-mode canary before the atomic pointer swap. It is a specific DIS pipeline, not generic continuous integration.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Five Target CI/CD Release Gates are five automatic checkpoints a compiled domain file must pass before release: build, audits, ablation diff, cross-platform parity, and shadow canary. Think of them as a five-station inspection line where each station can stop a faulty build before it ships.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 12,
+      "term": "Five-Tier Taxonomy",
+      "slug": "five-tier-taxonomy",
+      "aliases": [
+        "five-tier taxonomy"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The five-tier taxonomy is the book's organizing scaffold for CDE, separating five conceptual layers that are often conflated in AI stacks. Level 1 is Theory (the CDE thesis); Level 2 is Method (the Empirical Knowledge Compilation pipeline); Level 3 is Architecture (the Quantized Semantic Bottleneck Architecture); Level 4 is the Runtime Artifact (the Domain Instruction Set); and Level 5 is a Reference Instance (the QSBC C3PA prototype). The ordering is a separation of concerns rather than a strict waterfall: only Level 4 executes inside the bounded domain core, while Levels 1–3 govern build-time extraction and lowering. The taxonomy is not a product roadmap or a claim that every domain needs every level; it is a vocabulary for locating which layer a given technical decision belongs to.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The five-tier taxonomy organizes the CDE stack into theory, method, architecture, runtime artifact, and reference instance. Level 1 is the CDE thesis; Level 2 is the EKC pipeline; Level 3 is the QSBA topology; Level 4 is the Domain Instruction Set; Level 5 is the QSBC prototype. It keeps offline extraction separate from the deterministic runtime, so each concern can be specified and tested on its own.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The five-tier taxonomy is the book's map of how CDE fits together, from the big idea down to a working prototype. Each level does one job: theory, method, architecture, the compiled runtime artifact, and a reference example.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 34,
+      "term": "Fixed Header",
+      "slug": "fixed-header",
+      "aliases": [
+        "64 Bytes",
+        "header"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Fixed Header is the self-describing prologue of the illustrative .dis binary: exactly 64 bytes combining a 4-byte magic sequence, uint16 version and flags, a 256-bit domain version hash derived from the source corpus and toolchain, a 4-byte checksum, and five uint32 count and absolute section-offset fields. It anchors layout validation, cryptographic identity, and section indexing, and it is what would let a host map the file zero-copy. It is a layout and identity structure, not the guard table, dependency graph, or proof table. Its byte budget is a design specification (ISS-001), not measured emitter output.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Executable and Linkable Format",
+              "url": "https://en.wikipedia.org/wiki/Executable_and_Linkable_Format"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Fixed Header is a rigid 64-byte structure at offset zero of the illustrative .dis layout. It carries the magic bytes DIS\\0, a format version and flags, a 32-byte cryptographic domain hash, a checksum, and count and offset fields that index every later section. A mismatched domain hash halts execution before any evaluation runs.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Executable and Linkable Format",
+              "url": "https://en.wikipedia.org/wiki/Executable_and_Linkable_Format"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Fixed Header is the first 64 bytes of a compiled DIS file: a small, standardized label that tells a runtime what the file is, which domain version it encodes, and where each section begins. Like the cover page and table of contents of a bound report, it is read before anything else.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Executable and Linkable Format",
+              "url": "https://en.wikipedia.org/wiki/Executable_and_Linkable_Format"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 42,
+      "term": "Formal Domain",
+      "slug": "formal-domain",
+      "aliases": [
+        "closed formal domain",
+        "formal domains"
+      ],
+      "category": "domain",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "A formal domain is a closed, ambiguity-free region of a subject, such as single-variable linear equations, defined by a formal grammar, deterministic semantics, and an explicit set of terminal states. Its key property is that ingress can be type-checked: an expression either parses inside the domain or is rejected at the Quantized Waist with an explicit fault. CDE uses formal domains as the clean end of the Ingress Uncertainty Axis, isolating the compiler from linguistic noise before applying the same EKC pipeline to messy prose. It is not a subject area in the ordinary sense; a school subject contains informal language and edge cases, whereas a formal domain is the precisely delimited slice a compiler can certify.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Formal system",
+              "url": "https://en.wikipedia.org/wiki/Formal_system"
+            }
+          ]
+        },
+        "normal": {
+          "body": "A formal domain is a bounded set of expressions with an unambiguous grammar, fixed semantics, and a declared output vocabulary, so every legal input has a deterministic, checkable result. The chapter treats single-variable algebra as one: 2(x + 3) - 4 = 10 has a context-free parse and a provable derivation. Because interpretation is removed, a failure points to the compiler or runtime rather than to ambiguous language.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Formal system",
+              "url": "https://en.wikipedia.org/wiki/Formal_system"
+            }
+          ]
+        },
+        "simple": {
+          "body": "A formal domain is a closed, rule-governed set of inputs where meaning is fixed and unambiguous. Think of a board game such as chess: legal moves and positions are defined exactly, so nobody argues about what a move means. In CDE, algebra with its fixed grammar is a formal domain.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Formal system",
+              "url": "https://en.wikipedia.org/wiki/Formal_system"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "term": "Frontier Scaling Paradox",
+      "slug": "frontier-scaling-paradox",
+      "aliases": [
+        "frontier scaling paradox"
+      ],
+      "category": "philosophy",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The frontier scaling paradox reframes the common objection that ever-stronger models will render build-time compilation unnecessary. The paradox is that scaling improves precisely the capabilities an offline compiler exploits—ambiguity handling, long-horizon synthesis, semantic extraction—while leaving runtime constraints intact: autoregressive generation is still memory-bandwidth bound, floating point is still non-deterministic across hardware, and dense weights remain opaque to audit. A more capable teacher therefore produces cleaner atomic rationales and tighter concept sets, lowering into a better DIS. The term is a rhetorical and architectural counter, not an empirical law; the claim is that scaling strengthens the build-time compiler while the Level 4 validator stays fast, inspectable, and deterministic.",
+          "sources": [
+            {
+              "label": "Wikipedia: Neural scaling law",
+              "url": "https://en.wikipedia.org/wiki/Neural_scaling_law"
+            },
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The frontier scaling paradox is the observation that stronger frontier models do not make domain compilation obsolete; they make it easier. Scaling mainly improves open-domain ambiguity handling, long-horizon synthesis, and semantic extraction—exactly the skills an offline compiler needs. Better teacher models yield cleaner rationales and tighter canonical concept sets, while the runtime validator stays compact and deterministic.",
+          "sources": [
+            {
+              "label": "Wikipedia: Neural scaling law",
+              "url": "https://en.wikipedia.org/wiki/Neural_scaling_law"
+            },
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The frontier scaling paradox is the surprising answer to 'won't bigger models make compiling rules pointless?' No: bigger models make better compilers. Their extra power helps extract and clean the rules offline, while the small checker that runs at the end stays fast and predictable.",
+          "sources": [
+            {
+              "label": "Wikipedia: Neural scaling law",
+              "url": "https://en.wikipedia.org/wiki/Neural_scaling_law"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 13,
+      "term": "Functional Compilation Paradigm",
+      "slug": "functional-compilation-paradigm",
+      "aliases": [
+        "functional compilation"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Functional Compilation Paradigm is the second half of CDE's Epistemological Contract: once target-domain decision boundaries have been extracted during Empirical Knowledge Compilation, they are lowered into a discrete Domain Instruction Set that executes deterministically. It is a compilation discipline, not a claim that natural-language source is literally compiled—CDE exploits a known expert function F_T(D): X→Y at build time, as GCC or LLVM exploits known program structure. It is not statistical induction: the artifact does not approximate an unknown distribution at runtime. Its validity is bounded by the compilation residual and by input-projection accuracy, and lowering into a runtime instruction set remains, in the companion repositories, a design target rather than a shipped capability.",
+          "sources": [
+            {
+              "label": "Livive: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Compiler",
+              "url": "https://en.wikipedia.org/wiki/Compiler"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Functional Compilation Paradigm is the build-time method of turning a known, verified expert function F_T over a closed domain D into a deterministic runtime artifact. It mirrors how a traditional compiler lowers source code into machine code: the full specification, including target structure, is available and exploited during compilation. In CDE, this replaces runtime approximation of P(Y|X) with a fixed, auditable decision path.",
+          "sources": [
+            {
+              "label": "Livive: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Compiler",
+              "url": "https://en.wikipedia.org/wiki/Compiler"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Functional compilation is building a decision engine the way you build software: take a known, verified expert rule and compile it ahead of time into a fixed, deterministic artifact. Like compiling source code once instead of re-deriving it on every run, the work happens at build time so runtime is predictable.",
+          "sources": [
+            {
+              "label": "Livive: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Compiler",
+              "url": "https://en.wikipedia.org/wiki/Compiler"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 18,
+      "term": "Hourglass Topology",
+      "slug": "hourglass-topology",
+      "aliases": [
+        "asymmetrical hourglass topology"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Hourglass topology names the structural layout of QSBA: three isolated functional zones arranged around a bottleneck. The Top Bulb performs lossy projection of high-entropy input X into discrete opcodes, the Thin Waist executes the deterministic DIS kernel over Concept Alphabet C, and the Bottom Bulb renders state Y and its proof trace. The asymmetry is directional, not decorative—downsampling and upscaling are different operations with different failure modes. The topology is an isolation strategy, not a performance claim; upstream projection errors still propagate.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The hourglass topology is QSBA's asymmetric three-zone structure: Top Bulb, Thin Waist, and Bottom Bulb. Unlike a symmetric hourglass, the two ends do different work—lossy downsampling on the way in and grounded upscaling on the way out—while the narrow waist holds the deterministic kernel. It keeps interface flexibility from leaking into decision logic.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "An hourglass topology is a three-part shape—wide top, narrow middle, wide bottom—used to separate messy input, strict processing, and readable output. Like a funnel with a filter at the neck, everything must pass through one narrow point before it can continue.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 64,
+      "term": "Immutable Artifact",
+      "slug": "immutable-artifact",
+      "aliases": [
+        "immutable artifact management"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "An immutable artifact is content-addressed rather than merely frozen by policy: its identity is a cryptographic hash of its bytes, so any change produces a different artifact and a different name. In CDE the .dis image, its compiler version, concept alphabet, and optional symbol sidecar are pinned so builds are reproducible and rollback can target an exact prior hash. This is not the same as 'a file that is not edited'—an untouched file can still be replaced or silently regenerated, whereas a content hash exposes that. The pattern is already visible in Ring 1's hash-pinned registry, which records envelope and database hashes alongside versions, and it underpins the trust ordering in which the artifact and its tests outrank narrative claims.",
+          "sources": [
+            {
+              "label": "Content-addressable storage (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Content-addressable_storage"
+            },
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "In CDE, an immutable artifact is a content-addressed, versioned build output—such as a .dis image whose SHA-256 hash identifies its exact bytes. Because it is never modified in place, every deploy, audit, and rollback can point to a specific, reproducible version. This is stronger than 'a file nobody edits': identity is tied to content, so replacement or drift is detectable.",
+          "sources": [
+            {
+              "label": "Content-addressable storage (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Content-addressable_storage"
+            },
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "An immutable artifact is a finished build output that is never edited after creation—any change produces a new, separately identified version. It is like a printed book with a unique fingerprint: you can always return to that exact copy, and you can tell if someone swapped it.",
+          "sources": [
+            {
+              "label": "Content-addressable storage (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Content-addressable_storage"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 59,
+      "term": "Incremental EKC",
+      "slug": "incremental-ekc",
+      "aliases": [
+        "Incremental Empirical Knowledge Compilation"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Within the CDE build pipeline, Incremental EKC is the operational counterpart to a ground-up Empirical Knowledge Compilation run. Instead of interrogating a teacher model across the whole concept alphabet, it scopes a delta to the affected region—an impacted rule cone in a CSR dependency profile, or specific rows in the relational INFERENCES and OPCODES tables—and recompiles only that region before static relinking. It is not mere cache reuse or a partial-build shortcut: the output must still pass the four mandatory compilation audits and yield a fresh, globally deterministic DIS artifact. Certain events, such as statutory overhauls, alphabet garbage collection, or a teacher-model class upgrade, deliberately invalidate the delta path and force a clean full recompile. In the companion repositories it remains a target architecture, illustrated by narrower cache-preserving rebuilds rather than a shipped implementation.",
+          "sources": [
+            {
+              "label": "Incremental compiler (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Incremental_compiler"
+            },
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Incremental EKC (Incremental Empirical Knowledge Compilation) is the target maintenance mode for CDE. When a statute clause is amended or terminology drifts, the compiler diffs the old and new domain specifications, re-interrogates only the affected rule nodes and their immediate neighbors, then relinks them with the frozen baseline. Untouched concepts stay as invariant anchors, so updates are far cheaper and faster than a full recompile.",
+          "sources": [
+            {
+              "label": "Incremental compiler (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Incremental_compiler"
+            },
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Incremental EKC is a way of updating a compiled domain by reworking only the parts that changed, rather than rebuilding the whole thing. It is like fixing one loose stair instead of tearing down the entire staircase.",
+          "sources": [
+            {
+              "label": "Incremental compiler (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Incremental_compiler"
+            },
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 54,
+      "term": "Ingress Problem",
+      "slug": "ingress-problem",
+      "aliases": [
+        "ingress problem",
+        "the Ingress Problem"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Ingress Problem is the boundary failure that arises when unconstrained natural-language input is mapped onto a closed, discrete instruction set. In QSBA terms, the Top Bulb must project an open input surface onto a finite concept alphabet before the Thin Waist executes; missing phrasing, negation, or novel jargon can produce an incomplete or incorrect opcode vector. It is not the same as the Top Bulb implementation itself, nor a defect in DIS execution: the kernel can be fully deterministic and still be fed the wrong problem. qsbc Experiment 4 measures this wall, where a ridge TF-IDF extractor fell from 0.915 train Recall@3 to 0.098 test Recall@3. The Ingress Problem is therefore the upstream scope limit on CDE integrity, addressed only partly by the proposed coverage, structured-ingress, and abstention guardrails.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Ingress Problem names the upstream ambiguity failure in CDE: open, adversarial, or out-of-vocabulary prose must be projected into a finite set of concept opcodes at the Top Bulb, and that projection can miss or distort meaning. It is distinct from a faulty Thin Waist, because the deterministic kernel may execute perfectly on an incomplete or wrong opcode vector.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Ingress Problem is what happens when messy, unfamiliar wording cannot be turned cleanly into the system's fixed codes before any decision is made. Think of a form that only accepts listed items: anything unlisted silently gets left off.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "term": "Instrumental Pragmatism",
+      "slug": "instrumental-pragmatism",
+      "aliases": [
+        "instrumental pragmatism"
+      ],
+      "category": "philosophy",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Instrumental pragmatism, in the Deweyan sense, evaluates inquiry by its consequences for action rather than by correspondence to an inaccessible reality. CDE's use is narrower and engineering-oriented: representations are instrumentally valid if they preserve the distinctions the bounded domain requires; metaphysical fidelity to the teacher model is explicitly out of scope.",
+          "sources": [
+            {
+              "label": "Wikipedia: Pragmatism",
+              "url": "https://en.wikipedia.org/wiki/Pragmatism"
+            },
+            {
+              "label": "Stanford Encyclopedia of Philosophy: Pragmatism",
+              "url": "https://plato.stanford.edu/entries/pragmatism/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Instrumental pragmatism treats concepts as tools whose value lies in what they let us predict or do. CDE adopts this stance toward domain representations: tokens, opcodes, and rules are judged by operational efficacy within D, not by whether they reproduce the teacher's full internal semantics.",
+          "sources": [
+            {
+              "label": "Wikipedia: Pragmatism",
+              "url": "https://en.wikipedia.org/wiki/Pragmatism"
+            },
+            {
+              "label": "Stanford Encyclopedia of Philosophy: Pragmatism",
+              "url": "https://plato.stanford.edu/entries/pragmatism/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Instrumental pragmatism says an idea is useful when it helps you do something reliably, not because it captures some ultimate truth. CDE judges a compiled rule by whether it maps inputs to decisions correctly.",
+          "sources": [
+            {
+              "label": "Wikipedia: Pragmatism",
+              "url": "https://en.wikipedia.org/wiki/Pragmatism"
+            },
+            {
+              "label": "Stanford Encyclopedia of Philosophy: Pragmatism",
+              "url": "https://plato.stanford.edu/entries/pragmatism/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 35,
+      "term": "Invariant & Syntax-Guard Table",
+      "slug": "invariant-and-syntax-guard-table",
+      "aliases": [
+        "guard table",
+        "syntax-guard table"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Invariant & Syntax-Guard Table is the section of the illustrative DIS layout that operationalizes loud syntax validation ahead of evaluation. It holds dense uint64 bitmasks and range bounds: the vocabulary size N, legal opcode ranges, required pairs, and mutual-exclusion fields, so an input asserting both C_14 and C_89 is rejected by a bitwise AND rather than by downstream logic. It is a pre-compiled guard, distinct from the dependency graph and from the terminal and proof-tag table, and it checks well-formedness only—not truth. A well-formed but misprojected input still passes.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Mask (computing)",
+              "url": "https://en.wikipedia.org/wiki/Mask_(computing)"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Invariant & Syntax-Guard Table stores pre-compiled bitmasks and numeric bounds that define valid vocabulary ranges and forbidden concept combinations. Evaluation ANDs the input bitset against these masks first; a non-zero result raises a loud fault before any graph traversal. It moves validation from ad-hoc runtime checks into the compiled artifact itself.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Mask (computing)",
+              "url": "https://en.wikipedia.org/wiki/Mask_(computing)"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Invariant and Syntax-Guard Table is a precomputed checklist of what a valid input may and may not contain. It is like a metal detector at the door: forbidden combinations are rejected before any reasoning starts, instead of being discovered halfway through.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Mask (computing)",
+              "url": "https://en.wikipedia.org/wiki/Mask_(computing)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 7,
+      "term": "Knowledge Acquisition",
+      "slug": "knowledge-acquisition",
+      "aliases": [
+        "knowledge acquisition"
+      ],
+      "category": "philosophy",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Knowledge acquisition denotes the discovery half of the acquisition/execution split that grounds Chapter 1's thesis. It covers the exploratory work of probing a teacher model, parsing unstructured text, discovering latent structure, and deciding which distinctions a bounded domain actually requires. Acquisition is legitimately probabilistic, iterative, and expensive; that is why CDE confines it to build time and does not ask it to run per request. It should not be confused with knowledge execution, which applies established rules deterministically, nor with the DIS artifact itself, which is the output rather than the process. In the five-tier taxonomy, acquisition is the concern of EKC at Level 2.",
+          "sources": [
+            {
+              "label": "Wikipedia: Knowledge acquisition",
+              "url": "https://en.wikipedia.org/wiki/Knowledge_acquisition"
+            },
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "In this book, knowledge acquisition is the open-ended, computationally expensive process of exploring a high-dimensional problem space, parsing natural language, and synthesizing abstract relationships into domain rules. It is deliberately separated from execution: acquisition may be slow, stochastic, and model-dependent, and it happens at build time. Probing a teacher model over a versioned statutory corpus to extract atomic rationales is a concrete instance.",
+          "sources": [
+            {
+              "label": "Wikipedia: Knowledge acquisition",
+              "url": "https://en.wikipedia.org/wiki/Knowledge_acquisition"
+            },
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Knowledge acquisition is the expensive, open-ended work of figuring out what the rules are: reading messy source material, finding patterns, and testing ideas against many cases. It is the exploration phase, done once and offline, before anything gets compiled into a fast checker.",
+          "sources": [
+            {
+              "label": "Wikipedia: Knowledge acquisition",
+              "url": "https://en.wikipedia.org/wiki/Knowledge_acquisition"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 8,
+      "term": "Knowledge Execution",
+      "slug": "knowledge-execution",
+      "aliases": [
+        "knowledge execution"
+      ],
+      "category": "philosophy",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Knowledge execution is the second term of the acquisition/execution split: the deterministic application of invariant domain rules to a concrete input. Its defining properties are reproducibility, bounded cost, and inspectability, which is why CDE targets it for CPU execution rather than neural inference. Execution operates on the compiled artifact—the DIS at Level 4—and adds no new domain knowledge; it only applies what acquisition established. This is also what distinguishes execution from silent reasoning failures: a correct outcome reached through a fabricated path is not valid execution. Scoped precisely, execution is not 'the model answering confidently'; it is a check that can be re-run identically.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Knowledge execution is the deterministic application of established, invariant rules to a concrete input, producing a validity check or an auditable decision. Unlike acquisition, it should be fast, repeatable, and free of sampling. A compiled statutory validator that maps a fact pattern to a compliance outcome is executing knowledge, not acquiring it.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Knowledge execution is the cheap, reliable half: taking rules that are already established and applying them to a specific case to get a decision. It is like following a checklist rather than rediscovering the checklist each time.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "term": "Loud Syntax Checks",
+      "slug": "loud-syntax-checks",
+      "aliases": [
+        "loud failure",
+        "loud failures"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Loud syntax checks are QSBA's boundary gates at the Thin Waist, designed to replace silent floating-point corruption with explicit, deterministic failure. Vocabulary-bounds validation rejects any input that cannot map onto Concept Alphabet C, and structural-invariant validation rejects opcode sets that violate registered preconditions, emit illustrative faults such as ERR_UNMAPPED_CONCEPT or ERR_INVARIANT_VIOLATION, and halt before evaluation. They are not semantic correctness checks: a syntactically valid but wrongly projected opcode set passes both gates. Their guarantee is downstream of extraction, which is why Phase 3 transduction remains the critical risk.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Loud syntax checks are the two gates at the Thin Waist boundary that convert invalid input into an explicit hard fault rather than a fluent but wrong answer. The first verifies that every input maps to a known concept in the alphabet; the second verifies that the resulting opcodes satisfy registered invariants. Failure halts execution with a structured error code.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Loud syntax checks are rules that make bad input fail loudly instead of being quietly guessed at. Like a smoke alarm rather than a rug, they announce the problem at the door so it cannot spread into the decision.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 5,
+      "term": "Map and the Territory",
+      "slug": "map-and-the-territory",
+      "aliases": [
+        "map and territory",
+        "map and the territory"
+      ],
+      "category": "philosophy",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The map–territory relation, often associated with Korzybski, distinguishes a representation from the system it models. In CDE the territory is the full domain D and its latent structure; the map is the compiled artifact. Validity is judged by whether the map preserves the operational distinctions required for decisions in D, not by completeness.",
+          "sources": [
+            {
+              "label": "Wikipedia: Map–territory relation",
+              "url": "https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The map–territory relation is the idea that a representation is useful precisely because it omits information. CDE treats a compiled domain artifact as a map: it must preserve the distinctions needed for valid decisions while ignoring the rest of the world.",
+          "sources": [
+            {
+              "label": "Wikipedia: Map–territory relation",
+              "url": "https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The map is not the territory: a simplified model can be useful without reproducing every detail of the thing it describes. CDE deliberately throws away detail that does not matter for a bounded decision.",
+          "sources": [
+            {
+              "label": "Wikipedia: Map–territory relation",
+              "url": "https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 43,
+      "term": "Offline Student Textbook-Tutor DIS",
+      "slug": "offline-student-textbook-tutor-dis",
+      "aliases": [
+        "Textbook-Tutor DIS"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Offline Student Textbook-Tutor DIS is a specific compiled artifact, not a generic tutoring system: a compact Domain Instruction Set produced by the EKC pipeline from one textbook's certified (X, Y) curriculum. It targets Mode 4 disconnected-edge deployment, running offline on inexpensive phones and tablets within a small binary and memory budget, with integer-only execution and no GPU. Its capabilities are scoped to a textbook boundary D, covering Validate, Discriminate, and Correlate over certified material, and it halts explicitly on out-of-syllabus questions rather than guessing. It is not a chat model with a tutoring prompt, and it is not yet shipped; the chapter treats it as a design target.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Intelligent tutoring system",
+              "url": "https://en.wikipedia.org/wiki/Intelligent_tutoring_system"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Offline Student Textbook-Tutor DIS is a named compiled artifact: a Domain Instruction Set built from a single textbook that runs locally on inexpensive student devices without cloud APIs, GPUs, or telemetry. Inside its curriculum boundary it can validate step-by-step work, refuse questions beyond the syllabus, diagnose which concept a wrong answer misapplied, and pull targeted practice. Because it only answers from certified (X, Y) pairs, it cannot hallucinate or improvise.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Intelligent tutoring system",
+              "url": "https://en.wikipedia.org/wiki/Intelligent_tutoring_system"
+            }
+          ]
+        },
+        "simple": {
+          "body": "It is a small, compiled tutoring program that runs entirely on a student's phone or tablet, with no internet or cloud. Think of a pocket workbook that can check your steps and explain mistakes but never makes things up. In this book it is the flagship example of a Domain Instruction Set built from one textbook.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Intelligent tutoring system",
+              "url": "https://en.wikipedia.org/wiki/Intelligent_tutoring_system"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "term": "Parameter Bloat",
+      "slug": "parameter-bloat",
+      "aliases": [
+        "parameter bloat"
+      ],
+      "category": "runtime",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Parameter bloat is the first of Chapter 1's four structural failure modes of runtime neural inference: executing billions of weights to evaluate a small, bounded rule set. It is a property of the substrate, not a tuning defect—no prompt reduces the number of multiply-accumulate operations needed to run a dense model. Its consequences are concrete: high-bandwidth memory traffic, energy draw, and latency that keep validation on GPU clusters or cloud endpoints. Parameter bloat is not the same as model inaccuracy; a bloated runtime can be correct and still be operationally unusable for local, low-latency adjudication. CDE addresses it by moving the heavy computation to build time and leaving a compact DIS artifact at runtime.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Parameter bloat is the mismatch between the size of a neural model and the simplicity of the bounded rule set it is asked to evaluate. Checking a few statutory or algebraic constraints inside a 70B-parameter network consumes far more memory bandwidth, energy, and clock cycles than the logic requires. The practical effect is that validation gets tied to GPUs, cloud APIs, and network latency.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Parameter bloat is when a system loads billions of numbers into memory just to check a handful of rules. It is like hiring a whole orchestra to play one note: enormous cost for a tiny amount of actual logic.",
+          "sources": [
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 53,
+      "term": "Phase 3 Extraction Wall",
+      "slug": "phase-3-extraction-wall",
+      "aliases": [
+        "Phase 3 extraction discontinuity",
+        "Stage-A concept extraction",
+        "X -> C extraction"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Phase 3 Extraction Wall names the empirical discontinuity where Stage-A concept extraction (X -> C) collapses on unseen documents, even though the downstream decision head compresses well. In exp4 a ridge TF-IDF extractor reached Train Recall@3 of 0.915 and Test Recall@3 of 0.098; feeding those predicted concepts into the linear head produced 0.6135 accuracy, worse than ignoring concepts (0.6559). It is a generalization failure, not a sizing problem: the 1,408-by-12 head is only about 17 KB. Crossing the wall is the Phase 3 roadmap's job—a build-time neural probe followed by a static, deterministic extractor under the 1 MiB ceiling—and it remains unbuilt.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Overfitting",
+              "url": "https://en.wikipedia.org/wiki/Overfitting"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Phase 3 extraction wall is QSBC's measured bottleneck: projecting unseen policy sentences into the 1,408 shared concepts at runtime. A ridge extractor over TF-IDF memorized its training documents (Recall@3 of 0.915) but fell to 0.098 on new ones, dragging accuracy below the text-only baseline. It is the unsolved X-to-C step.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Overfitting",
+              "url": "https://en.wikipedia.org/wiki/Overfitting"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Phase 3 extraction wall is the point where the system fails to turn raw policy text into its learned concepts. The decision part works fine; the reading part is what breaks on unfamiliar documents.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 38,
+      "term": "Proof Trace Buffer",
+      "slug": "proof-trace-buffer",
+      "aliases": [
+        "Proof Trace"
+      ],
+      "category": "runtime",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Proof Trace Buffer is a runtime evidence structure: a pre-allocated uint16 array into which the DIS runner appends the node index of every rule that evaluates TRUE, in execution order. Combined with the domain hash and input opcode set, it forms a 3-tuple that replays deterministically against an archived binary. It is not the Proof Tag—the tag is a compact 32-bit identifier stored in the terminal table that indexes a deduction path, whereas the buffer is populated at run time and records the actual fired sequence. It exists to make auditability structural rather than post-hoc, and it records what the kernel did, not whether upstream projection was faithful.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Provenance",
+              "url": "https://en.wikipedia.org/wiki/Provenance"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Proof Trace Buffer is a runtime array of uint16 node indices, pre-allocated and appended as each rule evaluates true during a single traversal. Returned with the terminal output and domain hash, it forms the replayable evidence behind a decision: re-running the recorded input reproduces the identical trace. It is runtime evidence, not a stored identifier.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Proof Trace Buffer is a small pre-allocated list where the runtime writes the ID of every rule that fired during a decision. It is like a receipt printer that records each step as it happens, so the same purchase can be replayed and checked later.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 46,
+      "term": "QSBC",
+      "slug": "qsbc",
+      "aliases": [
+        "QSBC (C3PA Prototype)",
+        "QSBC reference prototype"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "QSBC is the Level 5 C3PA Reference Instance of QSBA: a bounded, twelve-class statutory sentence classifier used as Chapter 7's empirical testbed for CDE. It is not a general legal-reasoning system, and it is not the C3PA corpus itself—it is the prototype trained and evaluated on that corpus. Its pipeline runs teacher introspection, concept consolidation, singleton pruning, and a linear decision head, and its current runtime is Python rather than a lowered DIS binary. QSBC's results—the +9.82-point concept lift, the 83.8% compression, and the Phase 3 extraction collapse—are the empirical evidence the chapter rests on.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "QSBC is the empirical reference prototype of CDE for statutory privacy, built on the C3PA corpus. It is a twelve-class sentence classifier: a linear decision head scores learned concepts and labels each policy sentence with a CPRA category. It exists to test whether compiled, attributable classification holds up on messy legal prose.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "QSBC is the book's working prototype for reading corporate privacy policies. Think of it as a trained clerk who sorts each sentence into one of twelve legal categories and then shows exactly which clues led to that call.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 16,
+      "term": "Quantized Semantic Bottleneck Architecture",
+      "slug": "quantized-semantic-bottleneck-architecture",
+      "aliases": [
+        "QSBA"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "QSBA is the hourglass system topology introduced in Chapter 3: an asymmetric three-zone pipeline that forces all semantic traffic through a discrete integer bottleneck. Its Thin Waist houses a Domain Instruction Set kernel operating over a finite Concept Alphabet, targeting bit-for-bit deterministic output with exact attribution; the Top and Bottom Bulbs handle lossy projection and grounded rendering respectively. It is not a claim that neural extraction is solved—Phase 3 transduction from surface text to opcodes remains the primary ingress failure surface. Within CDE, QSBA is the runtime counterpart to EKC's offline compilation pipeline.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Quantized Semantic Bottleneck Architecture is an hourglass design that separates a flexible input interface from a deterministic execution core. The Top Bulb converts varied input into discrete integer opcodes, the Thin Waist evaluates those opcodes, and the Bottom Bulb renders the result. A legal intake form paraphrased in English or Spanish should reach the same opcode array.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "QSBA is an architecture that squeezes messy input through a narrow, numbered checkpoint before any decision is made. Think of a customs desk: everything entering must be translated into a short list of approved codes, so the same logic always produces the same result.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 30,
+      "term": "Regression Gate",
+      "slug": "regression-gate",
+      "aliases": [
+        "residual-bounded regression gate"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Regression Gate is the acceptance test that governs each iteration of Tail Ablation. After a candidate concept or edge is unlinked, the compiled graph is re-executed on the entire versioned corpus D, including surface-variation and adversarial boundary batches; on exact formal domains output must match exactly, while on empirical corpora drift must remain within an explicit residual tolerance epsilon. A pass commits the deletion; a fail restores and locks the node. Its distinguishing feature is boundary sensitivity—it is designed to catch rare exception misfires that aggregate accuracy would hide, which is precisely the defense against Action Aliasing.",
+          "sources": [
+            {
+              "label": "Wikipedia: Regression testing",
+              "url": "https://en.wikipedia.org/wiki/Regression_testing"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "A Regression Gate is the validation checkpoint inside Tail Ablation that decides whether a candidate removal is committed or reverted. The pruned graph is re-run across the full corpus, including surface-variation and boundary audit batches, and the change is accepted only if decisions stay within the domain's residual tolerance. If it flips a protected case, the concept is restored and locked as load-bearing.",
+          "sources": [
+            {
+              "label": "Wikipedia: Regression testing",
+              "url": "https://en.wikipedia.org/wiki/Regression_testing"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "A Regression Gate is a checkpoint that asks, 'did this change break anything?' before accepting it. In the pruning loop, a concept is deleted only if the system still gets the verified cases right; otherwise the concept is put back and marked essential.",
+          "sources": [
+            {
+              "label": "Wikipedia: Regression testing",
+              "url": "https://en.wikipedia.org/wiki/Regression_testing"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 36,
+      "term": "Relational Dependency Graph",
+      "slug": "relational-dependency-graph",
+      "aliases": [
+        "CSR",
+        "relational graph"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Relational Dependency Graph is the CSR-encoded flat-array form of a domain's rule DAG: a node array of 8-byte DISNode records—uint16 opcode, uint8 flags, uint8 rule_id, uint32 edge_idx—paired with a contiguous uint16 adjacency array supporting up to 65,536 nodes. Topological ordering established during EKC compilation lets the runner sweep nodes once, giving O(V + E) worst-case traversal. It is not the relational INT8 decision-matrix schema, which is the primary repository specification; the CSR profile is an ILLUSTRATIVE formal-domain target. Nor is it the guard table—guards check syntax, while the graph propagates meaning.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Directed acyclic graph",
+              "url": "https://en.wikipedia.org/wiki/Directed_acyclic_graph"
+            },
+            {
+              "label": "Wikipedia: Sparse matrix",
+              "url": "https://en.wikipedia.org/wiki/Sparse_matrix"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Relational Dependency Graph encodes a domain's rule dependencies as a directed acyclic graph, stored in the illustrative DIS layout as Compressed Sparse Row arrays: fixed-width 64-bit nodes plus a contiguous uint16 edge list. Because EKC writes nodes in topological order, evaluation becomes a single sequential pass with no pointer chasing. It is the core executable structure for rule-graph domains.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Directed acyclic graph",
+              "url": "https://en.wikipedia.org/wiki/Directed_acyclic_graph"
+            },
+            {
+              "label": "Wikipedia: Sparse matrix",
+              "url": "https://en.wikipedia.org/wiki/Sparse_matrix"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Relational Dependency Graph is the compiled map of which rules depend on which others, flattened into arrays a CPU can sweep in order. Think of a subway map stored as two plain lists—stops and connections—so a rider never has to chase pointers around the page.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Sparse matrix",
+              "url": "https://en.wikipedia.org/wiki/Sparse_matrix"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 60,
+      "term": "Semantic Versioning",
+      "slug": "semantic-versioning",
+      "aliases": [
+        "DIS semantic versioning",
+        "MAJOR.MINOR.PATCH"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Semantic Versioning is a convention, not a guarantee: it communicates intent about backward compatibility through three numbers—MAJOR.MINOR.PATCH—and only works if producers classify changes honestly. For DIS artifacts the mapping is domain-specific. MAJOR covers breaking concept-alphabet changes such as retiring opcodes, splitting an established concept, or a statutory overhaul; MINOR covers additive sub-concepts and exception branches that preserve prior execution traces; PATCH covers localized guard, threshold, or ablation fixes that leave the external alphabet signature and trace formats intact. It is not a replacement for content hashing—the artifact's SHA-256 still establishes identity—but a human-readable layer that tells a reviewer what kind of review a release needs before the bitwise gates run.",
+          "sources": [
+            {
+              "label": "Semantic Versioning 2.0.0",
+              "url": "https://semver.org/"
+            },
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Semantic Versioning encodes an artifact's compatibility contract in its version number. In CDE, a MAJOR bump signals a breaking change to the concept alphabet, such as retired opcodes or split concepts; MINOR adds backward-compatible concepts; PATCH fixes invariant guards or thresholds without altering the alphabet signature. It lets operators judge whether a DIS update is safe to deploy without first inspecting the binary.",
+          "sources": [
+            {
+              "label": "Semantic Versioning 2.0.0",
+              "url": "https://semver.org/"
+            },
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Semantic Versioning is a numbering scheme—MAJOR.MINOR.PATCH—that tells you how big a change is. A breaking change bumps the first number, a new feature the second, and a bug fix the third, so you can tell at a glance whether an upgrade might break things.",
+          "sources": [
+            {
+              "label": "Semantic Versioning 2.0.0",
+              "url": "https://semver.org/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 62,
+      "term": "Shadow-Mode Canary",
+      "slug": "shadow-mode-canary",
+      "aliases": [
+        "shadow mode canary",
+        "shadow-mode canary deployment"
+      ],
+      "category": "runtime",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Shadow-mode canary deployment separates observation from authority: the candidate artifact receives a copy of live traffic and executes it, but routing pointers still send real decisions to the active binary, so a defective candidate cannot harm production. The gate watches divergence between candidate and active traces and aborts on unexpected regression over in-domain traffic—not on raw boundary-fault counts, since legitimate out-of-domain ingress is meant to trigger boundary halts. Only after the divergence audit clears does the orchestrator perform the atomic pointer swap. It is not a partial-traffic canary that serves a fraction of users, nor a substitute for the earlier build, audit, and parity gates; it is the last supervised check before activation.",
+          "sources": [
+            {
+              "label": "CanaryRelease (Martin Fowler)",
+              "url": "https://martinfowler.com/bliki/CanaryRelease.html"
+            },
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Shadow-mode canary is Gate 5's pre-activation check: the candidate .dis image processes live production inputs concurrently with the active binary, but its outputs are observed rather than served. Operators compare divergence rates and trace telemetry, then permit the atomic pointer swap only if in-domain behavior matches expectation. Aborting on any raw boundary fault would be wrong, since legitimate out-of-domain input is supposed to trigger loud halts.",
+          "sources": [
+            {
+              "label": "CanaryRelease (Martin Fowler)",
+              "url": "https://martinfowler.com/bliki/CanaryRelease.html"
+            },
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "A shadow-mode canary runs a new version alongside the live one, feeding it the same real traffic but not letting it make decisions. You compare the two side by side before flipping the switch—like a trainee answering calls in parallel before taking over the line.",
+          "sources": [
+            {
+              "label": "CanaryRelease (Martin Fowler)",
+              "url": "https://martinfowler.com/bliki/CanaryRelease.html"
+            },
+            {
+              "label": "Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 37,
+      "term": "Sidecar Symbol Table",
+      "slug": "sidecar-symbol-table",
+      "aliases": [
+        ".dis.sym",
+        "external sidecar"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Sidecar Symbol Table is the optional .dis.sym companion to a compact DIS binary, holding human-readable symbols—debug mnemonics, statutory clause text such as a California code citation, and source line mappings—that an ultra-compact profile strips from the hot image. It is deliberately unmapped: the kernel never dereferences it, and only offline audit tools, proof visualizers, and compliance reporters read it when expanding traces. It is distinct from the Fixed Header, which stays in-band, and from the Proof Tag, which is a 32-bit identifier inside the binary. It supports audit and pedagogy; it is not executed and does not affect decisions.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Symbol table",
+              "url": "https://en.wikipedia.org/wiki/Symbol_table"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Sidecar Symbol Table, written .dis.sym, is an optional external file holding debug mnemonics, statutory clause text, and source annotations stripped out of the hot binary. The kernel never loads it; offline auditors and trace visualizers open it to expand node IDs into readable explanations. This keeps the runtime compact while preserving inspection.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Symbol table",
+              "url": "https://en.wikipedia.org/wiki/Symbol_table"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Sidecar Symbol Table is an optional companion file that carries human-readable names and citations for the numbers inside a compiled DIS. It is like the legend kept beside a compressed map: the map stays small, and the legend is opened only when a person needs to read it.",
+          "sources": [
+            {
+              "label": "CDE: The Domain Instruction Set",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Symbol table",
+              "url": "https://en.wikipedia.org/wiki/Symbol_table"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 56,
+      "term": "Silent False Negatives",
+      "slug": "silent-false-negatives",
+      "aliases": [
+        "ingress omission",
+        "silent false negative",
+        "silent omission"
+      ],
+      "category": "other",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Silent false negatives occur when an omitted or unmapped concept produces no fault yet changes the decision outcome. In CDE, an ingress parser that fails to map a phrase to its concept opcode can drop that opcode from the bitset; a proposed ERR_UNMAPPED_CONCEPT would halt loudly, but without it the Thin Waist executes on an incomplete vector and may return COMPLIANT with a clean proof trace. This is distinct from stochastic hallucination: the deterministic core behaves exactly as specified, and the defect lies upstream at the ingress boundary. The failure is dangerous precisely because it is quiet, traceable-looking, and repeatable, so it must be surfaced by coverage checks, shadow auditing, or adversarial tests rather than by runtime exceptions.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: False positives and false negatives",
+              "url": "https://en.wikipedia.org/wiki/False_positives_and_false_negatives"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Silent false negatives are the signature failure of a fragile ingress layer: an unhandled concept is omitted from the opcode vector, but because nothing triggers a hard syntax fault, the Thin Waist receives a clean, incomplete input and returns a confident verdict. The output is deterministic and auditable, which makes the error harder to spot than an obvious crash.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: False positives and false negatives",
+              "url": "https://en.wikipedia.org/wiki/False_positives_and_false_negatives"
+            }
+          ]
+        },
+        "simple": {
+          "body": "A silent false negative is when the system misses something important but reports success anyway. No alarm sounds and no error is logged, so the answer looks clean and traceable, yet it is wrong because a key detail was never captured.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: False positives and false negatives",
+              "url": "https://en.wikipedia.org/wiki/False_positives_and_false_negatives"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 10,
+      "term": "Silent Reasoning Failure",
+      "slug": "silent-reasoning-failure",
+      "aliases": [
+        "right answer, wrong path",
+        "silent reasoning failure"
+      ],
+      "category": "runtime",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "A silent reasoning failure is the case where an autoregressive model reaches a valid terminal classification Y through an invalid or fabricated intermediate trajectory—the 'right answer, wrong path' problem. It is harder to detect than an obvious hallucination precisely because the output looks correct, while the derivation would not survive audit. The failure is structural to likelihood-optimized generation, not a prompt bug, and it undermines regulated use in healthcare compliance, cross-border tax, or safety-critical verification. It is distinct from ordinary error: the answer may be true, yet the artifact is still epistemically unusable. CDE's response is to remove unverified intermediate generation from the bounded validation gate.",
+          "sources": [
+            {
+              "label": "Wikipedia: Hallucination (artificial intelligence)",
+              "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)"
+            },
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "A silent reasoning failure occurs when a model produces a factually valid terminal answer through an invalid or fabricated intermediate reasoning path. Because the model optimizes token-level likelihood rather than logical validity, a correct 'Yes' can rest on invented steps. In regulated settings, that is unsafe: an auditor cannot verify an ungrounded derivation even when the outcome happens to be right.",
+          "sources": [
+            {
+              "label": "Wikipedia: Hallucination (artificial intelligence)",
+              "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)"
+            },
+            {
+              "label": "Compiled Domain Expertise (project site)",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "A silent reasoning failure is when a system gives the right answer for the wrong reasons. Nothing looks broken, because the final answer is correct, but the steps it used were invented or invalid, so you cannot trust or audit it.",
+          "sources": [
+            {
+              "label": "Wikipedia: Hallucination (artificial intelligence)",
+              "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 50,
+      "term": "Singleton Frequency Pruning",
+      "slug": "singleton-frequency-pruning",
+      "aliases": [
+        "singleton ablation",
+        "singleton pruning",
+        "support < 2"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Singleton frequency pruning is the ablation that keeps only concepts appearing on at least two training samples, discarding all support-1 ideas. It is a compression heuristic, not a semantic filter: a rare but genuine legal distinction is removed along with noise. In QSBC it cut 8,706 ideas to 1,408—an 83.8% reduction—with a 0.72-point accuracy cost, evidence that statutory decision power concentrates in recurring concepts. The trade-off is coverage: 568 of 2,858 samples were left with an empty shared-concept vector, which is why the 1,408 figure remains provisional pending broader saturation audits.",
+          "sources": [
+            {
+              "label": "Wikipedia: Apriori algorithm",
+              "url": "https://en.wikipedia.org/wiki/Apriori_algorithm"
+            },
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Singleton frequency pruning drops every induced concept whose training support is below two. In QSBC this removed 7,298 one-off ideas, shrinking the concept alphabet from 8,706 to 1,408 while costing only 0.72 points of accuracy. It tests whether predictive signal lives in recurring ideas or in the long tail.",
+          "sources": [
+            {
+              "label": "Wikipedia: Apriori algorithm",
+              "url": "https://en.wikipedia.org/wiki/Apriori_algorithm"
+            },
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Singleton frequency pruning means throwing away ideas that show up only once. If a note appears on a single page, it is probably a quirk rather than a rule, so the system drops it to keep the vocabulary small.",
+          "sources": [
+            {
+              "label": "Wikipedia: Apriori algorithm",
+              "url": "https://en.wikipedia.org/wiki/Apriori_algorithm"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 15,
+      "term": "Statistical Induction",
+      "slug": "statistical-induction",
+      "aliases": [
+        "statistical induction"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Statistical induction is inference from particular observations to general claims—estimating P(Y|X) from a finite sample and assuming the estimate transfers to unseen data. Its classical guarantees depend on assumptions about the data-generating process: exchangeability, stationarity, or at least slow drift; when those fail, generalization claims weaken. In machine learning it names the whole objective of fitting flexible models to open-world data, which is why target isolation and held-out evaluation are treated as essential. CDE does not deny its value; it argues that this objective is mismatched to building deterministic, versioned domain engines, where the expert function is known and the task is compilation rather than discovery.",
+          "sources": [
+            {
+              "label": "Wikipedia: Inductive reasoning",
+              "url": "https://en.wikipedia.org/wiki/Inductive_reasoning"
+            },
+            {
+              "label": "Livive: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Statistical induction is the classical ML objective: inferring a general function or distribution from finite, noisy observations, then generalizing to unseen inputs. It assumes an open, drifting world where the target must be approximated rather than known—spam filters and image classifiers work this way. CDE contrasts it with functional compilation, which assumes a known expert function over a closed domain.",
+          "sources": [
+            {
+              "label": "Wikipedia: Inductive reasoning",
+              "url": "https://en.wikipedia.org/wiki/Inductive_reasoning"
+            },
+            {
+              "label": "Livive: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Statistical induction is learning a general rule from a limited set of examples. If you see enough swans and they are all white, you infer that swans tend to be white—a useful guess, but one that can be wrong when the world changes or the sample was incomplete.",
+          "sources": [
+            {
+              "label": "Wikipedia: Inductive reasoning",
+              "url": "https://en.wikipedia.org/wiki/Inductive_reasoning"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 48,
+      "term": "Statutory Privacy Compliance",
+      "slug": "statutory-privacy-compliance",
+      "aliases": [
+        "privacy compliance",
+        "statutory privacy"
+      ],
+      "category": "domain",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Statutory privacy compliance is the legal domain in which organizations must disclose and honor data practices mandated by privacy statutes—here the California Consumer Privacy Act and its CPRA amendments. It is bounded and versioned in its categories, yet noisy in its prose: hundreds of legal teams express identical obligations through euphemism, nested exceptions, and cross-references. It is not open-ended legal reasoning or general contract review. For CDE it serves as a stress test where auditability matters, because a compliance decision must cite the clause, the statutory category, and an inspectable trace rather than a fluent summary.",
+          "sources": [
+            {
+              "label": "Wikipedia: California Consumer Privacy Act",
+              "url": "https://en.wikipedia.org/wiki/California_Consumer_Privacy_Act"
+            },
+            {
+              "label": "Wikipedia: California Privacy Rights Act",
+              "url": "https://en.wikipedia.org/wiki/California_Privacy_Rights_Act"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Statutory privacy compliance means meeting the disclosure and consumer-rights requirements set by privacy statutes such as the CCPA and CPRA. In practice a company states, in its own words, whether it sells data, how users can opt out, and what rights they hold. Chapter 7 uses this domain as the messy, high-stakes end of the CDE spectrum.",
+          "sources": [
+            {
+              "label": "Wikipedia: California Consumer Privacy Act",
+              "url": "https://en.wikipedia.org/wiki/California_Consumer_Privacy_Act"
+            },
+            {
+              "label": "Wikipedia: California Privacy Rights Act",
+              "url": "https://en.wikipedia.org/wiki/California_Privacy_Rights_Act"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Statutory privacy compliance is the work of checking whether a company's privacy policy follows laws like California's CCPA. The rules are fixed, but the wording is wildly inconsistent, which is exactly what makes it hard.",
+          "sources": [
+            {
+              "label": "Wikipedia: California Consumer Privacy Act",
+              "url": "https://en.wikipedia.org/wiki/California_Consumer_Privacy_Act"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 49,
+      "term": "Statutory Sentence Classifier",
+      "slug": "statutory-sentence-classifier",
+      "aliases": [
+        "12-class statutory sentence",
+        "12-class statutory sentence classifier",
+        "privacy classifier"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Statutory Sentence Classifier is the classification task itself—mapping a single privacy-policy sentence to one of twelve in-scope CPRA categories—as distinct from QSBC, the prototype that implements it, and C3PA, the corpus it runs on. The task is bounded and single-label, with an Others label outside the twelve classes. It measures category assignment, not legal compliance or document-level risk. In Chapter 7 the task supplies the shared yardstick: text-only baselines, concept-augmented heads, and the failed Phase 3 extractor are all scored by the same twelve-way sentence-level metrics.",
+          "sources": []
+        },
+        "normal": {
+          "body": "The statutory sentence classifier is the specific task QSBC performs: given one policy sentence, predict which of twelve CPRA categories it describes. It is a bounded, single-label classification problem, not a judgment about whether a company actually complies. Its accuracy and macro-F1 are the numbers reported across the chapter's experiments.",
+          "sources": []
+        },
+        "simple": {
+          "body": "A statutory sentence classifier reads one sentence from a privacy policy and assigns it to a legal category. It is like a mail sorter that puts each sentence into the right statutory pigeonhole, one at a time.",
+          "sources": []
+        }
+      }
+    },
+    {
+      "id": 27,
+      "term": "Tail Ablation",
+      "slug": "tail-ablation",
+      "aliases": [
+        "ablation loop",
+        "tail ablation loop"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Tail Ablation is the Stage 3 pruning loop that removes concepts and edges whose marginal structural contribution is negligible. Candidates are ranked by information gain, coverage, concept-label entropy, and causal contribution; each is temporarily unlinked, re-evaluated against the full corpus D including surface-variation and adversarial boundary batches, and then committed or restored. Deletion is exact on formal domains and bounded by an explicit residual tolerance epsilon on empirical corpora. It is ablation in the machine-learning sense—measuring a component by removing it—not a one-shot frequency cutoff, though the current prototype approximates it that way.",
+          "sources": [
+            {
+              "label": "Wikipedia: Ablation (artificial intelligence)",
+              "url": "https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence)"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Tail Ablation is Stage 3 of EKC, an empirical loop that removes concepts and dependency edges contributing little to correct decisions. Each candidate removal is re-tested against the domain, then either committed or rolled back if it breaks a protected boundary case. It operationalizes Aparigraha: drop decorative reasoning and long-tail noise while keeping the structure that actually carries decisions.",
+          "sources": [
+            {
+              "label": "Wikipedia: Ablation (artificial intelligence)",
+              "url": "https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence)"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Tail Ablation is the pruning step that removes rules that rarely matter. Think of trimming dead branches from a tree: you test each cut, and if the tree still stands and bears the same fruit, the branch stays gone.",
+          "sources": [
+            {
+              "label": "Wikipedia: Ablation (artificial intelligence)",
+              "url": "https://en.wikipedia.org/wiki/Ablation_(artificial_intelligence)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 14,
+      "term": "Target Leakage",
+      "slug": "target-leakage",
+      "aliases": [
+        "target leakage"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Target leakage is the failure mode in which a model's training features contain information about the target Y that would not be available at prediction time, inflating measured performance by rewarding memorization over generalization. In classical statistical induction it is a genuine defect precisely because the objective is to approximate an unknown distribution from observational data. Applying the charge to CDE, however, is a category error: functional compilation deliberately uses the known expert function and its target structure at build time, as a compiler uses return values and control flow. The concern is not dismissed, merely relocated—what matters in CDE is that no leakage enter the deployed input path, which is a question of input-projection integrity rather than training-set hygiene.",
+          "sources": [
+            {
+              "label": "Wikipedia: Leakage (machine learning)",
+              "url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)"
+            },
+            {
+              "label": "Livive: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Target leakage occurs when information about the ground-truth label Y reaches a model's features during training, letting it memorize shortcuts instead of learning generalizable patterns. The classic example is including a post-outcome field—such as a discharge diagnosis—among the predictors. Metrics then look excellent in training but collapse on genuinely new data.",
+          "sources": [
+            {
+              "label": "Wikipedia: Leakage (machine learning)",
+              "url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Target leakage is when a model secretly gets to see the answers while it is supposed to be learning. It is like a student who studies the answer key instead of the material: test scores look great, but the model has learned a shortcut, not a real skill.",
+          "sources": [
+            {
+              "label": "Wikipedia: Leakage (machine learning)",
+              "url": "https://en.wikipedia.org/wiki/Leakage_(machine_learning)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 28,
+      "term": "Teacher Probing",
+      "slug": "teacher-probing",
+      "aliases": [
+        "probing the teacher model",
+        "teacher interrogation"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Teacher Probing is the general method of querying a frontier teacher model to surface latent domain competence as explicit text. In the target EKC design it is multi-pass and cross-teacher: the compiler varies temperature, repeats sampling, and intersects traces from distinct model families so that only structural claims consistently explaining the ground-truth boundary survive. Probing is deliberately high-recall and unpruned; fidelity filtering happens later. It is not the same as the Stage 1 protocol as a whole—Answer-Key Interrogation names the answer-conditioned framing, while probing names the sampling activity—and it assumes build-time access, not runtime inference.",
+          "sources": [
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Teacher Probing is the extraction mechanism in EKC: the compiler samples a high-capacity teacher model for candidate reasoning traces, often across multiple passes and temperature settings, and optionally across different model families. Claims that survive the intersection are treated as structural; one-off stylistic artifacts are discarded. Probing is the act of sampling, while Answer-Key Interrogation is the constrained, answer-conditioned format it runs inside.",
+          "sources": [
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Teacher Probing is how the compiler gets answers out of the big model: it asks many structured questions and collects the responses. It is like interviewing an expert several times, at different moods and from different angles, then keeping only what they say consistently.",
+          "sources": [
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 44,
+      "term": "Terminal State",
+      "slug": "terminal-state",
+      "aliases": [
+        "terminal fault state",
+        "terminal states"
+      ],
+      "category": "domain",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Terminal states are the closed set of outcomes a compiled DIS is permitted to emit when execution halts, covering both successful answers and named fault conditions. Their purpose is to make failure explicit: in the bounded arithmetic universe, (3 / 2) routes to NON-WHOLE-RESULT and (a / 0) to UNDEFINED-DIVISION instead of rounding or producing a decimal outside the vocabulary. This closedness is what makes the Epistemological Contract checkable, since a result is valid only if a licensed path reaches it. A terminal state is not merely any output text; it is a declared, auditable member of Y, so a plausible but unlicensed value such as 11 for 7 + 2 is rejected.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Finite-state machine",
+              "url": "https://en.wikipedia.org/wiki/Finite-state_machine"
+            }
+          ]
+        },
+        "normal": {
+          "body": "A terminal state is a member of the declared output vocabulary a DIS may resolve to once processing stops, including explicit fault states as well as normal answers. In the bounded arithmetic universe, Y spans -10 to 20, plus states like NON-WHOLE-RESULT and UNDEFINED-DIVISION for division cases. Because the vocabulary is closed, a system cannot invent an unlisted answer such as a silent decimal; it must land on a legal terminal state or halt.",
+          "sources": [
+            {
+              "label": "CDE: Compiled Domain Expertise",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Finite-state machine",
+              "url": "https://en.wikipedia.org/wiki/Finite-state_machine"
+            }
+          ]
+        },
+        "simple": {
+          "body": "A terminal state is one of the fixed answers a system is allowed to end on. Think of a traffic light that can show only red, yellow, or green, never an in-between color. In CDE, a DIS must resolve to a declared terminal state rather than rounding or guessing.",
+          "sources": [
+            {
+              "label": "Wikipedia: Finite-state machine",
+              "url": "https://en.wikipedia.org/wiki/Finite-state_machine"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 19,
+      "term": "Thin Waist",
+      "slug": "thin-waist",
+      "aliases": [
+        "Quantized Waist",
+        "Thin Waist kernel"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Thin Waist, canonical name for the Quantized Waist (also Thin Waist kernel), is the defining invariant core of QSBA. It couples a finite, strictly typed Concept Alphabet with a domain-appropriate deterministic evaluator—relational graphs, rewrite rules, or an INT8 decision matrix—and accepts only validated integer opcodes. Evaluation is discrete and reproducible, with an audit trace emitted from the execution path rather than reconstructed afterward. It is not a semantic parser: if the Top Bulb misprojects input into valid-but-wrong opcodes, the kernel will faithfully derive the wrong answer. It is the runtime target that EKC compiles toward.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Instruction set architecture",
+              "url": "https://en.wikipedia.org/wiki/Instruction_set_architecture"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Thin Waist—also called the Quantized Waist—is the invariant core of QSBA, where a deterministic Domain Instruction Set evaluates discrete integer opcodes drawn from the Concept Alphabet. It accepts only validated opcodes, so different surface languages converge on identical internal arrays. It contains no floating-point weights or probabilistic sampling, which is what makes identical inputs yield identical outputs.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Thin Waist is the narrow, fixed core of the hourglass where decisions actually happen. Think of a building with one security door: no matter how you enter, you must pass the same checkpoint, so the rules applied are always the same.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 20,
+      "term": "Top Bulb",
+      "slug": "top-bulb",
+      "aliases": [
+        "Upper Bulb",
+        "input transduction zone"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Top Bulb (also Upper Bulb or input transduction zone) is the ingress stage of the QSBA hourglass. Its job is lossy downsampling: projecting high-entropy surface input X onto the discrete opcodes of Concept Alphabet C, whether through regex and parsers in formal domains or a compact classifier in unstructured ones. Two constraints define it—no decision authority and entropy isolation, meaning no embeddings or probabilistic state cross into the Thin Waist. It is not a reasoning layer, and Phase 3 extraction remains the system's main open engineering risk; a misprojection here yields confidently wrong downstream results.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Top Bulb is QSBA's ingress projection zone. It maps arbitrary input—natural language, legal text, telemetry, JSON—onto the discrete concept opcodes defined by the alphabet, and discards continuous activations at the waist boundary. It has no decision authority: it may propose candidate opcodes or raise an ingress fault, but it cannot determine the outcome.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "The Top Bulb is the entry zone that turns messy input into a short list of approved codes. It is like a translator at a front desk who records what a visitor needs but is not allowed to approve the request.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 23,
+      "term": "Trace-or-Reject",
+      "slug": "trace-or-reject",
+      "aliases": [
+        "trace-or-reject contract"
+      ],
+      "category": "method",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "Trace-or-reject is the output-side discipline of QSBA: the Bottom Bulb must ground every rendered statement in the Thin Waist's emitted state Y and proof trace. Translation, localization, and formatting are permitted; altering the decision or inventing unlogged inference is not, and unsupported requests must be rejected. It is a narrower claim than explainable AI—it does not promise a human-meaningful causal story, only fidelity to the recorded execution path. It is not a substitute for upstream correctness: if the opcode extraction was wrong, the trace will faithfully document a valid derivation of the wrong problem.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            },
+            {
+              "label": "Wikipedia: Explainable artificial intelligence",
+              "url": "https://en.wikipedia.org/wiki/Explainable_artificial_intelligence"
+            }
+          ]
+        },
+        "normal": {
+          "body": "Trace-or-reject is the Bottom Bulb's contract: it may translate, format, or localize the kernel's state and proof trace, but it may not change the terminal decision or fabricate reasoning steps. If the trace does not support a requested rendering, the correct response is refusal rather than improvisation. This keeps explanation faithful to what the deterministic core actually did.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "Trace-or-reject is a rule for the output stage: either show the recorded reasoning behind a decision, or refuse to answer. Like a cashier who must print an itemized receipt, it may format the bill but cannot invent line items.",
+          "sources": [
+            {
+              "label": "CDE: The Quantized Semantic Bottleneck Architecture",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 31,
+      "term": "Verification Contract",
+      "slug": "verification-contract",
+      "aliases": [
+        "EKC verification contract"
+      ],
+      "category": "architecture",
+      "status": "draft",
+      "replaced_by": null,
+      "retired_at": null,
+      "definitions": {
+        "deep": {
+          "body": "The Verification Contract is the cross-stage agreement that defines, for each EKC stage, its primary input, core operation, verification gate, and output artifact. Stage 1 requires coverage—every ground-truth case has a valid trace; Stage 2 requires zero context-matched decision flips and healthy label entropy; Stage 3 requires residual-bounded regression; Stage 4 requires bit-for-bit parity and trace determinism in a clean CPU runner. It is an architectural commitment, not a claim of current completeness: the reference prototypes implement only subsets of Stages 1–3, and automated Stage 4 lowering remains unbuilt.",
+          "sources": [
+            {
+              "label": "Wikipedia: Software verification",
+              "url": "https://en.wikipedia.org/wiki/Software_verification"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "normal": {
+          "body": "The Verification Contract is EKC's per-stage specification of inputs, operations, verification gates, and output artifacts across all four stages. Each stage must satisfy its gate—coverage of ground-truth cases, conflict and entropy checks on merges, residual-bounded regression, and bit-for-bit parity—before its artifact is accepted. Together the gates make the compilation a closed, auditable pipeline rather than a chain of hopeful transformations.",
+          "sources": [
+            {
+              "label": "Wikipedia: Software verification",
+              "url": "https://en.wikipedia.org/wiki/Software_verification"
+            },
+            {
+              "label": "CDE: Empirical Knowledge Compilation",
+              "url": "https://www.livive.net/p/cde/"
+            }
+          ]
+        },
+        "simple": {
+          "body": "A Verification Contract is the checklist each stage of the compiler must pass before handing off its output. It says what goes in, what check must succeed, and what artifact comes out, so the whole pipeline is auditable rather than taken on trust.",
+          "sources": [
+            {
+              "label": "Wikipedia: Software verification",
+              "url": "https://en.wikipedia.org/wiki/Software_verification"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

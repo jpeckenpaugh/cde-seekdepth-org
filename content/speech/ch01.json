@@ -1,0 +1,247 @@
+{
+  "version_key": "v1.2a",
+  "doc_id": "ch01",
+  "title": "Chapter 1: Competence as a Compilation Target",
+  "blocks": [
+    {
+      "ordinal": 1,
+      "kind": "heading",
+      "text": "Chapter 1: Competence as a Compilation Target",
+      "heading_path": ""
+    },
+    {
+      "ordinal": 2,
+      "kind": "heading",
+      "text": "One point one. The Conflation of Acquisition and Execution",
+      "heading_path": "Chapter 1: Competence as a Compilation Target"
+    },
+    {
+      "ordinal": 3,
+      "kind": "paragraph",
+      "text": "Contemporary AI engineering frequently conflates two distinct computational processes within a single runtime architecture.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.1 The Conflation of Acquisition and Execution"
+    },
+    {
+      "ordinal": 4,
+      "kind": "paragraph",
+      "text": "The first process is knowledge acquisition—the open-ended, computationally expensive act of exploring a high-dimensional problem space, parsing natural language, discovering latent semantic structures, and synthesizing abstract relationships. The second process is knowledge execution—the deterministic application of established, invariant rules to a concrete input to check validity or reach an auditable operational decision.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.1 The Conflation of Acquisition and Execution"
+    },
+    {
+      "ordinal": 5,
+      "kind": "paragraph",
+      "text": "In classical systems programming, this distinction is routine. Consider a production web service that processes commercial transactions or evaluates user permissions. No systems architect would design that service to invoke a C++ compiler—or initiate an asynchronous committee meeting of engineers to re-parse language grammar and re-evaluate business logic—on every incoming HTTP request. We pay the heavy costs of lexical analysis, syntax parsing, type verification, optimization, and target lowering once at build time (Aho et al., 2006). The runtime artifact that handles traffic is a compact binary executing immutable machine opcodes deterministically with bounded memory.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.1 The Conflation of Acquisition and Execution"
+    },
+    {
+      "ordinal": 6,
+      "kind": "paragraph",
+      "text": "Yet in contemporary AI stacks, frontier large language models (L L Ms) are often asked to serve simultaneously as both the build-time discovery engine and the runtime validation C P U. Every check routed to a 70-billion- or trillion-parameter neural network traverses billions of floating-point weight matrices, re-deriving domain rules from first principles on every call and modeling operational decisions not as invariant functions, but as a continuous probability distribution over an open vocabulary space:",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.1 The Conflation of Acquisition and Execution"
+    },
+    {
+      "ordinal": 7,
+      "kind": "paragraph",
+      "text": "probability of Y given X",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.1 The Conflation of Acquisition and Execution"
+    },
+    {
+      "ordinal": 8,
+      "kind": "paragraph",
+      "text": "For open-ended drafting, synthesis, and exploration, that flexibility is exactly why L L Ms are valuable. Within a bounded, versioned domain—such as regulatory compliance, formal math, financial underwriting, or clinical triage—relying on stochastic sampling as the validation gate introduces structural risks that prompt tuning cannot eliminate.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.1 The Conflation of Acquisition and Execution"
+    },
+    {
+      "ordinal": 9,
+      "kind": "paragraph",
+      "text": "The core thesis of Compiled Domain Expertise (C D E) is that bounded-domain validation should be decoupled from runtime neural inference and treated as a static compilation target:",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.1 The Conflation of Acquisition and Execution"
+    },
+    {
+      "ordinal": 10,
+      "kind": "paragraph",
+      "text": "F sub T given D maps X to Y",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.1 The Conflation of Acquisition and Execution"
+    },
+    {
+      "ordinal": 11,
+      "kind": "paragraph",
+      "text": "Under C D E, a probabilistic expert teacher function (F sub T), evaluated strictly over a bounded operational domain (D), is empirically probed, pruned, canonicalized, and designed to be lowered offline into an invariant, language-agnostic, C P U-executable artifact—the same staging discipline that partial evaluation formalizes for ordinary programs (Jones et al., 1993). Rather than replacing L L Ms across an entire application, C D E targets removing autoregressive token generation from the bounded domain core itself—enabling proposed runtime modes such as standalone bounded adjudication, inline epistemic firmware or proposition validation alongside L L Ms, structural diagnostics, and predictable offline execution on constrained edge devices.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.1 The Conflation of Acquisition and Execution"
+    },
+    {
+      "ordinal": 12,
+      "kind": "heading",
+      "text": "One point two. The Hidden Tax of Runtime Neural Inference",
+      "heading_path": "Chapter 1: Competence as a Compilation Target"
+    },
+    {
+      "ordinal": 13,
+      "kind": "paragraph",
+      "text": "Using continuous probabilistic neural networks directly inside the validation gate of high-stakes software introduces four structural failure modes. These issues are intrinsic to the substrate rather than bugs in a particular prompt.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.2 The Hidden Tax of Runtime Neural Inference"
+    },
+    {
+      "ordinal": 14,
+      "kind": "heading",
+      "text": "One. Parameter Bloat and Latency Ceilings",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.2 The Hidden Tax of Runtime Neural Inference"
+    },
+    {
+      "ordinal": 15,
+      "kind": "paragraph",
+      "text": "To check a bounded set of statutory, algebraic, or operational rules, a neural runtime must load and execute billions of parameters across high-bandwidth memory (H B M) buses. Evaluating a small set of domain constraints expressed implicitly inside a 70B-parameter network consumes orders of magnitude more energy, memory bandwidth, and clock cycles than the underlying logical complexity requires. That mismatch ties domain validation to G P U clusters, cloud APIs, and variable network latencies, making local, low-latency validation on standard CPUs, constrained edge devices, or browser runtimes impractical.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.2 The Hidden Tax of Runtime Neural Inference > 1. Parameter Bloat and Latency Ceilings"
+    },
+    {
+      "ordinal": 16,
+      "kind": "heading",
+      "text": "Two. Silent Reasoning Failures (Right Answer, Wrong Path)",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.2 The Hidden Tax of Runtime Neural Inference"
+    },
+    {
+      "ordinal": 17,
+      "kind": "paragraph",
+      "text": "The hardest operational failure mode of an autoregressive model is not an obvious hallucination, but the silent reasoning failure. Because the model optimizes token-level likelihood, it can produce a factually valid terminal classification (Y) via an invalid or fabricated intermediate reasoning trajectory; chain-of-thought explanations can systematically misrepresent the true reason for a model's prediction (Turpin et al., 2023). In regulated environments—such as healthcare data compliance, cross-border tax calculation, or safety-critical verification—an ungrounded \"Yes\" cannot survive an audit because the underlying derivation cannot be verified.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.2 The Hidden Tax of Runtime Neural Inference > 2. Silent Reasoning Failures (Right Answer, Wrong Path)"
+    },
+    {
+      "ordinal": 18,
+      "kind": "heading",
+      "text": "Three. Stochastic Non-Determinism",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.2 The Hidden Tax of Runtime Neural Inference"
+    },
+    {
+      "ordinal": 19,
+      "kind": "paragraph",
+      "text": "Modern deep learning hardware and software stacks do not guarantee execution determinism. Floating-point non-associativity across parallel G P U threads, dynamic batching, hardware microcode differences, and silent upstream model updates mean that evaluating the exact same input (X) at time t sub zero and time t sub one can yield divergent reasoning traces or altered outputs. Disciplined software engineering depends on invariant regression tests, which are difficult to maintain against a shifting continuous manifold.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.2 The Hidden Tax of Runtime Neural Inference > 3. Stochastic Non-Determinism"
+    },
+    {
+      "ordinal": 20,
+      "kind": "heading",
+      "text": "Four. Uninspectable Latent Mechanisms",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.2 The Hidden Tax of Runtime Neural Inference"
+    },
+    {
+      "ordinal": 21,
+      "kind": "paragraph",
+      "text": "When a monolithic neural network produces an erroneous judgment, engineers have no direct mechanism for root-cause inspection. The operational logic is distributed across billions of continuous floating-point weights. One cannot set a breakpoint on a weight matrix, inspect a rule register, or patch a single faulty branch. Remediation falls back on empirical iteration: rewriting system prompts, tuning retrieval-augmented generation (RAG) contexts, or layering secondary probabilistic verifiers on top of primary models—triggering the recursive verification loop (\"who verifies the verifier?\") that compounds cost without establishing formal determinism.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.2 The Hidden Tax of Runtime Neural Inference > 4. Uninspectable Latent Mechanisms"
+    },
+    {
+      "ordinal": 22,
+      "kind": "heading",
+      "text": "One point three. The Five-Tier Taxonomy",
+      "heading_path": "Chapter 1: Competence as a Compilation Target"
+    },
+    {
+      "ordinal": 23,
+      "kind": "paragraph",
+      "text": "The Compiled Domain Expertise framework separates architectural concerns across five conceptual layers, isolating offline continuous knowledge extraction from the target deterministic validation runtime.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.3 The Five-Tier Taxonomy"
+    },
+    {
+      "ordinal": 25,
+      "kind": "blockquote",
+      "text": "Reference implementations. Three working repositories instantiate parts of this stack independently: GRAIL (grail, Live Vive dot net) is a deterministic, versioned export over a bounded repository cohort, with client-side SHA-256 verification, a logical fingerprint over natural-key rows, and byte-identical rebuilds; UMPIRE (umpire, Live Vive dot net) is a no standard, contract-first authority with a bounded event journal and 28/28 conformance across native, wazum, Python, and replay hosts; and LodaLiteWeb (L L W, Live Vive dot net) is a no standard state machine that emits its own contract, manual, and provenance. They are Level 4/5 analogs in adjacent bounded domains, not .dis emitters or substitutes for the Q S B C classifier instance.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.3 The Five-Tier Taxonomy"
+    },
+    {
+      "ordinal": 27,
+      "kind": "paragraph",
+      "text": "The flow of domain logic through this stack is unidirectional during compilation:",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.3 The Five-Tier Taxonomy"
+    },
+    {
+      "ordinal": 28,
+      "kind": "list",
+      "text": "Build-Time Extraction (Levels 1–3): A bounded domain (for example, statutory privacy regulations or elementary algebra) is processed via Empirical Knowledge Compilation (Level 2). Frontier models are used offline to extract atomic rationales over a versioned corpus—and, in the broader E K C design, to probe boundary conditions and synthetic edge cases. (In the current qsbc C three P A prototype, probing extracts atomic rationales directly from the statutory corpus.) The continuous state space is routed through a Quantized Semantic Bottleneck Architecture (Level 3), enforcing a discrete boundary over intermediate reasoning concepts.. Lowering and Static Emission (Level 4 — Target): In the target compilation pipeline, continuous teacher weights and language wrappers are stripped away, lowering the surviving domain structure into a Domain Instruction Set (diss). Because no single binary layout fits every domain, the diss representation is chosen to match the subject domain: formal or procedural domains naturally lower to discrete state-transition tables, rewrite rules, or deterministic assertion tables, whereas statutory classification domains (as specified in cde/README.md for C three P A) lower to canonicalized inferences, opcodes, inference opcode map, and an int eight decision matrix evaluated via deterministic linear logit decomposition (Validate), relational joins (Correlate), and contrastive lookup (Discriminate). Standalone .dis lowering remains an active engineering target rather than a shipped compiler in the current repositories.. Runtime Execution (Proposed Modes): Inside the bounded domain core, only Level 4 executes. Rather than invoking an L L M to re-evaluate domain rules on every request, the runtime evaluates inputs deterministically against the compiled diss artifact on standard CPUs or constrained edge hardware—whether running standalone (for example, offline subject diss artifacts on a student's phone or tablet answering curriculum questions and pinpointing mis-projected base propositions, or a disconnected remote device whose state can be projected from compact observation logs), gating an upstream L L M as inline epistemic firmware, or answering structural Correlate / Discriminate diagnostic queries.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.3 The Five-Tier Taxonomy"
+    },
+    {
+      "ordinal": 29,
+      "kind": "paragraph",
+      "text": "C D E is not a framework for building open-world Artificial General Intelligence, nor an argument for removing L L Ms from open-ended tasks. It is an engineering discipline for bounded, versioned domains where deterministic execution, low latency, compact C P U footprints, and structural inspectability are hard operational requirements.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.3 The Five-Tier Taxonomy"
+    },
+    {
+      "ordinal": 30,
+      "kind": "heading",
+      "text": "One point four. The Frontier Scaling Paradox",
+      "heading_path": "Chapter 1: Competence as a Compilation Target"
+    },
+    {
+      "ordinal": 31,
+      "kind": "paragraph",
+      "text": "A common objection to static domain compilation is that continued scaling of frontier AI models will make build-time compilation unnecessary: \"If next-generation models achieve near-human reasoning across all domains, why compile domain rules into static validators?\"",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.4 The Frontier Scaling Paradox"
+    },
+    {
+      "ordinal": 32,
+      "kind": "paragraph",
+      "text": "That objection misreads the relationship between frontier model capability and validation architecture. Scaling frontier models—whose training loss falls as a power law in model size, dataset size, and compute (Kaplan et al., 2020)—primarily improves open-domain ambiguity handling, long-horizon synthesis, and semantic extraction from unstructured text. Those are precisely the strengths needed by an offline compiler.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.4 The Frontier Scaling Paradox"
+    },
+    {
+      "ordinal": 34,
+      "kind": "paragraph",
+      "text": "Scaling frontier models does not eliminate the physical and operational constraints of runtime deployment:",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.4 The Frontier Scaling Paradox"
+    },
+    {
+      "ordinal": 35,
+      "kind": "list",
+      "text": "Autoregressive token generation remains bound by memory bandwidth.. Floating-point execution remains non-deterministic across heterogeneous hardware and batching regimes.. Cloud A P I calls introduce network latency and external availability dependencies.. Dense weight matrices remain opaque during regulatory or safety audits.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.4 The Frontier Scaling Paradox"
+    },
+    {
+      "ordinal": 36,
+      "kind": "paragraph",
+      "text": "As frontier models improve, they become stronger build-time compilers. A more capable teacher model extracts cleaner atomic rationales, surfaces subtler boundary interactions during domain exploration, and produces tighter canonical concept sets. Build-time corpus synthesis is a concrete counterpart on the compiler side: C M, Live Vive dot net (Supervised Corpus Synthesis) generates sealed, scenario-based document corpora, an upstream analog to the corpus D input that Empirical Knowledge Compilation (E K C) Stage 1 is designed to interrogate.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.4 The Frontier Scaling Paradox"
+    },
+    {
+      "ordinal": 37,
+      "kind": "paragraph",
+      "text": "Meanwhile, the target runtime artifact—the Domain Instruction Set (diss)—remains compact and predictable: an integer-only, domain-proportional artifact targeted to be three to six orders of magnitude smaller than the teacher model that compiled it (scaling as O of given C| + |V| + |E given with < 1.0 MiB as the compact-domain target ceiling) and evaluated deterministically on standard CPUs. As an analog in another bounded domain, GRAIL (grail, Live Vive dot net) demonstrates an adjacent compiled-artifact discipline: a deterministic, versioned export with client-side SHA-256 verification, a logical fingerprint over natural-key rows, and byte-identical rebuilds. It is not a diss binary, but it shows that a deterministic, hash-verified artifact—rather than a model checkpoint—can be the product boundary. Advances in frontier AI do not obsolete C D E; they strengthen the offline compiler while keeping the runtime validator fast, inspectable, and deterministic.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.4 The Frontier Scaling Paradox"
+    },
+    {
+      "ordinal": 38,
+      "kind": "heading",
+      "text": "One point five. What Follows",
+      "heading_path": "Chapter 1: Competence as a Compilation Target"
+    },
+    {
+      "ordinal": 39,
+      "kind": "paragraph",
+      "text": "Before specifying the mechanics of the Quantized Semantic Bottleneck Architecture (Level 3) or formalizing the build-time stages of Empirical Knowledge Compilation (Level 2), we need to re-examine several core assumptions of classical machine learning.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.5 What Follows"
+    },
+    {
+      "ordinal": 40,
+      "kind": "paragraph",
+      "text": "Applying standard open-world ML conventions directly to closed-domain compilation leads to misaligned designs. Practices tuned for statistical generalization over unknown distributions behave differently when the goal is high-fidelity compilation over a bounded, versioned domain.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.5 What Follows"
+    },
+    {
+      "ordinal": 41,
+      "kind": "paragraph",
+      "text": "Chapter 2 (\"The Epistemological Contract\") establishes the foundational principles of domain compilation. It introduces four disclaimers that separate deterministic domain compilation from classical statistical learning theory, setting the theoretical basis for building deterministic, L L M-free domain validation gates.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > 1.5 What Follows"
+    },
+    {
+      "ordinal": 42,
+      "kind": "heading",
+      "text": "References",
+      "heading_path": "Chapter 1: Competence as a Compilation Target"
+    },
+    {
+      "ordinal": 43,
+      "kind": "list",
+      "text": "Aho, A. V., Lam, M. S., Sethi, R., and Ullman, J. D. (2006). Compilers: Principles, Techniques, and Tools (2nd ed.). Pearson/Addison-Wesley. Open Library.. Jones, N. D., Gomard, C. K., and Sestoft, P. (1993). Partial Evaluation and Automatic Program Generation. Prentice Hall. Open Library.. Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., and Amodei, D. (2020). Scaling Laws for Neural Language Models. arXiv. arXiv.. Turpin, M., Michael, J., Perez, E., and Bowman, S. R. (2023). Language models don't always say what they think: Unfaithful explanations in chain-of-thought prompting. In Advances in Neural Information Processing Systems (NeurIPS). arXiv.",
+      "heading_path": "Chapter 1: Competence as a Compilation Target > References"
+    }
+  ]
+}
