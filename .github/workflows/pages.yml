@@ -30,15 +30,16 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Fetch typeset PDF release
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p downloads
           REPO=$(python3 -c "import json;print(json.load(open('pdf-release.json'))['repo'])")
           TAG=$(python3 -c "import json;print(json.load(open('pdf-release.json'))['tag'])")
-          gh release download "$TAG" -R "$REPO" \
-            -p '*.pdf' -p 'pdf-manifest.json' -D downloads --clobber
+          ASSET=$(python3 -c "import json;print(json.load(open('pdf-release.json'))['asset'])")
+          MANIFEST=$(python3 -c "import json;print(json.load(open('pdf-release.json'))['manifest'])")
+          BASE="https://github.com/${REPO}/releases/download/${TAG}"
+          curl -fL --retry 3 "${BASE}/${ASSET}" -o "downloads/${ASSET}"
+          curl -fL --retry 3 "${BASE}/${MANIFEST}" -o "downloads/${MANIFEST}"
           python3 - <<'PY'
           import hashlib, json
           from pathlib import Path
