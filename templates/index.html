@@ -8,7 +8,7 @@
   <p class="pub-note">{{ site.release_note }}</p>
   <div class="pub-actions">
     <a class="btn" href="#contents">Start reading</a>
-    <a class="btn ghost" href="/print/">Print / save PDF</a>
+    {% if pdf %}<a class="btn ghost" href="{{ pdf.download_url }}">Download PDF</a>{% endif %}
     <a class="btn ghost" href="/about/">About this edition</a>
   </div>
   <div class="counts">
@@ -52,8 +52,8 @@
       <p>Inline author&ndash;year links resolve to a chapter reference list and the global references ledger.</p>
     </div>
     <div>
-      <h3>Print or save</h3>
-      <p>The print edition collects all nine chapters into a paginated browser view that can be saved as PDF.</p>
+      <h3>Download the PDF</h3>
+      <p>The typeset PDF is built from the same content snapshot through the project’s Quarto/LaTeX pipeline, with running heads and page numbers.</p>
     </div>
   </div>
 </section>

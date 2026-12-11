@@ -29,6 +29,29 @@ jobs:
       - name: Install build dependencies
         run: pip install -r requirements.txt
 
+      - name: Fetch typeset PDF release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p downloads
+          REPO=$(python3 -c "import json;print(json.load(open('pdf-release.json'))['repo'])")
+          TAG=$(python3 -c "import json;print(json.load(open('pdf-release.json'))['tag'])")
+          gh release download "$TAG" -R "$REPO" \
+            -p '*.pdf' -p 'pdf-manifest.json' -D downloads --clobber
+          python3 - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          release = json.loads(Path('pdf-release.json').read_text())
+          manifest = json.loads((Path('downloads') / release['manifest']).read_text())
+          pdf = Path('downloads') / release['asset']
+          actual = hashlib.sha256(pdf.read_bytes()).hexdigest()
+          expected = manifest['pdf']['sha256']
+          if actual != expected:
+              raise SystemExit(f'PDF hash mismatch: {actual} != {expected}')
+          print(f"PDF verified: {pdf} ({manifest['pdf']['pages']} pages, {actual})")
+          PY
+
       - name: Build static site
         run: python3 build.py
 

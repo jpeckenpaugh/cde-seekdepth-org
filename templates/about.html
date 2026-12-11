@@ -31,7 +31,10 @@
   <ul>
     <li>Content: chapters 1&ndash;9 from the reference-enriched variant.</li>
     <li>References: author&ndash;year links plus per-chapter and global reference lists.</li>
-    <li>Reader: browser narration, glossary modes, search, and a print/PDF view.</li>
+    <li>Reader: browser narration, glossary modes, and search.</li>
+    {% if pdf %}
+      <li>PDF: <a href="{{ pdf.download_url }}">{{ pdf.pdf.pages }} pages</a>, SHA-256 <code>{{ pdf.pdf.sha256 }}</code>.</li>
+    {% endif %}
   </ul>
 </section>
 

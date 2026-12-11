@@ -13,7 +13,7 @@
     <p class="muted">{{ '{:,}'.format(doc.chars) }} chars &middot; {{ doc.references|length }} references</p>
     <p class="muted small">Click any paragraph to read from that point.</p>
   </div>
-  <a class="btn ghost small" href="/print/">Print / PDF</a>
+  {% if pdf %}<a class="btn ghost small" href="{{ pdf.download_url }}">PDF</a>{% endif %}
 </div>
 
 <div class="reader">

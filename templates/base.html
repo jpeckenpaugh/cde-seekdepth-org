@@ -26,7 +26,7 @@
           <a href="/search/">Search</a>
         </div>
       </details>
-      <a href="/print/">Print</a>
+      {% if pdf %}<a href="{{ pdf.download_url }}">PDF</a>{% endif %}
       <a href="/about/">About</a>
     </nav>
     <div class="tts-nav" id="tts-nav">

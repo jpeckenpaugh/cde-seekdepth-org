@@ -45,6 +45,35 @@ def write(path: Path, text: str):
 def main() -> int:
     manifest = json.loads((CONTENT / "manifest.json").read_text(encoding="utf-8"))
     glossary = json.loads((CONTENT / "glossary.json").read_text(encoding="utf-8"))
+    pdf_release = json.loads((ROOT / "pdf-release.json").read_text(encoding="utf-8"))
+    pdf_manifest_path = ROOT / "downloads" / pdf_release["manifest"]
+    pdf = None
+    if pdf_manifest_path.exists():
+        prepared = json.loads(pdf_manifest_path.read_text(encoding="utf-8"))
+        if prepared.get("version") != pdf_release.get("version"):
+            raise SystemExit(
+                f"PDF version mismatch: {prepared.get('version')} != "
+                f"{pdf_release.get('version')}"
+            )
+        asset = ROOT / "downloads" / pdf_release["asset"]
+        if not asset.exists():
+            raise SystemExit(f"PDF manifest exists but asset is missing: {asset}")
+        expected = prepared.get("pdf", {}).get("sha256")
+        import hashlib as _hashlib
+        actual = _hashlib.sha256(asset.read_bytes()).hexdigest()
+        if expected and actual != expected:
+            raise SystemExit(
+                f"PDF hash mismatch: expected {expected}, got {actual}"
+            )
+        pdf = {
+            **prepared,
+            "asset": pdf_release["asset"],
+            "download_url": f"/downloads/{pdf_release['asset']}",
+            "release_url": (
+                f"https://github.com/{pdf_release['repo']}"
+                f"/releases/tag/{pdf_release['tag']}"
+            ),
+        }
     docs = []
     search_index = []
     all_refs = {}
@@ -128,6 +157,7 @@ def main() -> int:
         docs=docs,
         references=references,
         glossary=glossary,
+        pdf=pdf,
     )
 
     if SITE.exists():
@@ -183,13 +213,6 @@ def main() -> int:
         ),
     )
     write(
-        SITE / "print" / "index.html",
-        env.get_template("print.html").render(
-            page_title="Print edition",
-            page_url="/print/",
-        ),
-    )
-    write(
         SITE / "404.html",
         env.get_template("404.html").render(page_title="Not found"),
     )
@@ -204,6 +227,18 @@ def main() -> int:
         shutil.copy2(
             speech,
             SITE / "api" / "speech" / manifest["version_key"] / f"{doc['doc_id']}.json",
+        )
+
+    if pdf:
+        download_dir = SITE / "downloads"
+        download_dir.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(
+            ROOT / "downloads" / pdf_release["asset"],
+            download_dir / pdf_release["asset"],
+        )
+        shutil.copy2(
+            ROOT / "downloads" / pdf_release["manifest"],
+            download_dir / pdf_release["manifest"],
         )
 
     write(
@@ -225,7 +260,7 @@ def main() -> int:
                 "/references/",
                 "/search/",
                 "/about/",
-                "/print/",
+                *([pdf["download_url"]] if pdf else []),
                 *[d["url"] for d in docs],
             ]
         )
@@ -251,6 +286,16 @@ def main() -> int:
                 ],
                 "reference_count": len(references),
                 "glossary_count": len(glossary["terms"]),
+                "pdf": (
+                    {
+                        "url": pdf["download_url"],
+                        "sha256": pdf["pdf"]["sha256"],
+                        "pages": pdf["pdf"]["pages"],
+                        "release": pdf["release_url"],
+                    }
+                    if pdf
+                    else None
+                ),
             },
             indent=2,
             ensure_ascii=False,
