@@ -71,9 +71,24 @@
     </div>
 
     <div class="rail-card">
+      <h2>Glossary ({{ doc.glossary_terms|length }})</h2>
+      {% for t in doc.glossary_terms %}
+        {% set d = t.definitions.get('normal') or t.definitions.get('simple') %}
+        <div class="gloss-item">
+          <a href="/glossary/#{{ t.slug }}">{{ t.term }}</a>
+          {% if d %}
+            <div class="snippet">{{ d.body[:120] }}{% if d.body|length > 120 %}&hellip;{% endif %}</div>
+          {% endif %}
+        </div>
+      {% else %}
+        <p class="muted small">No glossary terms in this chapter.</p>
+      {% endfor %}
+      <p class="muted small"><a href="/glossary/">Open the full glossary</a></p>
+    </div>
+
+    <div class="rail-card">
       <h2>Reader tools</h2>
       <p class="muted small">Use the top-bar transport for narration. Glossary terms are underlined; hover or tap for definitions.</p>
-      <p class="muted small"><a href="/glossary/">Open the glossary</a></p>
     </div>
   </aside>
 </div>

@@ -37,6 +37,27 @@ def plain_text(raw: str) -> str:
     return text.strip()
 
 
+def glossary_terms_for(raw: str, glossary: dict) -> list:
+    body = plain_text(raw.split("## References")[0])
+    found = []
+    for term in glossary.get("terms", []):
+        if term.get("status") == "retired":
+            continue
+        aliases = [term.get("term", ""), *term.get("aliases", [])]
+        aliases = [alias for alias in aliases if alias]
+        for alias in aliases:
+            pattern = (
+                r"(?<![\w-])"
+                + re.escape(alias)
+                + r"(?![\w-])"
+            )
+            if re.search(pattern, body, re.I):
+                found.append(term)
+                break
+    found.sort(key=lambda x: x["term"].lower())
+    return found
+
+
 def write(path: Path, text: str):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -89,6 +110,7 @@ def main() -> int:
             {**h, "url": f"/read/{doc['doc_id']}/#b-{h['ordinal']}"}
             for h in item["headings"]
         ]
+        doc["glossary_terms"] = glossary_terms_for(raw, glossary)
         for block in blocks:
             if block["block_type"] not in ("heading", "paragraph", "list", "blockquote"):
                 continue
