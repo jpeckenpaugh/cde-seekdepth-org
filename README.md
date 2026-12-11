@@ -105,6 +105,11 @@ repository Pages configuration.
 - `/release.json` — machine-readable release manifest
 - `/api/glossary.json`, `/api/idx-qa.json`, and `/api/speech/v1.2a/*.json`
 
+## INDEX integration
+
+See [`docs/INDEX_INTEGRATION.md`](docs/INDEX_INTEGRATION.md) for the Q&A graph,
+authoring workflow, build validation, and deployment notes.
+
 ## Publication status
 
 This is a staging build. References, glossary definitions, licensing, and final
