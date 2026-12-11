@@ -47,13 +47,15 @@ builds and deploys it.
 
 ## PDF integration
 
-`pdf-release.json` points at the PDF release in `jpeckenpaugh/cde-book`. The
-Pages workflow downloads that release asset, verifies its SHA-256 against
-`pdf-manifest.json`, and only then builds the site.
+`pdf-release.json` points at a public release asset in this repository, mirrored
+from the private `jpeckenpaugh/cde-book` build. The Pages workflow downloads
+that release asset, verifies its SHA-256 against `pdf-manifest.json`, and only
+then builds the site.
 
 Current PDF release:
 
-- Repo: `jpeckenpaugh/cde-book`
+- Public asset repo: `jpeckenpaugh/cde-seekdepth-org`
+- Build source: `jpeckenpaugh/cde-book`
 - Tag: `pdf-v1.2a`
 - Asset: `Compiled-Domain-Expertise-v1.2a.pdf`
 - 108 pages, letter, Quarto 1.11.9 + LuaLaTeX
