@@ -18,6 +18,7 @@ GitHub release by the Pages workflow.
 - Front matter, appendices, and postmortem are intentionally excluded
 - 39 linked references / 64 glossary terms
 - Browser TTS, click-a-paragraph narration, glossary tooltips, and search
+- INDEX reading companion backed by a deterministic, source-linked Q&A graph
 - Typeset PDF consumed from the `cde-book` release pipeline
 
 The build is generated from a committed content snapshot:
@@ -28,6 +29,16 @@ content/
   chapters/*.md
   speech/*.json
   glossary.json
+  idx-qa/idx-qa.json
+  idx-qa/parts/*.json
+```
+
+When editing Q&A fragments in `content/idx-qa/parts/`, rebuild the merged graph
+before building the site:
+
+```sh
+python3 scripts/merge_idx_qa.py
+python3 build.py
 ```
 
 ## Local build
@@ -92,7 +103,7 @@ repository Pages configuration.
 - `/downloads/Compiled-Domain-Expertise-v1.2a.pdf` — typeset PDF
 - `/about/`
 - `/release.json` — machine-readable release manifest
-- `/api/glossary.json` and `/api/speech/v1.2a/*.json`
+- `/api/glossary.json`, `/api/idx-qa.json`, and `/api/speech/v1.2a/*.json`
 
 ## Publication status
 

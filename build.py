@@ -13,6 +13,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from public_extract import parse_blocks
 from public_render import render_blocks
+import idx_qa
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
@@ -241,6 +242,8 @@ def main() -> int:
 
     shutil.copytree(STATIC, SITE / "static")
     write(SITE / "api" / "glossary.json", json.dumps(glossary, ensure_ascii=False, indent=2))
+    qa = idx_qa.load_validated(CONTENT / "idx-qa" / "idx-qa.json")
+    write(SITE / "api" / "idx-qa.json", json.dumps(qa, ensure_ascii=False, indent=2))
     for doc in docs:
         speech = CONTENT / "speech" / f"{doc['doc_id']}.json"
         (SITE / "api" / "speech" / manifest["version_key"]).mkdir(
@@ -329,6 +332,7 @@ def main() -> int:
     print(f"  documents: {len(docs)}")
     print(f"  references: {len(references)}")
     print(f"  glossary:   {len(glossary['terms'])}")
+    print(f"  INDEX Q&A:  {len(qa['nodes'])} nodes")
     print(f"  search:     {len(search_index)} blocks")
     return 0
 

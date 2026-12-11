@@ -1,0 +1,198 @@
+{
+  "nodes": {
+    "qsbc": {
+      "label": "QSBC",
+      "title": "What is QSBC?",
+      "kind": "evidence",
+      "answers": {
+        "simple": "QSBC is the Level 5 C3PA reference instance of QSBA: a twelve-class statutory sentence classifier built to test CDE on real corporate privacy policies. Its current runtime is Python with scikit-learn and PostgreSQL, not a lowered .dis binary.",
+        "normal": "QSBC consumes the C3PA corpus and runs teacher introspection, MiniLM concept consolidation, singleton pruning, and a linear decision head over twelve CPRA categories. It is a bounded sentence classifier, not a general legal-reasoning system. Its experiments show that induced concepts add 9.82 accuracy points over a text-only linear floor, while direct extraction of those concepts from unseen prose collapses.",
+        "deep": "QSBC is best understood as an empirical testbed rather than a shipped runtime. It validates the middle of the CDE stack: teacher reasoning can be compressed into a shared concept alphabet, and a linear head over 1,408 shared concepts across twelve classes needs only 16,896 weights, roughly 17 KB in INT8. What it does not yet validate is the static path: no .dis compiler or binary exists, and the 17 KB head has not been lowered or benchmarked against the sub-50-microsecond target. The prototype also demonstrates the boundary problem, since Experiment 4 measured a ridge extractor falling from 0.915 training Recall@3 to 0.098 test Recall@3. In short, QSBC supports the compression and attribution claims while leaving runtime lowering and robust ingress as open work."
+      },
+      "children": ["c3pa", "empirical-evidence", "where-it-breaks", "qsba", "dis", "implemented-vs-proposed"],
+      "sources": [
+        { "label": "Chapter 7", "url": "/read/ch07/" },
+        { "label": "Chapter 8", "url": "/read/ch08/" },
+        { "label": "Glossary: QSBC", "url": "/glossary/#qsbc" }
+      ]
+    },
+    "c3pa": {
+      "label": "C3PA",
+      "title": "What is the C3PA corpus?",
+      "kind": "intro",
+      "answers": {
+        "simple": "C3PA is the statutory privacy corpus and label taxonomy behind Chapter 7, comprising 400 corporate privacy policies split into 230 data brokers and 170 websites. Its annotations use thirteen verbatim labels: twelve in-scope CPRA categories plus Others.",
+        "normal": "C3PA supplies both the documents and the class definitions that QSBC is evaluated against. Because privacy policies carry strong document-level stylistic fingerprints, QSBC partitions strictly by doc_key so no parent document crosses a train, validation, or test boundary. The parsed corpus yields 56,914 unique sentence records and 37,284 single-label twelve-class sentences across 399 active documents.",
+        "deep": "C3PA is a dataset and schema, not the classifier built on top of it. Preparing it required dedicated tooling: the c3pa-sentence-label-parser reconstructed grammatical sentences from raw HTML and retained 108,802 eligible sentences, while c3pa-explorer indexes 121,287 text units for provenance inspection. The corpus is also noisy in ways that matter, with 24,408 multi-label sentences and one document, WS_157, contributing no qualifying single-label sentences. Document-grouped splitting is the key methodological choice, because sentence-level shuffling would let a model memorize company-specific boilerplate instead of statutory meaning. All reported QSBC numbers therefore come from zero-overlap partitions rather than a random sentence split."
+      },
+      "children": ["qsbc", "empirical-evidence", "ingestion-boundary", "implemented-vs-proposed"],
+      "sources": [
+        { "label": "Chapter 7", "url": "/read/ch07/" },
+        { "label": "Glossary: C3PA", "url": "/glossary/#c3pa" },
+        { "label": "References", "url": "/references/" }
+      ]
+    },
+    "empirical-evidence": {
+      "label": "Empirical Evidence",
+      "title": "What did the QSBC experiments actually show?",
+      "kind": "evidence",
+      "answers": {
+        "simple": "The evidence is a four-stage experiment ladder plus full-corpus baselines, all under zero-overlap document-grouped splits and evaluated on a 2,858-sentence subset for Experiments 1 through 4. Concepts add 9.82 accuracy points, 83.8 percent compression costs 0.72 points, and direct extraction from text collapses.",
+        "normal": "Full-corpus baselines reached 0.7935 accuracy and 0.7161 Macro-F1 with TF-IDF plus logistic regression, and 0.8208 accuracy and 0.7529 Macro-F1 with fine-tuned BERT. On the idea-mapped subset the text-only linear floor was 0.6559, oracle teacher concepts lifted it to 0.7541, and pruning to 1,408 shared concepts retained 0.7468. Experiment 4, which predicted concepts from surface text, fell to 0.6135, below the concept-blind floor.",
+        "deep": "The ladder cleanly separates what is validated from what remains open. Experiments 1 through 3 show that teacher rationales carry extractable statutory signal, including an 8.56-point accuracy lift on a frozen-BERT leg that does not depend on TF-IDF features. Experiment 3 shows that decision power concentrates in recurring concepts, since removing 7,298 singletons cut the alphabet by 83.8 percent while preserving 9.10 points over the text floor. Experiment 4 is the counter-result: a ridge extractor memorized training documents and generalized at 0.098 test Recall@3, dragging the downstream head 4.24 points below the text-only baseline and 13.33 points below the shared-concept ceiling. The edge-runtime figures such as under 1 MiB and under 50 microseconds remain unachieved design targets, not measurements."
+      },
+      "children": ["qsbc", "where-it-breaks", "over-quantization", "ingestion-boundary", "operations", "implemented-vs-proposed", "comparison-ml"],
+      "sources": [
+        { "label": "Chapter 7", "url": "/read/ch07/" },
+        { "label": "Chapter 8", "url": "/read/ch08/" },
+        { "label": "Glossary: Phase 3 Extraction Wall", "url": "/glossary/#phase-3-extraction-wall" }
+      ]
+    },
+    "where-it-breaks": {
+      "label": "Where It Breaks",
+      "title": "Where does CDE break?",
+      "kind": "limitation",
+      "answers": {
+        "simple": "Chapter 8 names three structural failure modes: the Ingress Problem at the Top Bulb, Action Aliasing under aggressive quantization, and Domain Drift over time. Each concentrates failure at a boundary rather than inside the deterministic core.",
+        "normal": "The Thin Waist can be deterministic and still produce wrong answers if it is fed a misprojected opcode vector. The Ingress Problem covers silent false negatives from missed phrasing, Action Aliasing covers distinct inputs collapsing to one opcode signature, and Domain Drift covers stale rules or stale vocabulary. The chapter pairs measured precursors from qsbc Experiments 3 and 4 with proposed guardrails that are not implemented in Ring 1.",
+        "deep": "CDE trades runtime hallucination for boundary failures, so the chapter is explicit that determinism guarantees only the deterministic propagation of ingress errors. Experiment 4 supplies the measured ingress collapse, while Experiment 3 supplies the coverage gap that foreshadows action aliasing. Drift is treated as a lifecycle problem rather than a bug, split into lexical drift where phrasing changes and semantic drift where the ground-truth rules change. Detection is designed around loud faults and telemetry, and mitigation around coverage checks, abstention, minimal-pair build gates, and recompilation. None of the routing, telemetry, or build-gate machinery is implemented in the current prototypes, so the chapter functions as an operating-boundary specification rather than a validated production design."
+      },
+      "children": ["ingestion-boundary", "over-quantization", "drift", "operations", "empirical-evidence"],
+      "sources": [
+        { "label": "Chapter 8", "url": "/read/ch08/" },
+        { "label": "Glossary: Ingress Problem", "url": "/glossary/#ingress-problem" },
+        { "label": "Glossary: Domain Drift", "url": "/glossary/#domain-drift" }
+      ]
+    },
+    "ingestion-boundary": {
+      "label": "Ingress Boundary",
+      "title": "Why is the ingress boundary fragile?",
+      "kind": "limitation",
+      "answers": {
+        "simple": "The Ingress Problem is the Top Bulb's failure to project open-ended prose into a closed opcode alphabet. In qsbc Experiment 4, a ridge TF-IDF extractor fell from 0.915 training Recall@3 to 0.098 test Recall@3.",
+        "normal": "When a euphemism or novel phrasing activates no concept, the parser can emit a clean but incomplete bitset rather than an error. The deterministic kernel then evaluates a valid derivation for the wrong problem, producing a silent false negative with a clean trace. This replaces fluent hallucination with confident omission, and a neural ingress would trade that brittleness for non-determinism and new misclassification risk.",
+        "deep": "The failure is structural because the Top Bulb must map an infinite surface onto a finite alphabet without silent loss. The measured consequence is severe: feeding predicted concepts into the linear head yielded 0.6135 accuracy, worse than ignoring concepts entirely at 0.6559. Real policies compound the problem with thousands of multi-clause sentences whose nested exceptions lose scope when flattened, and 24,408 such multi-label sentences appear in the parser output. Proposed mitigations include dual-signal coverage checks with an ERR_LOW_COVERAGE halt, constrained structured ingress, and bounded abstention, all marked as design specifications rather than implemented guardrails. The Phase 3 roadmap proposes a build-time DeBERTa probe followed by static lowering into Aho-Corasick anchors and quantized n-gram cascades, but neither step is built."
+      },
+      "children": ["where-it-breaks", "empirical-evidence", "over-quantization", "qsbc", "operations"],
+      "sources": [
+        { "label": "Chapter 8", "url": "/read/ch08/" },
+        { "label": "Chapter 7", "url": "/read/ch07/" },
+        { "label": "Glossary: Ingress Problem", "url": "/glossary/#ingress-problem" },
+        { "label": "Glossary: Silent False Negatives", "url": "/glossary/#silent-false-negatives" }
+      ]
+    },
+    "over-quantization": {
+      "label": "Over-Quantization",
+      "title": "What is Action Aliasing?",
+      "kind": "limitation",
+      "answers": {
+        "simple": "Action Aliasing occurs when aggressive canonicalization or tail ablation collapses two distinct inputs into the same opcode vector. In qsbc Experiment 3, singleton pruning left 568 of 2,858 samples with empty shared-concept vectors.",
+        "normal": "A pure concept-to-label kernel sees only the opcode vector, so aliased inputs necessarily receive the same terminal state. The result is not uncertainty but a confident, repeatable, and well-structured wrong answer. Experiment 3 is a measured precursor rather than a full collision, because its linear probe still had access to raw sentence text.",
+        "deep": "The chapter formalizes aliasing as a projection where two inputs with different ground truth map to one vector, forcing the deterministic kernel to pick one outcome. This is uniquely dangerous because a probabilistic model may hedge on an exceptional clause while a compiled kernel cannot. The illustrative deletion example shows a pruned biometric-exemption opcode causing an unconditional-deletion verdict for a clause that actually carries an exception. The proposed defenses are adversarial minimal-pair tests and minimum-separation invariants that halt on ERR_ALIAS_COLLISION, but neither is implemented in Ring 1. The 1,408-concept alphabet is also provisional, and the 568 empty-vector samples mark the real coverage trade-off between compression and long-tail distinctions."
+      },
+      "children": ["where-it-breaks", "empirical-evidence", "ingestion-boundary", "operations"],
+      "sources": [
+        { "label": "Chapter 8", "url": "/read/ch08/" },
+        { "label": "Chapter 7", "url": "/read/ch07/" },
+        { "label": "Glossary: Action Aliasing", "url": "/glossary/#action-aliasing" },
+        { "label": "Glossary: Singleton Frequency Pruning", "url": "/glossary/#singleton-frequency-pruning" }
+      ]
+    },
+    "drift": {
+      "label": "Domain Drift",
+      "title": "How does domain drift break a compiled artifact?",
+      "kind": "limitation",
+      "answers": {
+        "simple": "Domain drift is the mismatch between a frozen compiled artifact and a changing world. Lexical drift changes phrasing while the rules stay fixed, whereas semantic drift changes the rules themselves.",
+        "normal": "A compiled DIS is bound to a versioned corpus D, so it cannot adapt at runtime. Under lexical drift the Top Bulb misses new jargon and raises unmapped-concept or coverage faults. Under semantic drift the artifact keeps enforcing obsolete rules with full determinism until a new version replaces it.",
+        "deep": "The chapter treats drift as a lifecycle and versioning problem rather than a runtime bug. Lexical drift is at least observable through rising fault rates, which the target architecture uses as a health signal and a trigger for incremental recompilation. Semantic drift is more dangerous because the engine can return a clean, confident verdict under a superseded statute. The proposed operational response embeds the kernel in a telemetry and escalation topology that routes ambiguous or faulted inputs to human review or a frontier fallback, then schedules recompilation when fault rates cross a threshold. That routing, telemetry store, and recompilation loop are design specifications, not Ring 1 components, so today the observable behavior is limited to whatever the prototype and its fault checks expose."
+      },
+      "children": ["where-it-breaks", "versioning", "operations", "ingestion-boundary"],
+      "sources": [
+        { "label": "Chapter 8", "url": "/read/ch08/" },
+        { "label": "Glossary: Domain Drift", "url": "/glossary/#domain-drift" }
+      ]
+    },
+    "versioning": {
+      "label": "Versioning",
+      "title": "How should DIS artifacts be versioned?",
+      "kind": "operation",
+      "answers": {
+        "simple": "DIS artifacts are meant to be versioned like production binaries, with the domain specification, compiler toolchain, concept alphabet, and .dis hash pinned immutably. Releases follow MAJOR.MINOR.PATCH keyed to concept-alphabet compatibility.",
+        "normal": "A MAJOR bump covers breaking alphabet changes such as retiring opcodes, splitting a concept, or a statutory overhaul. A MINOR bump covers backward-compatible additions like new sub-concepts or exception branches, and a PATCH bump covers localized guard, threshold, or ablation fixes. Every production outcome is designed to carry the immutable domain hash that generated it.",
+        "deep": "The target contract treats build inputs and outputs as frozen artifacts rather than mutable checkpoints. That makes behavior attributable: a trace points to a specific domain hash, and a prior release can be restored without retraining or prompt editing. The chapter is careful about status, noting that no .dis compiler or runtime binary has shipped yet. The closest working precedent is c3pa-explorer builds.json, which records version, schema version, envelope hash, database hash and byte length, table row counts, and dataset commit for corpus snapshots. tool-ops supplies a second analogue by pinning manifests, evaluation results, approvals, and a generation-checked active version. These demonstrate registry and release discipline, but they govern corpora and tools rather than compiled domain binaries."
+      },
+      "children": ["operations", "rollback", "drift", "where-it-breaks", "implemented-vs-proposed"],
+      "sources": [
+        { "label": "Chapter 9", "url": "/read/ch09/" },
+        { "label": "Glossary: Semantic Versioning", "url": "/glossary/#semantic-versioning" },
+        { "label": "Glossary: Immutable Artifact", "url": "/glossary/#immutable-artifact" }
+      ]
+    },
+    "rollback": {
+      "label": "Rollback",
+      "title": "What does rollback look like for a DIS deployment?",
+      "kind": "operation",
+      "answers": {
+        "simple": "In the target CDE contract, rollback is an atomic pointer swap to a previous immutable .dis hash rather than retraining or prompt editing. The illustrative target is a single-digit millisecond swap.",
+        "normal": "Because each artifact is immutable and hash-addressed, reverting restores the exact earlier behavior and its trace format. This contrasts with hosted LLM deployments, where upstream weight, routing, or alignment changes cannot be isolated with git diff and no operator-controlled rollback path exists. The mechanism is a design target, not an implemented runtime feature.",
+        "deep": "Rollback depends on the versioning contract rather than standing alone: the domain hash on each outcome is what makes a prior target identifiable and restorable. The chapter frames this as returning to compiled software discipline, where a bad release is superseded by repointing at a known-good artifact. It also ties the design to secure update practice, treating versioned metadata and recoverable trust roots as first-class concerns so a compromised channel cannot force a bad update. The concrete Ring 1 analogue is tool-ops, where rollback restores a previously active version through a generation-checked pointer after evaluation and approval. That governs tool versions, not .dis images, and the illustrative five millisecond figure is not a measured runtime number."
+      },
+      "children": ["versioning", "operations", "drift", "auditability"],
+      "sources": [
+        { "label": "Chapter 9", "url": "/read/ch09/" },
+        { "label": "Glossary: Atomic Pointer Swap", "url": "/glossary/#atomic-pointer-swap" },
+        { "label": "Glossary: Immutable Artifact", "url": "/glossary/#immutable-artifact" }
+      ]
+    },
+    "operations": {
+      "label": "Operations",
+      "title": "What does operating CDE require?",
+      "kind": "operation",
+      "answers": {
+        "simple": "Operating CDE means lifecycle management: incremental EKC recompilation, five CI/CD release gates, and a deliberate choice between static, hybrid, and frontier deployments. The .dis toolchain that would enact this is not implemented yet.",
+        "normal": "Incremental EKC scopes a delta to the affected rule cone or opcode rows, re-runs the mandatory audits, and relinks a new immutable artifact. Full recompiles are reserved for statutory overhauls, alphabet garbage collection, and teacher-model upgrades. The five gates cover build and lowering, compilation audits, ablation diffs, cross-target bitwise parity, and a shadow-mode canary before an atomic pointer swap.",
+        "deep": "The operational model is designed to make domain updates travel the same reviewed, automated path as software releases. The five gates are explicit: enforce the memory budget, run document-grouped validation plus minimal pairs and the four compilation audits, publish a human-readable ablation diff, assert bit-for-bit identity across x86_64, ARM64, and WASM, then observe a canary for unexpected regression divergence. Ring 1 already practices parts of this discipline in c3pa-explorer's pages workflow and tool-ops verification scripts, including hash checks and Python-versus-WASM parity. What is missing is the compiler CLI, the .dis artifacts, and the gate runner that would apply these checks to compiled domain binaries. The decision matrix and three-stage heuristic in the same chapter guide when a static kernel, a hybrid stack, or a frontier model is appropriate."
+      },
+      "children": ["versioning", "rollback", "drift", "where-it-breaks", "comparison-ml", "implemented-vs-proposed", "qsba"],
+      "sources": [
+        { "label": "Chapter 9", "url": "/read/ch09/" },
+        { "label": "Glossary: Incremental EKC", "url": "/glossary/#incremental-ekc" },
+        { "label": "Glossary: Five Target CI/CD Release Gates", "url": "/glossary/#five-target-cicd-release-gates" }
+      ]
+    },
+    "comparison-ml": {
+      "label": "Comparison to ML Stacks",
+      "title": "When should you use a DIS instead of an LLM?",
+      "kind": "comparison",
+      "answers": {
+        "simple": "Chapter 9 compares three architectures: a static DIS, a hybrid SLM plus deterministic gate, and a direct or RAG frontier LLM. The choice turns on domain stability, input structure, latency and footprint, and audit requirements.",
+        "normal": "Static DIS suits stable, bounded domains with structured input, where it targets microsecond CPU execution and strict replayable traces. A hybrid stack fits semi-structured prose that needs flexible ingress but a strict policy core. A frontier LLM remains the right choice for open-ended, rapidly shifting domains and for build-time teacher work.",
+        "deep": "The comparison is a decision matrix rather than a universal ranking. Static DIS targets under 50 microseconds for compact domains and a footprint three to six orders of magnitude smaller than the teacher, anchored today only by the verified 17 KB INT8 head. Hybrid deployments are illustrative at 10 to 200 milliseconds, and frontier calls at 500 to 5,000 milliseconds or more. Audit strength also differs: static execution is strict but still bounded by ingress fidelity, hybrid allows variance in translation, and frontier generation requires human review. The practical heuristic is to explore with a frontier model, stabilize into a hybrid, then compile to a static binary once rules are versioned and the runtime is constrained. The chapter stresses that CDE is a scalpel for bounded logic, not a replacement for open-ended generation."
+      },
+      "children": ["operations", "qsbc", "where-it-breaks", "implemented-vs-proposed", "qsba"],
+      "sources": [
+        { "label": "Chapter 9", "url": "/read/ch09/" },
+        { "label": "Chapter 7", "url": "/read/ch07/" },
+        { "label": "Glossary: Five-Tier Taxonomy", "url": "/glossary/#five-tier-taxonomy" }
+      ]
+    },
+    "references-map": {
+      "label": "References Map",
+      "title": "Where do the Chapter 7 to 9 claims come from?",
+      "kind": "intro",
+      "answers": {
+        "simple": "The claims in these chapters trace to Chapters 7, 8, and 9, the glossary, and the reference list. Chapter 7 carries the QSBC experiments, Chapter 8 the failure modes, and Chapter 9 the operations and versioning model.",
+        "normal": "Chapter 7 documents the C3PA corpus, the concept-induction pipeline, and the exp1 through exp4 results. Chapter 8 translates those results into the Ingress Problem, Action Aliasing, and Domain Drift, while Chapter 9 covers incremental EKC, the five release gates, and the architecture decision matrix. Glossary entries define the named terms, and the reference list holds the underlying papers and specifications.",
+        "deep": "Use the chapter links for the primary argument and the glossary for stable definitions of terms such as QSBC, C3PA, Ingress Problem, Action Aliasing, Domain Drift, Incremental EKC, and Semantic Versioning. The references page collects the external sources cited for leakage, concept drift, selective classification, hallucination, reproducibility, and software lifecycle practice. When a claim concerns status, read it against the implemented-versus-proposed node, because many operational mechanisms in Chapters 8 and 9 are explicitly design specifications. The empirical numbers belong to the QSBC prototype in Chapter 7 and should not be read as measurements of a compiled .dis runtime."
+      },
+      "children": ["start", "qsbc", "c3pa", "where-it-breaks", "operations", "implemented-vs-proposed"],
+      "sources": [
+        { "label": "Chapter 7", "url": "/read/ch07/" },
+        { "label": "Chapter 8", "url": "/read/ch08/" },
+        { "label": "Chapter 9", "url": "/read/ch09/" },
+        { "label": "References", "url": "/references/" }
+      ]
+    }
+  }
+}

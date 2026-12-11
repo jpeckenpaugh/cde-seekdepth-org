@@ -1,0 +1,186 @@
+{
+  "nodes": {
+    "start": {
+      "label": "Start here",
+      "title": "What is Compiled Domain Expertise?",
+      "kind": "intro",
+      "answers": {
+        "simple": "Compiled Domain Expertise asks what happens if competence in a bounded domain is compiled once, instead of being re-derived by a large language model on every request. This guide follows the argument from the runtime problem through the architecture, the evidence, and the places it breaks.",
+        "normal": "CDE separates knowledge acquisition, the expensive open-ended work of discovering domain rules, from knowledge execution, the cheap deterministic application of those rules. The book organizes this as five levels: the CDE thesis, the Empirical Knowledge Compilation pipeline, the Quantized Semantic Bottleneck Architecture, the Domain Instruction Set artifact, and the QSBC reference instance. The guide below links those levels to the problem they answer and to their open engineering gaps.",
+        "deep": "The stack runs from theory to a deployable artifact: Level 1 is the CDE thesis, Level 2 is the offline EKC pipeline, Level 3 is the QSBA hourglass, Level 4 is the Domain Instruction Set, and Level 5 is the QSBC prototype on a C3PA corpus. The argument begins with the cost and opacity of using neural inference as a validation gate, then states an epistemological contract, then specifies the architecture and the compiler. Status is stated throughout: QSBC probed a 2,858-sentence C3PA subset into 1,408 concept medoids and validated an oracle linear probe, while standalone DIS lowering and Phase 3 extraction remain open. GRAIL, UMPIRE, and LodaLiteWeb are adjacent bounded-domain analogs, not DIS emitters. Use the linked nodes to follow the problem, architecture, evidence, limits, and operations in the order you need."
+      },
+      "children": [
+        "problem",
+        "qsba",
+        "ekc",
+        "dis",
+        "empirical-evidence",
+        "where-it-breaks",
+        "operations",
+        "comparison-ml"
+      ],
+      "sources": [
+        { "label": "Chapter 1", "url": "/read/ch01/" },
+        { "label": "Glossary: Compiled Domain Expertise", "url": "/glossary/#compiled-domain-expertise" },
+        { "label": "Glossary: Five-Tier Taxonomy", "url": "/glossary/#five-tier-taxonomy" }
+      ]
+    },
+    "problem": {
+      "label": "The runtime problem",
+      "title": "Why is runtime neural inference a problem for domain validation?",
+      "kind": "limitation",
+      "answers": {
+        "simple": "Using a large language model as the validation gate for a bounded, regulated domain loads billions of parameters to check a small rule set. Its probabilistic output is also hard to reproduce and hard to audit.",
+        "normal": "Chapter 1 identifies four structural failure modes: parameter bloat and latency ceilings, silent reasoning failures where a right answer rests on a fabricated path, stochastic non-determinism across hardware and batching, and uninspectable latent mechanisms. These are properties of the substrate rather than bugs in a particular prompt. The mismatch ties domain checking to GPUs, cloud APIs, and variable network latency.",
+        "deep": "The chapter treats these failure modes as intrinsic: more parameters add memory bandwidth and energy cost, sampling stays non-deterministic across floating-point hardware and dynamic batching, and a weight matrix offers no place to set a breakpoint or patch a faulty branch. Silent reasoning failure is singled out as the hardest case because token-level likelihood can produce a correct terminal answer through invented intermediate steps, which cannot survive a regulatory audit. Remediation by prompt rewriting or layered verifiers triggers a recursive who-verifies-the-verifier loop without establishing determinism. CDE responds by removing autoregressive generation from the bounded domain core, not by removing LLMs from open-ended tasks. The failing behavior is argued in Chapter 1; measured alternatives appear in later chapters."
+      },
+      "children": [
+        "why-not-llm",
+        "deterministic-runtime",
+        "semantic-bottleneck",
+        "comparison-ml"
+      ],
+      "sources": [
+        { "label": "Chapter 1", "url": "/read/ch01/" },
+        { "label": "Glossary: Parameter Bloat", "url": "/glossary/#parameter-bloat" },
+        { "label": "Glossary: Silent Reasoning Failure", "url": "/glossary/#silent-reasoning-failure" }
+      ]
+    },
+    "epistemological-contract": {
+      "label": "Epistemological contract",
+      "title": "What does CDE promise, and what does it refuse to attempt?",
+      "kind": "principle",
+      "answers": {
+        "simple": "The Epistemological Contract says a compiled validator may decide only inside a bounded, versioned domain. Its decisions must trace to explicit rules rather than be trusted as a black box.",
+        "normal": "Chapter 2 sets out four disclaimers, aparigraha, the reflection in the water, instrumental pragmatism, and the map and the territory, plus the functional compilation paradigm. Together they define what CDE guarantees, what it deliberately declines to attempt, and when a DIS can be treated as operationally valid. The contract replaces the model seems right with a decision that can be inspected and reproduced.",
+        "deep": "Aparigraha relinquishes parameter bloat once build-time representation learning is done; the reflection in the water treats bottleneck symbols as operational coordinates rather than comprehension; instrumental pragmatism judges opcodes as type guards by their efficacy, not their metaphysics; and the map and the territory says utility comes from deliberate omission. The functional compilation paradigm reframes target leakage as a category error, because the target is a known expert function over a closed domain, not an unknown open-world distribution. The contract is explicitly bounded: soundness depends on the compilation residual and on the accuracy of the projection from surface input into opcode space. Chapter 2 states it in design-specification terms and flags where the companion repositories have not implemented a capability."
+      },
+      "children": [
+        "compilation-target",
+        "qsba",
+        "semantic-bottleneck",
+        "where-it-breaks",
+        "implemented-vs-proposed"
+      ],
+      "sources": [
+        { "label": "Chapter 2", "url": "/read/ch02/" },
+        { "label": "Glossary: Epistemological Contract", "url": "/glossary/#epistemological-contract" },
+        { "label": "Glossary: Functional Compilation Paradigm", "url": "/glossary/#functional-compilation-paradigm" },
+        { "label": "Glossary: Aparigraha", "url": "/glossary/#aparigraha" }
+      ]
+    },
+    "compilation-target": {
+      "label": "Competence as a target",
+      "title": "What does it mean to treat competence as a compilation target?",
+      "kind": "principle",
+      "answers": {
+        "simple": "It means separating the expensive, open-ended discovery of domain rules from the cheap, deterministic application of them, much as a compiler separates build time from runtime. The rules are compiled once rather than rediscovered on every request.",
+        "normal": "CDE treats a probabilistic expert teacher function F_T, restricted to a bounded domain D, as the source program for an offline pipeline: probe, prune, canonicalize, and lower it into an invariant CPU-executable artifact. In the target flow only the compiled Level 4 artifact executes at runtime. This mirrors the staging discipline of partial evaluation, where known structure is exploited at build time.",
+        "deep": "Chapter 1 maps this onto five tiers: the CDE thesis, the EKC method, the QSBA architecture, the DIS runtime artifact, and the QSBC reference instance. The analogy is not that CDE compiles source code; it is that both processes exploit known target structure at build time. Status matters: the QSBC C3PA instance demonstrates answer-key-conditioned extraction and concept clustering, but lowering concepts into runtime decision paths and emitting standalone DIS binaries remain design targets. GRAIL, UMPIRE, and LodaLiteWeb are Level 4 or 5 analogs in adjacent bounded domains, not substitutes for a DIS emitter. The frontier scaling paradox adds that stronger teacher models strengthen this offline compiler instead of making it obsolete."
+      },
+      "children": [
+        "qsba",
+        "ekc",
+        "dis",
+        "problem",
+        "implemented-vs-proposed"
+      ],
+      "sources": [
+        { "label": "Chapter 1", "url": "/read/ch01/" },
+        { "label": "Glossary: Knowledge Acquisition", "url": "/glossary/#knowledge-acquisition" },
+        { "label": "Glossary: Knowledge Execution", "url": "/glossary/#knowledge-execution" },
+        { "label": "Glossary: Frontier Scaling Paradox", "url": "/glossary/#frontier-scaling-paradox" }
+      ]
+    },
+    "qsba": {
+      "label": "Hourglass architecture",
+      "title": "How does the Quantized Semantic Bottleneck Architecture work?",
+      "kind": "mechanism",
+      "answers": {
+        "simple": "QSBA is an hourglass: a wide input layer turns messy text into a short list of integer codes, a narrow core decides using only those codes, and a wide output layer explains the result. The narrow waist is meant to keep input noise out of the decision.",
+        "normal": "The Top Bulb projects high-entropy input X onto the discrete concept alphabet C and has no decision authority. The Thin Waist holds the deterministic DIS kernel that evaluates only validated opcodes. The Bottom Bulb renders state and trace into prose or structured output under a trace-or-reject contract, without changing the decision.",
+        "deep": "The topology is deliberately asymmetric: lossy downsampling on ingress, deterministic evaluation in the waist, and grounded upscaling on egress. Formal domains may use parsers or regular expressions in the Top Bulb; statutory prose is the hard case, where the design goal is a static non-neural automaton but the current qsbc prototype saw a Ridge extractor over TF-IDF collapse from 0.915 training to 0.098 test Recall@3. The waist layout is domain-appropriate: relational graphs, rewrite rules, or state tables for procedural domains, or canonical opcode tables plus an INT8 decision matrix for classification. The Bottom Bulb may render any locale or emit raw JSON but may not invent reasoning steps. The central caveat is upstream: a misprojected yet well-formed opcode sequence yields a valid derivation for the wrong problem."
+      },
+      "children": [
+        "semantic-bottleneck",
+        "deterministic-runtime",
+        "dis",
+        "where-it-breaks",
+        "ingestion-boundary"
+      ],
+      "sources": [
+        { "label": "Chapter 3", "url": "/read/ch03/" },
+        { "label": "Glossary: Quantized Semantic Bottleneck Architecture", "url": "/glossary/#quantized-semantic-bottleneck-architecture" },
+        { "label": "Glossary: Hourglass Topology", "url": "/glossary/#hourglass-topology" },
+        { "label": "Glossary: Top Bulb", "url": "/glossary/#top-bulb" }
+      ]
+    },
+    "semantic-bottleneck": {
+      "label": "The narrow waist",
+      "title": "What is the quantized semantic bottleneck and why is it narrow?",
+      "kind": "mechanism",
+      "answers": {
+        "simple": "The bottleneck is the small, fixed set of numbered concepts that every input must be reduced to before the system decides anything. Because the code set is finite and integer-indexed, the same logic can run the same way across languages and formats.",
+        "normal": "The waist combines a Concept Alphabet C of immutable operational predicates with a deterministic engine over it. Projection is deliberately lossy: it preserves task-relevant information about the terminal outcome Y while discarding stylistic and contextual nuisance. The result is a language-agnostic interface where English, Spanish, JSON, or fixed-width input can resolve to the same integer array.",
+        "deep": "Chapter 3 frames the waist as a deliberate information bottleneck, a short code for X that keeps what matters for Y. Mnemonics such as ASSERT_RIGHT_TO_DELETE are stored as non-executable debug symbols; execution uses integer opcodes. The internal layout is not one-size-fits-all: procedural domains can use relational dependency graphs, rewrite rules, or state-transition tables, while statutory classification uses canonical tables and an INT8 decision matrix. Because the waist is the type-guard boundary, it is also where loud syntax checks reject unmapped concepts and invariant violations. The risk runs the other way too: over-compression can merge distinct states into one opcode, so boundary-sensitive validation matters."
+      },
+      "children": [
+        "qsba",
+        "deterministic-runtime",
+        "auditability",
+        "over-quantization"
+      ],
+      "sources": [
+        { "label": "Chapter 3", "url": "/read/ch03/" },
+        { "label": "Glossary: Thin Waist", "url": "/glossary/#thin-waist" },
+        { "label": "Glossary: Concept Alphabet", "url": "/glossary/#concept-alphabet" },
+        { "label": "Glossary: Instrumental Pragmatism", "url": "/glossary/#instrumental-pragmatism" }
+      ]
+    },
+    "deterministic-runtime": {
+      "label": "Deterministic runtime",
+      "title": "What does deterministic runtime actually guarantee?",
+      "kind": "mechanism",
+      "answers": {
+        "simple": "Given the same opcode array, the compiled core produces the same output every time on any CPU, with no floating-point weights or sampling in the decision path. Invalid inputs are meant to fail loudly at the boundary.",
+        "normal": "The Thin Waist is designed for zero probabilistic drift, bare-metal CPU execution, and bit-for-bit identical outputs across servers and edge devices. Two gates guard evaluation: vocabulary bounds reject unmapped concepts, and structural invariants reject impossible opcode combinations. Audit traces come directly from the execution path rather than from post-hoc explanation.",
+        "deep": "The design targets are under 50 microseconds per query and under 1 MiB for compact domains, alongside a domain-proportional footprint that scales with concepts, vertices, and edges. These are ceilings contingent on Phase 3 lowering, not measured results, and standalone DIS emission is not yet shipped. The guarantee is explicitly scoped: it protects downstream of concept extraction, so a syntactically valid but semantically wrong opcode sequence still executes a coherent derivation for the wrong problem. WebAssembly appears only as a possible future portable target, not an implemented one. Exact attribution holds inside the waist, where procedural traces log evaluated opcodes and transitions and linear classification decomposes logit weights."
+      },
+      "children": [
+        "semantic-bottleneck",
+        "auditability",
+        "where-it-breaks",
+        "implemented-vs-proposed"
+      ],
+      "sources": [
+        { "label": "Chapter 3", "url": "/read/ch03/" },
+        { "label": "Glossary: Thin Waist", "url": "/glossary/#thin-waist" },
+        { "label": "Glossary: Loud Syntax Checks", "url": "/glossary/#loud-syntax-checks" },
+        { "label": "Glossary: Auditability by Construction", "url": "/glossary/#auditability-by-construction" }
+      ]
+    },
+    "why-not-llm": {
+      "label": "Why not an LLM?",
+      "title": "Why not just use an LLM, or a bigger one?",
+      "kind": "comparison",
+      "answers": {
+        "simple": "An LLM is the right tool for open-ended drafting and exploration, but a poor validation gate for a closed domain because its output is stochastic, expensive, and hard to audit. A bigger model does not remove those runtime constraints.",
+        "normal": "Chapter 3 compares QSBA with retrieval-augmented generation, fine-tuned small language models, and hybrid neuro-symbolic systems. RAG and small models stay flexible but retain stochastic or opaque decision paths, while hybrids make the solver deterministic yet still depend on a neural translation step. CDE targets the bounded decision core, not the whole application.",
+        "deep": "The frontier scaling paradox answers the strongest objection: scaling mainly improves open-domain ambiguity handling and semantic extraction, which are exactly the skills an offline compiler needs. Stronger teachers yield cleaner rationales and tighter concept sets, while latency, non-determinism, network dependence, and opacity remain at runtime. QSBA shares the hybrid system's upstream boundary risk whenever its Top Bulb is neural; the difference is architectural isolation and the explicit goal of compiling extraction into static automata. Chapter 3 is careful that RAG and small-model footprint figures are approximate industry ballparks, while QSBA figures are design targets. The claim is not that end-to-end neural elimination is solved, but that determinism inside the waist is achievable now and extraction lowering is the remaining build problem."
+      },
+      "children": [
+        "problem",
+        "comparison-ml",
+        "qsba",
+        "deterministic-runtime",
+        "empirical-evidence"
+      ],
+      "sources": [
+        { "label": "Chapter 3", "url": "/read/ch03/" },
+        { "label": "Chapter 1", "url": "/read/ch01/" },
+        { "label": "Glossary: Frontier Scaling Paradox", "url": "/glossary/#frontier-scaling-paradox" },
+        { "label": "Glossary: Statistical Induction", "url": "/glossary/#statistical-induction" }
+      ]
+    }
+  }
+}

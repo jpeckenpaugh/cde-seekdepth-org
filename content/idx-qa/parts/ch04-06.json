@@ -1,0 +1,203 @@
+{
+  "nodes": {
+    "ekc": {
+      "label": "EKC",
+      "title": "What is Empirical Knowledge Compilation?",
+      "kind": "mechanism",
+      "answers": {
+        "simple": "Empirical Knowledge Compilation is the offline pipeline that turns a frontier teacher model's domain competence into a compact, deterministic artifact. The model is interrogated against a versioned corpus and verified answer keys, then its extracted logic is canonicalized, pruned, and lowered into instructions.",
+        "normal": "EKC runs four sequential stages: answer-key interrogation of a teacher over a versioned corpus D with ground-truth (X, Y) pairs, canonicalization into a minimal Concept Alphabet, tail ablation of redundant structure, and static lowering into a Domain Instruction Set. Experts certify the corpus and answer keys rather than hand-authoring rules, which avoids the manual rule-authoring bottleneck that made earlier expert systems unsustainable. It follows the knowledge-compilation tradition but targets an empirical, deterministic domain kernel.",
+        "deep": "EKC is not a return to hand-written decision trees or Prolog: human experts curate and certify the versioned corpus and keys, while the teacher model is repurposed as an offline compiler. Conceptually it echoes knowledge distillation, but the student is discrete deterministic structure rather than a smaller neural network. The target four-stage pipeline is fully specified, yet current prototypes exercise only subsets of it: qsbc runs early forms of Stages 1 through 3 with single-pass CoT probing at temperature 0.05, MiniLM clustering at threshold 0.8, and a one-shot support-at-least-2 ablation. The domains/algebra prototype implements Stage 1 corpus ingestion and human certification while explicitly deferring teacher interrogation and DIS lowering. Automated Stage 4 lowering and a robust Phase 3 runtime extractor remain unbuilt engineering milestones."
+      },
+      "children": [
+        "teacher-extraction",
+        "concept-clustering",
+        "dis",
+        "implemented-vs-proposed",
+        "qsbc"
+      ],
+      "sources": [
+        { "label": "Chapter 4", "url": "/read/ch04/" },
+        { "label": "Glossary: Empirical Knowledge Compilation", "url": "/glossary/#empirical-knowledge-compilation" },
+        { "label": "References", "url": "/references/" }
+      ]
+    },
+    "teacher-extraction": {
+      "label": "Teacher extraction",
+      "title": "How does answer-key interrogation pull reasoning out of a teacher model?",
+      "kind": "mechanism",
+      "answers": {
+        "simple": "Stage 1 shows the teacher both an input and its verified outcome, then asks what intermediate propositions justify that mapping. Because the answer is supplied, the model reverse-engineers reasoning instead of wandering into open-ended guessing.",
+        "normal": "Rather than asking what a text means, EKC poses a constrained reverse-engineering question: given X and known Y, what minimal intermediate predicates justify X to Y? The target design probes positive cases, negative cases, and adversarial boundary pairs, then uses multi-pass and cross-teacher intersection to filter stylistic artifacts. Stage 1 deliberately over-collects candidate traces, leaving compression and verification to later stages.",
+        "deep": "In the target specification the compiler samples the teacher across the full corpus at varying temperatures and optionally across distinct model families, retaining only structural claims that consistently explain the ground-truth boundary. The qsbc prototype is narrower: structured label-conditioned CoT prompts over 2,858 positive single-label C3PA sentences at fixed temperature 0.05, emitting flat JSON lists of natural-language propositions rather than explicit logic gates or negative and adversarial pairs. A single DeepSeek V4 pass produced 11,666 raw propositions, and initial multi-teacher outputs also exist from Gemma 4, but automated temperature sweeps and cross-teacher trace intersection remain target capabilities. There is no EKC interrogator in the current toolchain; cm-livive-net is a corpus-fabrication starting point, not a Stage 1 implementation."
+      },
+      "children": [
+        "ekc",
+        "concept-clustering",
+        "semantic-bottleneck",
+        "qsbc",
+        "empirical-evidence"
+      ],
+      "sources": [
+        { "label": "Chapter 4", "url": "/read/ch04/" },
+        { "label": "Glossary: Answer-Key Interrogation", "url": "/glossary/#answer-key-interrogation" },
+        { "label": "Glossary: Teacher Probing", "url": "/glossary/#teacher-probing" }
+      ]
+    },
+    "concept-clustering": {
+      "label": "Concept clustering",
+      "title": "How do raw propositions become a Concept Alphabet?",
+      "kind": "mechanism",
+      "answers": {
+        "simple": "Stage 2 groups differently worded propositions that mean the same thing into one numbered concept. It also normalizes negation so that a not becomes an explicit truth value rather than a separate symbol.",
+        "normal": "Canonicalization merges synonymous phrasings, assigns each a stable integer identifier, and normalizes polarity to produce a finite Concept Alphabet C. Proposed merges are gated by the Instrumental Validity Test: two phrases may merge only if substituting one for the other never flips a downstream decision under identical context. The output is a discrete opcode feature space that later stages can address by number.",
+        "deep": "The qsbc prototype approximates this with MiniLM embeddings and average-linkage agglomerative clustering at cosine threshold 0.8, collapsing 11,666 raw thoughts into 8,706 medoid ideas with integer ideas.id identifiers. Full LLM-assisted predicate canonicalization and polarity normalization remain target mechanisms. The target merge gate is behavioral rather than string-similarity based, because valid shared opcodes are expected to fire across multiple classes with intermediate Concept-Label Entropy of roughly 1.0 to 2.8 bits. A merge that erases an operational nuance, such as the difference between monetization and third-party sharing, must be rejected. The offline alphabet mapping is also distinct from the Phase 3 runtime extractor needed to project unseen inputs X to C, where a naive Ridge extractor collapsed from 0.915 train to 0.098 test Recall@3."
+      },
+      "children": [
+        "teacher-extraction",
+        "dis",
+        "qsba",
+        "over-quantization",
+        "where-it-breaks"
+      ],
+      "sources": [
+        { "label": "Chapter 4", "url": "/read/ch04/" },
+        { "label": "Glossary: Canonicalization", "url": "/glossary/#canonicalization" },
+        { "label": "Glossary: Concept-Label Entropy", "url": "/glossary/#concept-label-entropy" }
+      ]
+    },
+    "dis": {
+      "label": "DIS",
+      "title": "What is a Domain Instruction Set?",
+      "kind": "mechanism",
+      "answers": {
+        "simple": "A Domain Instruction Set is the compiled, self-contained binary that EKC produces for one bounded domain. Instead of billions of floating-point weights, it holds integer opcodes, relational tables, and fixed-point weights.",
+        "normal": "The DIS is a static, domain-proportional instruction image that encodes a domain's semantic bottleneck and quantized transition weights into compact integer opcodes. Its footprint is designed to scale with concepts, nodes, and edges rather than with teacher parameters. It is meant to run on ordinary CPUs with no GPU or floating-point units, closer to an executable or database page than to a model checkpoint.",
+        "deep": "The target artifact is designed to be three to six orders of magnitude smaller than the teacher, and the repository edge budget specifies a total binary under 1.0 MiB, peak dynamic RAM under 4.0 MiB, and a per-query ceiling under 50 microseconds. Layouts are domain-appropriate: statutory classification domains lower to INFERENCES, OPCODES, INFERENCE_OPCODE_MAP, and an INT8 DECISION_MATRIX, while formal or rule-graph domains can use state-transition tables or a CSR directed acyclic graph. It is specified to run without GPU runtime or floating-point units, closer to an ELF executable or SQLite page than a neural checkpoint. Crucially, no .dis emitter, .dis binary, or mmap loader has been built in the companion repositories. Every size and latency figure therefore remains an unachieved design target; the only concrete size anchor is the roughly 17 KB C3PA INT8 linear head."
+      },
+      "children": [
+        "relational-dis",
+        "auditability",
+        "deterministic-runtime",
+        "implemented-vs-proposed",
+        "where-it-breaks"
+      ],
+      "sources": [
+        { "label": "Chapter 5", "url": "/read/ch05/" },
+        { "label": "Glossary: Domain Instruction Set", "url": "/glossary/#domain-instruction-set" },
+        { "label": "Chapter 4", "url": "/read/ch04/" }
+      ]
+    },
+    "relational-dis": {
+      "label": "Relational DIS schema",
+      "title": "How is a DIS laid out for statutory classification?",
+      "kind": "mechanism",
+      "answers": {
+        "simple": "For classification domains, the DIS is specified as four normalized relational tables pairing concepts with terminal states and INT8 weights. Three integer operations run over it: Validate, Correlate, and Discriminate.",
+        "normal": "The primary repository specification uses INFERENCES mapping an input hash to a terminal state, OPCODES holding the concept instruction set and entropy diagnostics, INFERENCE_OPCODE_MAP binding opcodes to inferences, and a DECISION_MATRIX of INT8 weights. Over this schema, Validate computes an integer logit decomposition, Correlate joins to retrieve problems that share a subroutine, and Discriminate isolates the opcode separating two divergent outcomes. The schema is specified, but it has not been compiled into a shipped .dis binary.",
+        "deep": "Validate computes an integer logit decomposition over active binary opcodes and INT8 weights, giving exact per-opcode attribution. The qsbc prototype demonstrates this attribution only in floating-point Python probes, and INT8 binary lowering remains unbuilt. Human-readable debug_mnemonic strings such as ASSERT_RIGHT_TO_DELETE are stored as non-executable symbols, so auditing and pedagogy never enter the integer decision path. This normalized schema differs from the illustrative CSR binary layout for formal domains, which uses flat 64-bit nodes and a uint16 adjacency array. Both representations are specified design targets, and neither exists as a shipped .dis artifact."
+      },
+      "children": [
+        "dis",
+        "auditability",
+        "formal-domains",
+        "semantic-bottleneck",
+        "implemented-vs-proposed"
+      ],
+      "sources": [
+        { "label": "Chapter 5", "url": "/read/ch05/" },
+        { "label": "Glossary: Relational Dependency Graph", "url": "/glossary/#relational-dependency-graph" },
+        { "label": "References", "url": "/references/" }
+      ]
+    },
+    "formal-domains": {
+      "label": "Formal domains",
+      "title": "Why compile formal domains before messy prose?",
+      "kind": "principle",
+      "answers": {
+        "simple": "A formal domain has an unambiguous grammar and provable derivations, so a failure points to the compiler or runtime rather than to ambiguous language. That makes it the clean place to test compilation.",
+        "normal": "In prose, a wrong answer could come from noisy input mapping or from faulty lower-layer rules, and the two are hard to separate. Closed formal domains such as single-variable algebra remove ingress ambiguity: an expression either parses inside the domain or fails explicitly at the boundary. CDE uses them as the isolated diagnostic end of the Ingress Uncertainty Axis before applying the same pipeline to statutory text.",
+        "deep": "The domains/algebra track is designed to isolate three claims: that symbolic reasoning can be canonicalized into a finite Concept Alphabet, that tail ablation can strip pedagogical restatement while preserving derivation validity, and that static lowering can pack the rule graph within the edge budget. Boundaries are crisp: in the illustrative lowering, an unmapped token such as sin halts at the Quantized Waist with an explicit out-of-domain error rather than approximating, and a degenerate case such as 0(x + 2) = 7 routes to a declared contradiction state. However, domains/algebra today implements only a Stage 1 ingestion and human-certification workbench. Teacher interrogation, concept induction, opcode generation, and DIS lowering are explicitly deferred."
+      },
+      "children": [
+        "algebra-example",
+        "ekc",
+        "ingestion-boundary",
+        "where-it-breaks",
+        "implemented-vs-proposed"
+      ],
+      "sources": [
+        { "label": "Chapter 6", "url": "/read/ch06/" },
+        { "label": "Glossary: Formal Domain", "url": "/glossary/#formal-domain" },
+        { "label": "Glossary: Crisp Boundaries", "url": "/glossary/#crisp-boundaries" }
+      ]
+    },
+    "algebra-example": {
+      "label": "Algebra lowering example",
+      "title": "How would a linear equation lower into a DIS?",
+      "kind": "mechanism",
+      "answers": {
+        "simple": "In the target design, a linear equation becomes a handful of bitmask predicates and rewrite opcodes. For 2(x + 3) - 4 = 10 the system would distribute, combine like terms, isolate the variable, and divide the coefficient.",
+        "normal": "Structural features activate orthogonal predicate flags that form a waist bitset, while guard flags catch division hazards. The illustrative trace for 2(x + 3) - 4 = 10 flows through distribute, combine-like, isolate-variable, and divide-coefficient steps to reach x = 4, logging each opcode into a proof trace. That same trace machinery lets Discriminate pinpoint a student's mis-applied step and Correlate retrieve targeted practice.",
+        "deep": "The worked trace begins with an active bitset for unexpanded parentheses, like terms, and an unisolated variable, while the zero-coefficient guard stays inactive. Each rewrite clears its predicate until coefficient division yields x = 4 with a proof trace of four logged transform opcodes. This entire walkthrough is explicitly illustrative: no algebra.dis binary, opcode table, or execution trace is shipped, and no measured size or latency exists. The one grounded artifact is the Stage 1 workbench, which ingests the 1,290-page OpenStax textbook and enforces immutable sources, append-only review, and verified-only export. The target also imagines an offline student textbook-tutor DIS running on a phone, but that too is a design target rather than a built system."
+      },
+      "children": [
+        "formal-domains",
+        "dis",
+        "auditability",
+        "implemented-vs-proposed",
+        "where-it-breaks"
+      ],
+      "sources": [
+        { "label": "Chapter 6", "url": "/read/ch06/" },
+        { "label": "Glossary: Bounded Arithmetic Universe", "url": "/glossary/#bounded-arithmetic-universe" },
+        { "label": "Glossary: Offline Student Textbook-Tutor DIS", "url": "/glossary/#offline-student-textbook-tutor-dis" }
+      ]
+    },
+    "auditability": {
+      "label": "Auditability",
+      "title": "How does a DIS make decisions auditable?",
+      "kind": "principle",
+      "answers": {
+        "simple": "Auditability by construction means every rule that fired is recorded as the decision executes, instead of being reconstructed afterward. A stored trace plus the input and domain hash replays to the same result.",
+        "normal": "Neural systems rely on post-hoc approximations such as attention maps; a DIS replaces them with structural evidence. Validate gives exact integer logit attribution, and a DAG-lowered binary appends each fired node to a pre-allocated Proof Trace Buffer. The tuple of domain hash, input opcode set, and trace forms a deterministic, replayable audit record.",
+        "deep": "Re-running the recorded input against the archived binary identified by its domain hash reproduces the exact instruction sequence, and an offline symbol sidecar or debug mnemonic table renders it as a human-readable derivation tree. This shares the motivation of proof-carrying code but is a replayable audit record, not a formally checked proof. It also does not guarantee end-to-end soundness: if the upstream Phase 3 transducer projects raw text into the wrong opcodes, the kernel still returns a valid derivation for the wrong problem. The proof trace buffer and sidecar remain illustrative targets, although exact linear attribution is already visible in qsbc's floating-point probes."
+      },
+      "children": [
+        "dis",
+        "relational-dis",
+        "ingestion-boundary",
+        "where-it-breaks",
+        "empirical-evidence"
+      ],
+      "sources": [
+        { "label": "Chapter 5", "url": "/read/ch05/" },
+        { "label": "Glossary: Auditability by Construction", "url": "/glossary/#auditability-by-construction" },
+        { "label": "Glossary: Proof Trace Buffer", "url": "/glossary/#proof-trace-buffer" }
+      ]
+    },
+    "implemented-vs-proposed": {
+      "label": "Implemented vs proposed",
+      "title": "What actually exists versus what is a design target?",
+      "kind": "comparison",
+      "answers": {
+        "simple": "The architecture is fully specified, but only early slices are built. The four-stage compiler, DIS binaries, and runtime extractors are targets, not shipped code.",
+        "normal": "Implemented today are a Stage 1 algebra ingestion and certification workbench and early qsbc experiments covering parts of Stages 1 through 3. The four-stage EKC pipeline as a whole, automated Stage 4 lowering, compiled .dis binaries, standalone DIS runners, and a robust Phase 3 runtime extractor remain unbuilt. Adjacent repositories demonstrate individual engineering patterns without implementing the DIS.",
+        "deep": "Qsbc exercises single-pass CoT probing, MiniLM clustering, and one-shot singleton ablation on a C3PA subset, but not automated multi-teacher intersection or a residual-bounded iterative ablation loop. domains/algebra implements ingestion, provenance, review, and verified-only export, explicitly deferring interrogation, concept induction, and DIS lowering. The edge budget of under 1.0 MiB binary, under 4.0 MiB RAM, and under 50 microseconds per query is an unachieved ceiling, and no .dis emitter, mmap loader, or latency benchmark exists. Repositories such as umpire, grail, and llw demonstrate deterministic artifacts, hash-verified exports, and host matrices, but they are cross-domain analogs rather than DIS implementations."
+      },
+      "children": [
+        "ekc",
+        "dis",
+        "formal-domains",
+        "algebra-example",
+        "empirical-evidence"
+      ],
+      "sources": [
+        { "label": "Chapter 4", "url": "/read/ch04/" },
+        { "label": "Chapter 5", "url": "/read/ch05/" },
+        { "label": "Chapter 6", "url": "/read/ch06/" },
+        { "label": "Glossary: Verification Contract", "url": "/glossary/#verification-contract" }
+      ]
+    }
+  }
+}
